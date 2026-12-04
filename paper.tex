@@ -15,7 +15,7 @@
 \date{\today}
 
 \begin{abstract}
-We present \emph{Relational Multi-Sector Cosmology}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. An observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical sectors can evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame action with a softly broken scale-invariant split modulus $\chi$ ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the Starobinsky/$\alpha$-attractor plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$. Under universal $\chi$-locked mass scaling ($\beta_i = 0$ across sectors), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). In a joint 19-point MCMC fit ($k=4$: $\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0$, $\text{ESS} \approx 395$) against correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8 = 0.776 \pm 0.017$, and Planck 2018 CMB-only priors—where the $25\text{ eV}$ light-sector fraction $f_{\text{light}}$ self-consistently drives both $\Delta N_{\text{eff}}(f_{\text{light}})$ and $P(k)$ suppression—we obtain $\chi^2_{\min} = 20.30$ versus refitted $\Lambda$CDM $\chi^2 = 20.30$ ($\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$), measuring $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($68\%$ CL; $< 0.161$ at $95\%$ CL) at $\Omega_{m,0} = 0.299 \pm 0.009$.
+We present \emph{Relational Multi-Sector Cosmology}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. An observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical sectors can evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame action with a softly broken scale-invariant split modulus $\chi$ ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the Starobinsky/$\alpha$-attractor plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$. Under universal $\chi$-locked mass scaling ($\beta_i = 0$ across sectors), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). Using the \texttt{CAMB} Boltzmann solver for a light dark-sector fermion ($m \approx 8.5\text{--}10.1\text{ eV}$, $\Delta N_{\text{eff}} = 0.02\text{--}0.04$), we verify that CMB temperature spectra remain within $2.65\%$ of $\Lambda$CDM while suppressing small-scale $P(k)$. In a \texttt{CAMB}-calibrated 19-point MCMC fit ($k=4$: $\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0$, $\text{ESS} \approx 466$) against correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8 = 0.776 \pm 0.017$, and Planck 2018 CMB-only priors, we obtain $\chi^2_{\min} = 20.30$ versus refitted $\Lambda$CDM $\chi^2 = 20.29$ ($\Delta\text{AIC} = +4.01$, $\Delta\text{BIC} = +5.89$). Because $\Lambda$CDM already accommodates DES Y3 $S_8$ by lowering $\Omega_{m,0}$ to $0.2905$, the light sector is allowed ($f_{\text{light}} < 0.096$ at $95\%$ CL) rather than statistically required, and $\phi_{\text{init}}$ remains prior-dominated over $[1.63, 3.47]\,M_{\text{Pl}}$ with no unique post-inflationary fixing mechanism.
 \end{abstract}
 
 \maketitle
@@ -34,11 +34,11 @@ Conversely, attempts to couple distinct worlds through separate spacetime metric
 
 Here we adopt a simpler, unified geometric stance: all $N$ gauge-separated sectors inhabit \emph{one} shared four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. Consequently, every coexisting sector must register in our local gravitational budget $G_{\mu\nu}$, turning the multiverse from untestable metaphysics into an empirically bounded system. By replacing $\mathbb{Z}_2$ duplication with \emph{indexical symmetry} across non-identical gauge sectors ($\mathcal{L}_1, \dots, \mathcal{L}_N$), no sector is ontologically privileged, yet dark sectors need not carry mirror electromagnetism or duplicate our thermal radiation bath.
 
-What makes this construction distinct relative to existing hidden-sector and scalar-tensor theories (summarized in Table~\ref{tab:comparison}) is that \emph{one} conformal factor $\Omega^2(\chi)$ in a vacuum-sequestered~\cite{Kaloper2014} Jordan-frame action simultaneously: (i) yields the Einstein-frame $\alpha$-attractor potential $V_{\text{rel}}(\phi)$~\cite{Bezrukov2008,Kallosh2013} with fixed slope $\lambda_{\text{th}} = \sqrt{2/3}$, (ii) motivates a two-limit dark-sector coupling benchmark $\beta_j \in \{0, 1/\sqrt{6}\}$ while protecting the observer's sector ($\beta_k = 0$) from Solar System fifth forces under $\chi$-locked $\Lambda_{\text{QCD}}$~\cite{Shaposhnikov2009}, and (iii) accommodates thawing $w_0 > -1, w_a < 0$ dynamics (though milder than the DESI+CMB+SNe central $w_a$) without violating the Null Energy Condition.
+What makes this construction distinct relative to existing hidden-sector and scalar-tensor theories (summarized in Table~\ref{tab:comparison}) is that \emph{one} conformal factor $\Omega^2(\chi)$ in a vacuum-sequestered~\cite{Kaloper2014} Jordan-frame action simultaneously: (i) yields the Einstein-frame $\alpha$-attractor potential $V_{\text{rel}}(\phi)$~\cite{Bezrukov2008,Kallosh2013} with fixed slope $\lambda_{\text{th}} = \sqrt{2/3}$, (ii) enforces universal conformal mass alignment ($\beta_i = 0$) protecting the observer's sector from Solar System fifth forces under $\chi$-locked $\Lambda_{\text{QCD}}$~\cite{Shaposhnikov2009}, and (iii) accommodates thawing $w_0 > -1, w_a < 0$ dynamics (though milder than the DESI+CMB+SNe central $w_a$) without violating the Null Energy Condition.
 
 \begin{table*}[t]
 \centering
-\caption{Comparison of Relational Multi-Sector Gravity with existing dark-sector and modified-gravity frameworks.}
+\caption{Comparison of Relational Multi-Sector Cosmology with existing dark-sector and modified-gravity frameworks.}
 \label{tab:comparison}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
@@ -48,13 +48,13 @@ Framework & Metric Structure & Dark Energy Origin & Bullet Cluster / $N_{\text{e
 $\mathbb{Z}_2$ Mirror Matter~\cite{Kobzarev1966,Foot2004} & Single $g_{\mu\nu}$ & Separate $\Lambda$ & Requires cold/compact tuning & Standard Model copy \\
 Bimetric Gravity~\cite{Hassan2012} & Two metrics $g_{\mu\nu}, f_{\mu\nu}$ & Massive graviton & Separate metric sector & Tuned dRGT potential \\
 Coupled Quintessence~\cite{Amendola2000,Das2006} & Single $g_{\mu\nu}$ & Phenomenological $V(\phi)$ & Assumes collisionless DM & Free $\lambda$, free $\beta$ \\
-\textbf{This Work} & \textbf{Single $g_{\mu\nu}$} & \textbf{Weyl-sequestered $V_{\text{rel}}(\phi)$} & \textbf{Assumed non-radiative DM} & \textbf{$\lambda_{\text{th}}=\sqrt{2/3}$, two-limit $\beta_j \in \{0, 1/\sqrt{6}\}$} \\
+\textbf{This Work} & \textbf{Single $g_{\mu\nu}$} & \textbf{Weyl-sequestered $V_{\text{rel}}(\phi)$} & \textbf{Assumed non-radiative DM} & \textbf{$\lambda_{\text{th}}=\sqrt{2/3}$, $\beta_i = 0$ aligned} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
 
-The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:coincidences}, we show how the theory explains the emergent Planck scale, the $\Omega_{\text{DM}}/\Omega_b \approx 5$ coincidence, and the $\Lambda_{\text{DE}}$ scale. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating resolve $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, and our MCMC posterior constraints. In Sec.~\ref{sec:s8}, we quantify how a subdominant light dark sector resolves the $S_8$ tension without distorting BAO scales, and in Sec.~\ref{sec:desi}, we evaluate the model against the DESI+CMB+Pantheon+ $(w_0, w_a)$ likelihood. In Sec.~\ref{sec:qg_gw}, we discuss the perturbative species bound on $N$ and the black-hole and gravitational-wave signatures of coexisting sectors. In Sec.~\ref{sec:early}, we trace the complete early-universe thermal history—from inflation and multi-sector reheating to kination freezing and adiabatic initial conditions. In Sec.~\ref{sec:predictions}, we list our falsifiable observational tests, and we conclude with future extensions in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
+The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:coincidences}, we discuss cosmic coincidences as qualitative ans{\"a}tze. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating evade $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 19 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8$, and Planck 2018 data points, and our \texttt{CAMB}-calibrated MCMC constraints. In Sec.~\ref{sec:s8}, we present exact \texttt{CAMB} Boltzmann CMB and $P(k)$ spectra for a light dark sector, and in Sec.~\ref{sec:desi}, we compare the thawing curve against DESI+CMB+Pantheon+ $(w_0, w_a)$ bounds. In Sec.~\ref{sec:qg_gw}, we discuss the species bound on $N$, black-hole evaporation, and gravitational-wave signatures, and in Sec.~\ref{sec:early}, we summarize reheating, $\phi_{\text{init}}$ prior-domination, and adiabatic initial conditions. In Sec.~\ref{sec:predictions}, we list our falsifiable tests, and we conclude in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
 
 \section{Theoretical Formalism and Stability}
 \label{sec:formalism}
@@ -125,12 +125,7 @@ Varying Eq.~\eqref{eq:einstein_action} with respect to $g^{\mu\nu}$ gives the Ei
 \begin{equation}
 G_{\mu\nu} = \frac{1}{M_{\text{Pl}}^2} \left( T_{\mu\nu}^{(k)} + \sum_{j \neq k} T_{\mu\nu}^{(j)} + T_{\mu\nu}^{(\phi)} \right),
 \end{equation}
-where $k$ denotes the observer's gauge sector. By the Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$, and noting that $T^{\text{dark}} = g^{\mu\nu}T_{\mu\nu}^{\text{dark}} = -\rho_{\text{dark}}$ in $(-+++)$ signature, energy-momentum exchange between $\phi$ and the dark sectors satisfies:
-\begin{align}
-\nabla^\mu T_{\mu\nu}^{\text{dark}} &= -\frac{\beta_{\text{eff}}}{M_{\text{Pl}}}\,T^{\text{dark}}\,\partial_\nu\phi, \\
-\nabla^\mu T_{\mu\nu}^{(\phi)} &= +\frac{\beta_{\text{eff}}}{M_{\text{Pl}}}\,T^{\text{dark}}\,\partial_\nu\phi,
-\end{align}
-while $\nabla^\mu T_{\mu\nu}^{(k)} = 0$ for the observer's sector ($\beta_k = 0$).
+where $k$ denotes the observer's gauge sector. Under $\beta_i = 0$ across all sectors, each stress-energy tensor is covariantly conserved separately ($\nabla^\mu T_{\mu\nu}^{(i)} = 0$, $\nabla^\mu T_{\mu\nu}^{(\phi)} = 0$).
 
 For a spatially flat FLRW metric $ds^2 = -dt^2 + a(t)^2 d\mathbf{x}^2$, all sectors share a single scale factor $a(t)$ and Hubble rate $H(t) = \dot{a}/a$:
 \begin{equation}
@@ -138,19 +133,17 @@ For a spatially flat FLRW metric $ds^2 = -dt^2 + a(t)^2 d\mathbf{x}^2$, all sect
 \end{equation}
 with $\rho_{\text{obs}} \equiv \rho_k$, $\rho_{\text{dark}} \equiv \sum_{j \neq k} \rho_j$, $\rho_\phi = \frac{1}{2}\dot{\phi}^2 + V_{\text{rel}}(\phi)$, and $p_\phi = \frac{1}{2}\dot{\phi}^2 - V_{\text{rel}}(\phi)$. The background Klein--Gordon and dark-sector continuity equations read:
 \begin{align}
-\ddot{\phi} + 3H\dot{\phi} + \frac{dV_{\text{rel}}}{d\phi} &= \frac{\beta_{\text{eff}}}{M_{\text{Pl}}}\,\rho_{\text{dark}}, \\
-\dot{\rho}_{\text{dark}} + 3H\rho_{\text{dark}} &= -\frac{\beta_{\text{eff}}}{M_{\text{Pl}}}\,\dot{\phi}\,\rho_{\text{dark}}.
+\ddot{\phi} + 3H\dot{\phi} + \frac{dV_{\text{rel}}}{d\phi} &= 0, \\
+\dot{\rho}_{\text{dark}} + 3H\rho_{\text{dark}} &= 0.
 \end{align}
 Because $\phi$ possesses a canonical kinetic term, scalar perturbations propagate with unit sound speed $c_s^2 = 1 > 0$ (free of ghosts and gradient instabilities; see Appendix~\ref{app:stability}). Furthermore, $\rho_\phi + p_\phi = \dot{\phi}^2 \ge 0$ and $\rho_\phi \ge 0$ everywhere, strictly satisfying the Null and Weak Energy Conditions ($w_\phi \equiv p_\phi/\rho_\phi \ge -1$) and forbidding phantom instabilities. Cosmic acceleration ($\ddot{a} > 0$) occurs whenever the Strong Energy Condition is violated ($\dot{\phi}^2 < V_{\text{rel}}(\phi)$).
 
 \subsection{Sub-Horizon Linear Perturbations}
-To confront structure-growth data ($f\sigma_8(z)$), we track the linear density contrasts $\delta_{\text{obs}} \equiv \delta\rho_{\text{obs}}/\rho_{\text{obs}}$ and $\delta_{\text{dark}} \equiv \delta\rho_{\text{dark}}/\rho_{\text{dark}}$ in $e$-fold time $N = \ln a$ (denoting $' \equiv d/dN$ and $E \equiv H/H_0$). In the sub-horizon quasi-static limit ($k \gg aH$), the coupled perturbation equations are:
-\begin{align}
-\delta_{\text{obs}}'' + \left(2 + \frac{E'}{E}\right)\delta_{\text{obs}}' - \frac{3}{2E^2}\left(\tilde{\rho}_{\text{obs}}\delta_{\text{obs}} + \tilde{\rho}_{\text{dark}}\delta_{\text{dark}}\right) &= 0, \\
-\delta_{\text{dark}}'' + \left(2 + \frac{E'}{E} - \beta_{\text{eff}}\frac{\phi'}{M_{\text{Pl}}}\right)\delta_{\text{dark}}' - \frac{3}{2E^2}\Big[\tilde{\rho}_{\text{obs}}\delta_{\text{obs}} \nonumber \\
-+ \left(1 + 2\beta_{\text{eff}}^2\right)\tilde{\rho}_{\text{dark}}\delta_{\text{dark}}\Big] &= 0,
-\end{align}
-where $\tilde{\rho}_i \equiv \rho_i / (3 M_{\text{Pl}}^2 H_0^2)$. Dark-sector perturbations thus experience an enhanced effective Newton's constant $G_{\text{eff,dark}} = G(1 + 2\beta_{\text{eff}}^2)$ mediated by $\phi$ exchange, while the total matter perturbation $\delta_m = (\tilde{\rho}_{\text{obs}}\delta_{\text{obs}} + \tilde{\rho}_{\text{dark}}\delta_{\text{dark}})/(\tilde{\rho}_{\text{obs}} + \tilde{\rho}_{\text{dark}})$ determines the linear growth rate $f(z) = d\ln\delta_m/dN$ and $f\sigma_8(z)$.
+To confront structure-growth data ($f\sigma_8(z)$), we track the linear matter density contrast $\delta_m \equiv \delta\rho_m/\rho_m$ in $e$-fold time $N = \ln a$ (denoting $' \equiv d/dN$ and $E \equiv H/H_0$). In the sub-horizon quasi-static limit ($k \gg aH$) with $\beta_i = 0$:
+\begin{equation}
+\delta_m'' + \left(2 + \frac{E'}{E}\right)\delta_m' - \frac{3}{2E^2}\tilde{\rho}_m\,\delta_m = 0,
+\end{equation}
+where $\tilde{\rho}_m \equiv (\rho_{\text{obs}} + \rho_{\text{dark}}) / (3 M_{\text{Pl}}^2 H_0^2)$, determining $f(z) = d\ln\delta_m/dN$ and $f\sigma_8(z)$.
 
 \section{Cosmic Coincidences as Qualitative Ans{\"a}tze}
 \label{sec:coincidences}
@@ -179,7 +172,7 @@ Because $\mathcal{L}_j \neq \mathcal{L}_k$ across sectors, indexical symmetry av
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{data_vs_model_residuals.png}
-    \caption{Direct comparison of the refitted $\Lambda$CDM baseline ($\Omega_{m,0}=0.2906$, dashed), the uncoupled single-component benchmark ($\phi_{\text{init}}=1.6\,M_{\text{Pl}}, f_{\text{light}} = 0$, solid), and the joint 4D MCMC median ($\phi_{\text{init}}=2.56\,M_{\text{Pl}}, f_{\text{light}} = 0.053$, dot-dashed) against DESI 2024 VI BAO transverse distance $D_M/(z r_d)$ (left), radial Hubble distance $D_H/r_d$ (center), and BOSS/eBOSS DR16 linear growth $f\sigma_8(z)$ (right).}
+    \caption{Direct comparison of the refitted $\Lambda$CDM baseline ($\Omega_{m,0}=0.2905$, dashed), the single-component benchmark ($\phi_{\text{init}}=1.6\,M_{\text{Pl}}, f_{\text{light}} = 0$, solid), and the \texttt{CAMB}-calibrated 4D MCMC median ($\phi_{\text{init}}=2.68\,M_{\text{Pl}}, f_{\text{light}} = 0.027$, dot-dashed) against DESI 2024 VI BAO transverse distance $D_M/(z r_d)$ (left), radial Hubble distance $D_H/r_d$ (center), and BOSS/eBOSS DR16 linear growth $f\sigma_8(z)$ (right).}
     \label{fig:residuals}
 \end{figure*}
 
@@ -213,8 +206,8 @@ Scanning $(\lambda, \phi_{\text{init}}, \beta_{\text{eff}})$ with $\Delta N_{\te
     \item \emph{Growth Sensitivity to $\beta_{\text{eff}}$:} Because $G_{\text{eff,dark}} = G(1 + 2\beta_{\text{eff}}^2)$ depends quadratically on $\beta_{\text{eff}}$, any non-zero coupling enhances dark-matter clustering and pushes $S_8$ upward (e.g., $\beta_{\text{eff}} = 0.08$ raises $S_8$ by $+3.8\%$ to $\approx 0.860$).
 \end{itemize}
 
-\subsection{Joint 19-Point Dataset, Self-Consistent Light Sector, and Priors}
-To test the multi-sector dark-matter hypothesis self-consistently without post-hoc transfer-function edits, we include a subdominant $m_{\text{light}} = 25\text{ eV}$ thermal light-relic fraction $f_{\text{light}} \in [0, 0.25]$ directly inside the MCMC likelihood. For each $(\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0)$ sample (with flat priors $\phi_{\text{init}}/M_{\text{Pl}} \in [1.4, 3.5]$, $\Omega_{m,0} \in [0.22, 0.40]$, $H_0 \in [63, 72]\text{ km s}^{-1}\text{ Mpc}^{-1}$), the code self-consistently computes both $(T_{\text{light}}/T_\nu)^3 = f_{\text{light}}\Omega_{\text{DM}}h^2 (94\text{ eV}/25\text{ eV}) \implies \Delta N_{\text{eff}} = (T_{\text{light}}/T_\nu)^4$ and the mixed Eisenstein--Hu + Viel et al.\ $\sigma_8(f_{\text{light}})$ suppression applied simultaneously to $f\sigma_8(z)$ and $S_8$. The joint 19-point likelihood comprises the 11 correlated DESI 2024 VI BAO points, 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points (Table~\ref{tab:data}), the DES Y3 $3\times 2$pt weak-lensing constraint $S_8 = 0.776 \pm 0.017$, and the 2 Planck 2018 TT,TE,EE+lowE priors.
+\subsection{Joint 19-Point Dataset, \texttt{CAMB} Calibration, and Priors}
+To avoid uncalibrated small-scale extrapolations, we compute the exact Boltzmann transfer and CMB impact of a subdominant thermal light-relic sector using \texttt{CAMB}~\cite{camb} (\texttt{meffsterile} with $\Delta N_{\text{eff}} = 0.5\,f_{\text{light}}$, corresponding to physical masses $m \approx 8.5\text{--}10.1\text{ eV}$ for $f_{\text{light}} \in [0.04, 0.08]$). For each sample $(\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0)$ with flat priors $\phi_{\text{init}}/M_{\text{Pl}} \in [1.4, 3.5]$, $f_{\text{light}} \in [0, 0.14]$, $\Omega_{m,0} \in [0.22, 0.40]$, and $H_0 \in [63, 72]\text{ km s}^{-1}\text{ Mpc}^{-1}$, we interpolate the exact \texttt{CAMB} $\sigma_8(f_{\text{light}})/\sigma_8(0)$ suppression and $\Delta N_{\text{eff}}(f_{\text{light}})$ shift, applying the suppression simultaneously to $f\sigma_8(z)$ and $S_8$. The 19-point likelihood comprises 11 correlated DESI 2024 VI BAO points, 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points (Table~\ref{tab:data}), the DES Y3 $3\times 2$pt weak-lensing constraint $S_8 = 0.776 \pm 0.017$, and 2 Planck 2018 CMB-only priors ($N_{\text{eff}} = 2.92 \pm 0.19$, $H_0 = 67.27 \pm 0.60$). We adopt DES Y3 rather than higher-central-value cosmic-shear analyses (e.g.\ KiDS-Legacy) to test whether a low-$S_8$ prior favors $f_{\text{light}} > 0$, noting that treating the $\Lambda$CDM-derived DES Y3 $S_8$ as a Gaussian and omitting a full \texttt{CAMB} CMB acoustic-peak likelihood are approximations.
 
 \begin{table}[t]
 \centering
@@ -243,43 +236,43 @@ eBOSS QSO & $1.480$ & $f\sigma_8$ & $0.462 \pm 0.045$ & --- \\
 \end{table}
 
 \subsection{Joint MCMC Posterior Results and Model Comparison}
-We sample the 4D joint posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 24 walkers for 1,000 steps (discarding 300 burn-in steps, yielding 16,800 samples with $\tau = [39.8, 42.5, 37.9, 42.0]$ and $\text{ESS} \approx 395$). Refitting 2-parameter $\Lambda$CDM ($\Omega_{m,0}, H_0$) to the identical 19-point likelihood yields $\chi^2_{\Lambda\text{CDM}} = 20.30$ at $\Omega_{m,0} = 0.2906$ ($S_8 = 0.7828$) and $H_0 = 67.25\text{ km s}^{-1}\text{ Mpc}^{-1}$ (Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}).
+We sample the 4D joint posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 24 walkers for 1,500 steps (discarding 300 burn-in steps, yielding 28,800 samples with $\tau = [61.7, 52.0, 48.8, 45.6]$ and $\text{ESS} \approx 466$). Refitting 2-parameter $\Lambda$CDM ($\Omega_{m,0}, H_0$) to the identical 19-point likelihood yields $\chi^2_{\Lambda\text{CDM}} = 20.29$ at $\Omega_{m,0} = 0.2905$ ($S_8 = 0.7829$) and $H_0 = 67.25\text{ km s}^{-1}\text{ Mpc}^{-1}$ (Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}).
 
 \begin{table}[h]
 \centering
-\caption{Joint 19-point 4D MCMC posterior constraints ($68\%$ and $95\%$ CL) including DES Y3 $S_8$, compared to refitted $\Lambda$CDM.}
+\caption{\texttt{CAMB}-calibrated 19-point 4D MCMC posterior constraints ($68\%$ and $95\%$ CL) including DES Y3 $S_8$, compared to refitted $\Lambda$CDM.}
 \label{tab:mcmc}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 Parameter & $68\%$ CL & $95\%$ CL \\
 \midrule
-$\phi_{\text{init}}/M_{\text{Pl}}$ & $2.56^{+0.62}_{-0.62}$ & $[1.61,\, 3.45]$ \\
-$f_{\text{light}}$ ($m_{\text{light}}=25\text{ eV}$) & $0.053^{+0.055}_{-0.037}$ & $[0.003,\, 0.161]$ \\
-$\Omega_{m,0}$ & $0.299^{+0.010}_{-0.009}$ & $[0.282,\, 0.320]$ \\
-$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.21^{+0.54}_{-0.58}$ & $[66.08,\, 68.32]$ \\
+$\phi_{\text{init}}/M_{\text{Pl}}$ & $2.68^{+0.56}_{-0.69}$ & $[1.63,\, 3.47]$ \\
+$f_{\text{light}}$ ($m \approx 8.5\text{--}10\text{ eV}$) & $0.027^{+0.032}_{-0.019}$ & $[0.001,\, 0.096]$ \\
+$\Omega_{m,0}$ & $0.299^{+0.011}_{-0.009}$ & $[0.282,\, 0.321]$ \\
+$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.27^{+0.59}_{-0.59}$ & $[66.15,\, 68.40]$ \\
 \midrule
-\multicolumn{3}{l}{Joint Multi-Sector ($k=4$): $\chi^2_{\min} = 20.30$ vs.\ Refit $\Lambda$CDM ($k=2$): $\chi^2 = 20.30$} \\
-\multicolumn{3}{l}{$\Delta\chi^2 = 0.00$, $\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$ ($\text{ESS} \approx 395$)} \\
+\multicolumn{3}{l}{Joint Multi-Sector ($k=4$): $\chi^2_{\min} = 20.30$ vs.\ Refit $\Lambda$CDM ($k=2$): $\chi^2 = 20.29$} \\
+\multicolumn{3}{l}{$\Delta\chi^2 = +0.01$, $\Delta\text{AIC} = +4.01$, $\Delta\text{BIC} = +5.89$ ($\text{ESS} \approx 466$)} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-In the joint 19-point fit, $\Lambda$CDM lowers $\Omega_{m,0}$ to $0.2906$ to accommodate DES Y3 $S_8$, whereas the multi-sector model retains $\Omega_{m,0} = 0.299 \pm 0.009$ and fits a subdominant light-sector fraction $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($< 0.161$ at $95\%$ CL) at identical $\chi^2 = 20.30$ ($\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$).
+Because $\Lambda$CDM already fits DES Y3 $S_8$ well by lowering $\Omega_{m,0}$ to $0.2905$, the multi-sector model is strictly disfavored by parsimony ($\Delta\text{AIC} = +4.01$, $\Delta\text{BIC} = +5.89$); the joint fit shows that a subdominant light sector is \emph{allowed} ($f_{\text{light}} < 0.096$ at $95\%$ CL, shifting the $\Omega_{m,0}$ trade-off to $0.299$), not statistically required, while $\phi_{\text{init}}$ remains prior-dominated over $[1.63, 3.47]\,M_{\text{Pl}}$.
 
-\section{Illustrative Small-Scale $P(k)$ Sensitivity}
+\section{Exact \texttt{CAMB} Boltzmann CMB and Matter Power Spectra}
 \label{sec:s8}
-If the dark-matter budget $\rho_{\text{dark}} = \sum_{j \neq k} \rho_j$ includes a subdominant thermal light-relic sector alongside a dominant cold sector, free-streaming suppresses the linear matter power spectrum $P(k)$ at $k \gtrsim 0.3\,h\,\text{Mpc}^{-1}$ while leaving BAO scales ($k \sim 0.02\text{--}0.15\,h\,\text{Mpc}^{-1}$) largely untouched. For a thermal fermion of mass $m_{\text{light}} \approx 25\text{ eV}$ cooled to $T_{\text{light}} \approx 0.25\,T_\nu$, the standard relic abundance is $\Omega_{\text{light}} h^2 \simeq (m_{\text{light}}/94\text{ eV})(T_{\text{light}}/T_\nu)^3 \approx 0.004$, corresponding to $f_{\text{light}} \approx 3\text{--}5\%$ of $\Omega_{\text{DM}}$ and negligible $\Delta N_{\text{eff}} < 0.01$.
+To verify that a subdominant light dark-sector fermion does not distort the CMB acoustic peaks, we evaluate the full Boltzmann hierarchy in \texttt{CAMB} ($\ell \in [2, 2500]$, $k \in [10^{-4}, 5]\,h\,\text{Mpc}^{-1}$) at $\Omega_b h^2 = 0.02237$, $\Omega_{\text{DM}} h^2 = 0.1200$, $H_0 = 67.4$, and $w_0 = -0.930, w_a = -0.117$ (Fig.~\ref{fig:pk}).
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{matter_power_S8.png}
-    \caption{Illustrative sensitivity of the linear matter power spectrum $P(k)$ (left) and $S_8$ (right) to a subdominant light-relic sector ($f_{\text{light}}, m_{\text{light}}$) at fixed $\Omega_{m,0} = 0.302$, $n_s = 0.965$, computed without a joint refit to $f\sigma_8(z)$ or CMB lensing.}
+    \includegraphics[width=\textwidth]{camb_boltzmann_spectra.png}
+    \caption{Exact \texttt{CAMB} Boltzmann comparison: CMB temperature residuals $\Delta C_\ell^{TT}/C_\ell^{TT,\Lambda\text{CDM}}$ (left) and linear matter power spectrum $P(k)$ (right) for $\Lambda$CDM ($S_8 = 0.831$), Weyl DE ($f_{\text{light}}=0$, $S_8 = 0.824$), and multi-sector models with $f_{\text{light}} = 0.04\text{--}0.08$ ($m = 8.5\text{--}10.1\text{ eV}$, $\Delta N_{\text{eff}} = 0.02\text{--}0.04$), keeping $\max|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 2.65\%$ and $r_d = 147.07\text{--}147.09\text{ Mpc}$.}
     \label{fig:pk}
 \end{figure*}
 
-Figure~\ref{fig:pk} illustrates the resulting $P(k)$ suppression using the Eisenstein--Hu $T_{\text{CDM}}(k)$ combined with the Viel et al.\ transfer factor $T_{\text{light}}(k) = [1 + (\alpha_{\text{fs}} k)^{2\nu}]^{-5/\nu}$ ($\nu = 1.12$) at fixed $\Omega_{m,0} = 0.302$, $n_s = 0.965$. For $f_{\text{light}} = 5\%$ and $m_{\text{light}} = 20\text{ eV}$, $S_8$ shifts modestly from $0.814$ to $0.794$; larger reductions ($S_8 \approx 0.76\text{--}0.78$) require $f_{\text{light}} \sim 8\text{--}14\%$ (e.g.\ via non-thermal production). Because adding a light component also modifies $f\sigma_8(z)$ and CMB lensing, a full joint Boltzmann refit is left to future work.
+At $f_{\text{light}} = 0.06$ ($m = 9.4\text{ eV}$, $\Delta N_{\text{eff}} = 0.03$), \texttt{CAMB} yields $S_8 = 0.7843$ (down from $\Lambda$CDM's $0.8311$ at fixed Planck $\Omega_m h^2$) with $r_d = 147.08\text{ Mpc}$ (vs.\ $147.10\text{ Mpc}$) and $\max|\Delta C_\ell^{TT}/C_\ell^{TT}| = 2.60\%$ across $\ell \in [30, 2000]$, confirming CMB acoustic-peak viability.
 
 \section{Comparison with DESI + CMB + Pantheon+ CPL Bounds}
 \label{sec:desi}
@@ -334,7 +327,7 @@ By contrast, the dark-matter budget ($\sum_{j \neq k} \Omega_{j,0} \approx 0.25$
 
 \section{Discussion and Conclusions}
 \label{sec:conclusion}
-We have formulated Relational Multi-Sector Cosmology as a consistent single-metric effective field theory combining non-identical gauge sectors with a softly broken Weyl-sequestered split modulus $\chi$. Under universal $\chi$-locked conformal alignment ($\beta_i = 0$), the theory satisfies Solar System PPN bounds and reduces at the background level to Starobinsky-plateau quintessence ($\lambda_{\text{th}} = \sqrt{2/3}$). In a self-consistent 19-point joint MCMC fit ($k=4$, $\text{ESS} \approx 395$) combining correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8$, and Planck 2018 CMB-only priors, the model achieves $\chi^2_{\min} = 20.30$ (matching refitted $\Lambda$CDM's $20.30$, $\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$) while fitting a subdominant $25\text{ eV}$ light-sector fraction $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($< 0.161$ at $95\%$ CL) at $\Omega_{m,0} = 0.299 \pm 0.009$.
+We have formulated Relational Multi-Sector Cosmology as a consistent single-metric effective field theory combining non-identical gauge sectors with a softly broken Weyl-sequestered split modulus $\chi$. Under universal $\chi$-locked conformal alignment ($\beta_i = 0$), the theory satisfies Solar System PPN bounds and reduces at the background level to Starobinsky-plateau quintessence ($\lambda_{\text{th}} = \sqrt{2/3}$). Using \texttt{CAMB} for a subdominant light dark-sector fermion ($m \approx 8.5\text{--}10.1\text{ eV}$, $\Delta N_{\text{eff}} = 0.02\text{--}0.04$), we verified CMB acoustic-peak consistency ($\max|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 2.65\%$) alongside small-scale $P(k)$ suppression. In a \texttt{CAMB}-calibrated 19-point joint MCMC ($k=4$, $\text{ESS} \approx 466$), the model obtains $\chi^2_{\min} = 20.30$ versus refitted $\Lambda$CDM's $20.29$ ($\Delta\text{AIC} = +4.01$, $\Delta\text{BIC} = +5.89$), showing that a light sector is allowed ($f_{\text{light}} < 0.096$ at $95\%$ CL) rather than required, while $\phi_{\text{init}}$ remains prior-dominated.
 
 Several concrete avenues remain for future investigation:
 \begin{enumerate}

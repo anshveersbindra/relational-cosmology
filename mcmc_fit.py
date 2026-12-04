@@ -7,12 +7,16 @@ import emcee
 import corner
 
 from toy_model import OMEGA_B0, OMEGA_GAMMA0, omega_rad_total
-from small_scale_power import eisenstein_hu_transfer, wdm_suppression, compute_sigma8
 
-SIGMA8_REF = 0.811
+SIGMA8_REF = 0.8114
 C_LIGHT = 299792.458
 LAM_TH = np.sqrt(2.0 / 3.0)
-M_LIGHT_EV = 25.0
+
+# Load exact CAMB Boltzmann suppression and Delta N_eff table
+_CAMB_TAB = np.load("/Users/anshveerbindra/Documents/Relational Cosmology/camb_suppression_table.npz")
+_F_GRID = _CAMB_TAB["f_grid"]
+_SUPP_GRID = _CAMB_TAB["supp_grid"]
+_DNEFF_GRID = _CAMB_TAB["dneff_grid"]
 
 # DESI 2024 VI (arXiv:2404.03002, Table 1) with D_M-D_H correlations r
 DESI_ISO_DATA = [
@@ -39,31 +43,13 @@ RSD_FS8_DATA = [
 # DES Y3 3x2pt weak-lensing S8 (Abbott et al. 2022, PRD 105, 023520)
 S8_DES_Y3 = (0.776, 0.017)
 
-# Precompute k-grid for fast sigma8(f_light) suppression lookup
-K_GRID = np.geomspace(1e-4, 20.0, 600)
-
-
-def light_sector_effects(f_light, omega_m0, H0):
-    """Self-consistent Delta N_eff and sigma8 suppression from a 25 eV thermal light sector."""
+def light_sector_effects(f_light):
+    """Exact CAMB-interpolated Delta N_eff and sigma8 suppression for light dark sector."""
     if f_light <= 1e-6:
         return 0.0, 1.0
-    h = H0 / 100.0
-    omega_dm_h2 = (omega_m0 - OMEGA_B0) * (h ** 2)
-    # Thermal fermion relic relation: Omega_light * h^2 = (m / 94 eV) * (T_light / T_nu)^3
-    t_ratio_3 = f_light * omega_dm_h2 * 94.0 / M_LIGHT_EV
-    delta_neff = t_ratio_3 ** (4.0 / 3.0)
-
-    T_cdm = eisenstein_hu_transfer(K_GRID, omega_m=omega_m0, omega_b=OMEGA_B0, h=h)
-    P_cdm = (K_GRID ** 0.965) * (T_cdm ** 2)
-    sig8_cdm = compute_sigma8(K_GRID, P_cdm)
-
-    omega_wdm = f_light * (omega_m0 - OMEGA_B0)
-    T_mix = (1.0 - f_light) * T_cdm + f_light * T_cdm * wdm_suppression(
-        K_GRID, m_wdm_kev=M_LIGHT_EV / 1e3, omega_wdm=omega_wdm, h=h
-    )
-    P_mix = (K_GRID ** 0.965) * (T_mix ** 2)
-    suppression = compute_sigma8(K_GRID, P_mix) / sig8_cdm
-    return delta_neff, suppression
+    dneff = float(np.interp(f_light, _F_GRID, _DNEFF_GRID))
+    supp = float(np.interp(f_light, _F_GRID, _SUPP_GRID))
+    return dneff, supp
 
 
 def compute_rd(H0, omega_m0, delta_neff):
@@ -208,7 +194,7 @@ def eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff):
 
 def log_prior(theta):
     phi_init, f_light, omega_m0, H0 = theta
-    if not (1.4 <= phi_init <= 3.5 and 0.0 <= f_light <= 0.25 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
+    if not (1.4 <= phi_init <= 3.5 and 0.0 <= f_light <= 0.14 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
         return -np.inf
     return 0.0
 
@@ -216,7 +202,7 @@ def log_prior(theta):
 def log_likelihood(theta):
     phi_init, f_light, omega_m0, H0 = theta
     try:
-        delta_neff, supp = light_sector_effects(f_light, omega_m0, H0)
+        delta_neff, supp = light_sector_effects(f_light)
         z_bg, E_bg, z_p, fs8_p, S8_0 = solve_theory(LAM_TH, phi_init, delta_neff, omega_m0, supp)
         return -0.5 * eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff)
     except Exception:
@@ -247,7 +233,7 @@ if __name__ == "__main__":
     print(f"Refitted LCDM (k=2, incl. DES Y3 S8): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}, S8={s8_lcdm:.4f}")
 
     # 4D Joint MCMC (phi_init, f_light, Omega_m0, H0)
-    ndim, nwalkers, nsteps, burn = 4, 24, 1000, 300
+    ndim, nwalkers, nsteps, burn = 4, 24, 1500, 300
     rng = np.random.default_rng(42)
     p0 = np.column_stack([
         rng.uniform(1.6, 3.0, nwalkers),

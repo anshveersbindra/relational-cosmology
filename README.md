@@ -12,7 +12,7 @@
 
 ## Summary
 
-**Relational Multi-Sector Cosmology** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($`G_{\text{total}} = \bigotimes_{i=1}^N G_i`$) coexist on a single four-dimensional Lorentzian manifold, replacing $`\mathbb{Z}_2`$ Mirror Matter with indexical symmetry so that co-located dark sectors can evade Bullet Cluster self-collision, $`\Delta N_{\text{eff}}`$ doubling, and radiative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame split modulus $\chi$ with softly broken scale symmetry ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation yields the Starobinsky/$\alpha$-attractor plateau ($`\lambda_{\text{th}} = \sqrt{2/3}`$). Under universal conformal mass alignment ($`\beta_i = 0`$), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. Confronted against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $`f\sigma_8(z)`$, and Planck 2018 CMB-only priors in a high-ESS ($`\text{ESS} \approx 789`$) 3-parameter MCMC ($k=3$), the model achieves $`\chi^2_{\min} = 19.53`$ versus refitted $\Lambda\text{CDM}$ $\chi^2 = 19.68$ ($`\Delta\text{AIC} = +1.85`$, $`\Delta\text{BIC} = +2.74`$).
+**Relational Multi-Sector Cosmology** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($`G_{\text{total}} = \bigotimes_{i=1}^N G_i`$) coexist on a single four-dimensional Lorentzian manifold, replacing $`\mathbb{Z}_2`$ Mirror Matter with indexical symmetry so that co-located dark sectors can evade Bullet Cluster self-collision, $`\Delta N_{\text{eff}}`$ doubling, and radiative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame split modulus $\chi$ with softly broken scale symmetry ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation yields the Starobinsky/$\alpha$-attractor plateau ($`\lambda_{\text{th}} = \sqrt{2/3}`$). Using the exact `CAMB` Boltzmann solver for a subdominant light dark fermion ($m \approx 8.5\text{--}10.1\,\text{eV}$, $`\Delta N_{\text{eff}} = 0.02\text{--}0.04`$), we verify CMB acoustic-peak consistency ($`\max|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 2.65\%`$) alongside $P(k)$ suppression, and run a `CAMB`-calibrated 19-point MCMC ($`\text{ESS} \approx 466`$).
 
 ### Key Derived Equations
 
@@ -36,18 +36,18 @@ $$
 
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
-| **Refitted LambdaCDM** ($k=2$, 19 pts incl. DES Y3 $S_8$) | $\chi^2 = 20.30$ | $`\Omega_{m,0} = 0.2906`$, $`H_0 = 67.25`$, $`S_8 = 0.7828`$ |
-| **Joint Multi-Sector MCMC** ($k=4$, 19 pts) | $`\chi^2_{\min} = 20.30`$ | $`\Delta\chi^2 = 0.00`$, $`\Delta\text{AIC} = +4.00`$, $`\Delta\text{BIC} = +5.89`$ ($\text{ESS} \approx 395$) |
-| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.56^{+0.62}_{-0.62}$ | $[1.61, 3.45]$ (prior-dominated) |
-| $`f_{\text{light}}`$ ($m_{\text{light}} = 25\,\text{eV}$) | $0.053^{+0.055}_{-0.037}$ | $[0.003, 0.161]$ (self-consistent $\Delta N_{\text{eff}}$ & $\sigma_8$) |
-| $`\Omega_{m,0}`$ | $0.299^{+0.010}_{-0.009}$ | $[0.282, 0.320]$ |
-| $`H_0`$ [km/s/Mpc] | $67.21^{+0.54}_{-0.58}$ | $[66.08, 68.32]$ |
+| **Refitted LambdaCDM** ($k=2$, 19 pts incl. DES Y3 $S_8$) | $\chi^2 = 20.29$ | $`\Omega_{m,0} = 0.2905`$, $`H_0 = 67.25`$, $`S_8 = 0.7829`$ |
+| **CAMB-Calibrated Multi-Sector** ($k=4$, 19 pts) | $`\chi^2_{\min} = 20.30`$ | $`\Delta\chi^2 = +0.01`$, $`\Delta\text{AIC} = +4.01`$, $`\Delta\text{BIC} = +5.89`$ ($\text{ESS} \approx 466$) |
+| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.68^{+0.56}_{-0.69}$ | $[1.63, 3.47]$ (prior-dominated) |
+| $`f_{\text{light}}`$ ($m \approx 8.5\text{--}10\,\text{eV}$) | $0.027^{+0.032}_{-0.019}$ | $[0.001, 0.096]$ (allowed, not required) |
+| $`\Omega_{m,0}`$ | $0.299^{+0.011}_{-0.009}$ | $[0.282, 0.321]$ |
+| $`H_0`$ [km/s/Mpc] | $67.27^{+0.59}_{-0.59}$ | $[66.15, 68.40]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)
 
-### Multi-Sector $P(k)$ Suppression & $S_8$ Tension Resolution
-![Multi-Sector Power Spectrum and S8](matter_power_S8.png)
+### Exact CAMB Boltzmann CMB & Matter Power Spectra
+![CAMB Boltzmann Spectra](camb_boltzmann_spectra.png)
 
 ### 4D MCMC Posterior Contours
 ![MCMC Corner Plot](mcmc_corner.png)
