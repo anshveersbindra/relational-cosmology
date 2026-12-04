@@ -25,7 +25,7 @@ $$
 **Quantized Dark-Sector Coupling Spectrum** ($\beta_k = 0$ for conformal $\chi$-locked sectors, clearing Solar System PPN tests; $\beta_j = 1/\sqrt{6} \approx 0.408$ for confined sectors):
 
 $$
-\beta_j \equiv -M_{\text{Pl}} \frac{d \ln m_j^{\text{E}}}{d\phi} \in \left\{0, \frac{1}{\sqrt{6}}\right\}, \qquad \beta_{\text{eff}} = \frac{f_{\text{conf}}}{\sqrt{6}}
+\beta_j \equiv -M_{\text{Pl}} \frac{d \ln m_j^{\text{E}}}{d\phi} \in \left\lbrace 0, \frac{1}{\sqrt{6}}\right\rbrace, \qquad \beta_{\text{eff}} = \frac{f_{\text{conf}}}{\sqrt{6}}
 $$
 
 ---
