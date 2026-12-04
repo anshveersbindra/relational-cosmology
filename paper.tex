@@ -15,7 +15,7 @@
 \date{\today}
 
 \begin{abstract}
-We present \emph{Relational Multi-Sector Gravity}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. Reference-point agnosticism is formalized as an indexical symmetry: no sector is ontologically privileged, and an observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical gauge sectors naturally evade Bullet Cluster self-collision, early-universe $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse. Starting from a renormalizable Jordan-frame action with a relational split modulus $\chi$ and global vacuum-energy sequestering, we perform an explicit Weyl transformation to the Einstein frame and uniquely derive the dark-energy potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with a fixed geometric slope $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$ and a quantized dark-sector coupling spectrum $\beta_j \in \{0, 1/\sqrt{6}\}$. We derive the coupled background and sub-horizon linear perturbation equations, prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$), verify compliance with Solar System parameterized post-Newtonian (PPN) bounds, and show that the theory strictly satisfies the Null and Weak Energy Conditions ($w_\phi \ge -1$). An MCMC likelihood analysis against 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 priors yields $\chi^2_{\min} = 23.57$ (vs.\ $\chi^2_{\Lambda\text{CDM}} = 26.37$), bounding $\beta_{\text{eff}} = 0.037^{+0.050}_{-0.060}$ ($68\%$ CL) and $\Delta N_{\text{eff}} < 0.212$ ($95\%$ CL). At the exact theoretical prediction $\lambda_{\text{th}} = \sqrt{2/3}$ ($\beta_{\text{eff}}=0$, $\phi_{\text{init}}=1.6\,M_{\text{Pl}}$), the model yields $w_0 = -0.927$, $w_a = -0.117$, $S_8 = 0.8206$, and $\chi^2 = 24.67$.
+We present \emph{Relational Multi-Sector Gravity}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. Reference-point agnosticism is formalized as an indexical symmetry: no sector is ontologically privileged, and an observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical gauge sectors can evade Bullet Cluster self-collision, early-universe $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are non-radiative. Starting from a Jordan-frame action with a relational split modulus $\chi$ and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$ and a two-limit coupling benchmark $\beta_j \in \{0, 1/\sqrt{6}\}$. We explicitly note that the amplitude $V_0 \propto \kappa/\xi^2 \sim 10^{-120}M_{\text{Pl}}^4$ remains a fine-tuned coupling ratio and that Solar System PPN bounds require scale-invariant $\chi$-locking of $\Lambda_{\text{QCD}}$ in the visible sector. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). An MCMC fit with $\lambda_{\text{th}} = \sqrt{2/3}$ against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 TT,TE,EE+lowE priors yields $\chi^2_{\min} = 18.58$ versus refitted $\Lambda$CDM $\chi^2 = 19.68$ ($\Delta\text{AIC} = +2.89$, $\Delta\text{BIC} = +4.67$), bounding $\beta_{\text{eff}} = 0.081^{+0.051}_{-0.066}$ ($68\%$ CL) and $\Delta N_{\text{eff}} < 0.274$ ($95\%$ CL).
 \end{abstract}
 
 \maketitle
@@ -108,17 +108,17 @@ Substituting $\chi^2 = (M_{\text{Pl}}^2/\xi)\,e^{\sqrt{2/3}\,\phi/M_{\text{Pl}}}
 \label{eq:Vrel}
 V_{\text{rel}}(\phi) = V_0 \left(1 - e^{-\lambda_{\text{th}} \frac{\phi}{M_{\text{Pl}}}}\right)^2, \qquad \lambda_{\text{th}} = \sqrt{\frac{2}{3}} \approx 0.8165,
 \end{equation}
-with $V_0 = \kappa M_{\text{Pl}}^4 / (4\xi^2)$. This is the Starobinsky / $\alpha$-attractor plateau potential ($\alpha = 1$)~\cite{Kallosh2013}, derived here from a renormalizable $\chi^4$ split modulus. Crucially, the exponential slope $\lambda_{\text{th}} = \sqrt{2/3}$ is uniquely predicted by the Weyl geometry rather than tuned by hand.
+with $V_0 = \kappa M_{\text{Pl}}^4 / (4\xi^2)$. This is the Starobinsky / Higgs-inflation / $\alpha$-attractor plateau potential ($\alpha = 1$)~\cite{Bezrukov2008,Kallosh2013}, obtained here from a $\chi^4$ split modulus. While the slope $\lambda_{\text{th}} = \sqrt{2/3}$ is fixed by the Weyl transformation, we emphasize transparently that matching the observed dark-energy scale requires $\kappa / \xi^2 \sim 10^{-120}$ (compared to $\sim 10^{-10}$ in Higgs inflation~\cite{Bezrukov2008}). Conformal sequestering cancels UV vacuum-energy loops~\cite{Kaloper2014}, but does not by itself explain why the tree-level ratio $\kappa/\xi^2$ is tiny or protect a light scalar ($m_\phi \sim H_0$) against radiative mass shifts without additional shift-symmetry protection.
 
-\subsection{Quantized Sector Couplings and Solar System Screening}
-In the Einstein frame, matter fields in sector $i$ couple to the rescaled metric $\Omega^{-2}(\phi)g_{\mu\nu}$. Consider a fermion or scalar in sector $i$ with Jordan-frame mass $M_i$:
+\subsection{Two-Limit Coupling Benchmark and $\Lambda_{\text{QCD}}$ Locking}
+In the Einstein frame, matter fields in sector $i$ couple to the rescaled metric $\Omega^{-2}(\phi)g_{\mu\nu}$. Consider two limiting mass-generation regimes for a sector $i$ with Jordan-frame mass scale $M_i$:
 \begin{itemize}
-    \item \textbf{Conformal / $\chi$-locked masses ($M_i = y_i \chi$):} In the Einstein frame, the physical mass is $m_i^{\text{E}}(\phi) = y_i \chi / \Omega(\chi) \to y_i M_{\text{Pl}}/\sqrt{\xi} = \text{const}$ in the $\xi \gg 1$ limit. Consequently, $\beta_i \equiv -M_{\text{Pl}}\,d\ln m_i^{\text{E}}/d\phi = 0$: the sector decouples completely from $\phi$. Because $G_{\text{total}} = \bigotimes_{i=1}^N G_i$ has no shared renormalizable gauge portals between sectors, radiative corrections to $\beta_k = 0$ from dark-sector loops are suppressed by $M_{\text{Pl}}^{-4}$ (graviton loops only). Thus, the parameterized post-Newtonian (PPN) deviations in sector $k$ satisfy $\gamma_{\text{PPN}} - 1 = 0$ and $\beta_{\text{PPN}} - 1 = 0$ identically, effortlessly clearing Solar System Cassini ($|\gamma_{\text{PPN}} - 1| < 2.3 \times 10^{-5}$) and MICROSCOPE Equivalence Principle ($\eta < 10^{-15}$) bounds without requiring nonlinear chameleon or Vainshtein screening.
-    \item \textbf{Confined / fixed-scale masses ($M_i = \Lambda_{\text{conf},i} = \text{const}$):} If a dark sector's mass arises from an independent confinement scale rather than $\chi$, its Einstein-frame mass scales as:
+    \item \textbf{Scale-invariant / $\chi$-locked masses ($M_i \propto \chi$):} If all mass scales in sector $i$ are generated dynamically by $\chi$ (including dimensional transmutation, $\Lambda_{\text{conf},i} \propto \chi$, as in Higgs--Dilaton cosmology~\cite{Shaposhnikov2009}), then in the Einstein frame $m_i^{\text{E}}(\phi) = y_i \chi / \Omega(\chi) \to \text{const}$ as $\xi \gg 1$, yielding $\beta_i \equiv -M_{\text{Pl}}\,d\ln m_i^{\text{E}}/d\phi = 0$. Crucially, because $\sim 99\%$ of ordinary baryon mass in our Standard Model sector $k$ arises from $\Lambda_{\text{QCD}}$, satisfying Solar System Cassini bounds ($|\gamma_{\text{PPN}} - 1| = 2\beta_k^2/(1+\beta_k^2) < 2.3 \times 10^{-5}$) and MICROSCOPE Equivalence Principle bounds ($\eta < 10^{-15}$) \emph{requires} $\Lambda_{\text{QCD}} \propto \chi$ in sector $k$ rather than a fixed Jordan-frame scale. With $\Lambda_{\text{QCD}}$ locked to $\chi$ and no renormalizable gauge portals between sectors ($G_{\text{total}} = \bigotimes_i G_i$), dark-sector loop corrections to $\beta_k = 0$ are suppressed by $M_{\text{Pl}}^{-4}$.
+    \item \textbf{Explicitly broken scale symmetry ($M_i = \text{const}$):} If a dark sector $j \neq k$ possesses a fixed Jordan-frame mass scale independent of $\chi$, its Einstein-frame mass scales as:
     \begin{equation}
-    m_i^{\text{E}}(\phi) = \frac{\Lambda_{\text{conf},i}}{\Omega(\chi)} = \Lambda_{\text{conf},i} \exp\!\left(-\frac{\phi}{\sqrt{6}\,M_{\text{Pl}}}\right),
+    m_j^{\text{E}}(\phi) = \frac{M_j}{\Omega(\chi)} = M_j \exp\!\left(-\frac{\phi}{\sqrt{6}\,M_{\text{Pl}}}\right),
     \end{equation}
-    predicting a discrete coupling $\beta_i = 1/\sqrt{6} \approx 0.408$. For a multi-sector dark matter ensemble with confined mass fraction $f_{\text{conf}}$, the effective macroscopic coupling is $\beta_{\text{eff}} = f_{\text{conf}} / \sqrt{6}$.
+    giving $\beta_j = 1/\sqrt{6} \approx 0.408$ (the universal conformal coupling of $f(R)$ gravity). Intermediate power-law scalings $M_j \propto \chi^p$ ($0 \le p \le 1$) yield $\beta_j = (1-p)/\sqrt{6}$; thus $\{0, 1/\sqrt{6}\}$ represents a two-limit benchmark for a composite dark-sector mass fraction $f_{\text{conf}}$ with $\beta_{\text{eff}} = f_{\text{conf}} / \sqrt{6}$.
 \end{itemize}
 
 Varying Eq.~\eqref{eq:einstein_action} with respect to $g^{\mu\nu}$ gives the Einstein field equations:
@@ -205,102 +205,84 @@ Scanning $(\lambda, \phi_{\text{init}}, \beta_{\text{eff}})$ with $\Delta N_{\te
     \item \emph{Growth Sensitivity to $\beta_{\text{eff}}$:} Because $G_{\text{eff,dark}} = G(1 + 2\beta_{\text{eff}}^2)$ depends quadratically on $\beta_{\text{eff}}$, any non-zero coupling enhances dark-matter clustering and pushes $S_8$ upward (e.g., $\beta_{\text{eff}} = 0.08$ raises $S_8$ by $+3.8\%$ to $\approx 0.860$).
 \end{itemize}
 
-\subsection{Observational Dataset and Sound Horizon}
-To constrain the parameter space $(\lambda, \beta_{\text{eff}}, \Delta N_{\text{eff}}, H_0)$ at fixed $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$, we construct a joint Gaussian likelihood over 18 data points (summarized in Table~\ref{tab:data}):
+\subsection{Observational Dataset, Covariance, and Priors}
+To constrain the parameter space $(\beta_{\text{eff}}, \Delta N_{\text{eff}}, \Omega_{m,0}, H_0)$ at the Weyl-derived slope $\lambda_{\text{th}} = \sqrt{2/3}$ and fixed $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$, we construct a joint Gaussian likelihood over 18 data points (Table~\ref{tab:data}) with flat priors $\beta_{\text{eff}} \in [-0.15, 0.15]$, $\Delta N_{\text{eff}} \in [0, 0.50]$, $\Omega_{m,0} \in [0.22, 0.40]$, and $H_0 \in [63, 72]\text{ km s}^{-1}\text{ Mpc}^{-1}$:
 \begin{enumerate}
-    \item \textbf{DESI 2024 DR1 BAO (11 points):} Isotropic $D_V/r_d$ and anisotropic $(D_M/r_d, D_H/r_d)$ measurements across $0.30 \le z_{\text{eff}} \le 2.33$~\cite{DESI2024}. For each $(H_0, \Delta N_{\text{eff}})$, we compute the exact drag-epoch sound horizon by direct integration:
-    \begin{equation}
-    r_d(H_0, \Delta N_{\text{eff}}) = \int_{z_d}^{\infty} \frac{c_s(z)}{H(z)}\,dz,
-    \end{equation}
-    with $c_s(z) = c / \sqrt{3(1 + 3\Omega_{b,0}/[4\Omega_{\gamma,0}(1+z)])}$ and the Eisenstein--Hu baryon-drag redshift $z_d(\Omega_b h^2, \Omega_m h^2)$.
+    \item \textbf{DESI 2024 VI BAO (11 points):} Isotropic $D_V/r_d$ and correlated anisotropic $(D_M/r_d, D_H/r_d)$ measurements with cross-correlations $r_{MH}$ across $0.295 \le z_{\text{eff}} \le 2.330$~\cite{DESI2024}. For each $(H_0, \Omega_{m,0}, \Delta N_{\text{eff}})$, we compute the drag-epoch sound horizon $r_d$ by direct integration of $c_s(z)/H(z)$ from the Eisenstein--Hu baryon-drag redshift $z_d$ to $\infty$.
     \item \textbf{BOSS/eBOSS DR16 RSD (5 points):} Consensus $f\sigma_8(z_{\text{eff}})$ growth measurements across $0.38 \le z_{\text{eff}} \le 1.48$~\cite{Alam2021}.
-    \item \textbf{Planck 2018 Priors (2 points):} $N_{\text{eff}} = 2.99 \pm 0.17$ (with physical prior $\Delta N_{\text{eff}} \ge 0$) and $H_0 = 67.4 \pm 0.5\text{ km s}^{-1}\text{ Mpc}^{-1}$~\cite{Planck2018}.
+    \item \textbf{Planck 2018 TT,TE,EE+lowE Priors (2 points):} To avoid double-counting BAO data, we use the CMB-only (without BAO) Planck 2018 constraints $N_{\text{eff}} = 2.92 \pm 0.19$ (with physical prior $\Delta N_{\text{eff}} \ge 0$) and $H_0 = 67.27 \pm 0.60\text{ km s}^{-1}\text{ Mpc}^{-1}$~\cite{Planck2018}.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Observational BAO~\cite{DESI2024} and RSD $f\sigma_8(z)$~\cite{Alam2021} data points used in the MCMC likelihood.}
+\caption{Exact DESI 2024 VI BAO~\cite{DESI2024} (with $D_M$--$D_H$ correlation $r_{MH}$) and BOSS/eBOSS DR16 RSD $f\sigma_8(z)$~\cite{Alam2021} data points used in the MCMC likelihood.}
 \label{tab:data}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{llcc}
+\begin{tabular}{llccc}
 \toprule
-Survey / Tracer & $z_{\text{eff}}$ & Observable & Measurement \\
+Survey / Tracer & $z_{\text{eff}}$ & Observable & Measurement & $r_{MH}$ \\
 \midrule
-DESI BGS & $0.30$ & $D_V/r_d$ & $7.93 \pm 0.15$ \\
-DESI LRG1 & $0.51$ & $D_M/r_d,\; D_H/r_d$ & $13.62 \pm 0.25,\; 20.98 \pm 0.61$ \\
-DESI LRG2 & $0.71$ & $D_M/r_d,\; D_H/r_d$ & $16.81 \pm 0.28,\; 20.08 \pm 0.60$ \\
-DESI LRG+ELG & $0.93$ & $D_M/r_d,\; D_H/r_d$ & $21.71 \pm 0.28,\; 17.88 \pm 0.35$ \\
-DESI ELG2 & $1.32$ & $D_M/r_d,\; D_H/r_d$ & $27.79 \pm 0.55,\; 13.69 \pm 0.35$ \\
-DESI Ly$\alpha$ & $2.33$ & $D_M/r_d,\; D_H/r_d$ & $39.71 \pm 0.94,\; 8.44 \pm 0.23$ \\
+DESI BGS & $0.295$ & $D_V/r_d$ & $7.93 \pm 0.15$ & --- \\
+DESI LRG1 & $0.510$ & $D_M/r_d,\; D_H/r_d$ & $13.62 \pm 0.25,\; 20.98 \pm 0.61$ & $-0.445$ \\
+DESI LRG2 & $0.706$ & $D_M/r_d,\; D_H/r_d$ & $16.85 \pm 0.32,\; 20.08 \pm 0.60$ & $-0.420$ \\
+DESI LRG3+ELG1 & $0.930$ & $D_M/r_d,\; D_H/r_d$ & $21.71 \pm 0.28,\; 17.88 \pm 0.35$ & $-0.389$ \\
+DESI ELG2 & $1.317$ & $D_M/r_d,\; D_H/r_d$ & $27.79 \pm 0.69,\; 13.82 \pm 0.42$ & $-0.444$ \\
+DESI Ly$\alpha$ QSO & $2.330$ & $D_M/r_d,\; D_H/r_d$ & $39.71 \pm 0.94,\; 8.52 \pm 0.17$ & $-0.477$ \\
 \midrule
-BOSS DR12 & $0.38$ & $f\sigma_8$ & $0.497 \pm 0.045$ \\
-BOSS DR12 & $0.51$ & $f\sigma_8$ & $0.459 \pm 0.038$ \\
-eBOSS LRG & $0.698$ & $f\sigma_8$ & $0.473 \pm 0.044$ \\
-eBOSS ELG & $0.85$ & $f\sigma_8$ & $0.315 \pm 0.095$ \\
-eBOSS QSO & $1.480$ & $f\sigma_8$ & $0.462 \pm 0.045$ \\
+BOSS DR12 & $0.38$ & $f\sigma_8$ & $0.497 \pm 0.045$ & --- \\
+BOSS DR12 & $0.51$ & $f\sigma_8$ & $0.459 \pm 0.038$ & --- \\
+eBOSS LRG & $0.698$ & $f\sigma_8$ & $0.473 \pm 0.044$ & --- \\
+eBOSS ELG & $0.85$ & $f\sigma_8$ & $0.315 \pm 0.095$ & --- \\
+eBOSS QSO & $1.480$ & $f\sigma_8$ & $0.462 \pm 0.045$ & --- \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\subsection{MCMC Posterior Results}
-We sample the 4D posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 16 walkers for 300 steps (discarding the first 100 burn-in steps, yielding 3,200 posterior samples). The resulting $68\%$ and $95\%$ credible intervals are shown in Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}, and the direct data-vs-model comparison is shown in Fig.~\ref{fig:residuals}.
+\subsection{MCMC Posterior Results and Model Comparison}
+We sample the 4D posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 24 walkers for 600 steps (discarding 200 burn-in steps, yielding 9,600 samples with integrated autocorrelation times $\tau = [39.8, 42.4, 24.8, 33.1]$ and effective sample size $\text{ESS} \approx 226$). At $z = 100$, dark-matter perturbations are initialized in the consistent growing mode $\delta_{\text{dark}} \propto a^{p_+}$ with $p_+ = \frac{1}{4}\left[-1 + \sqrt{1 + 24(1 + 2\beta_{\text{eff}}^2 f_{\text{DM}})}\right]$. For a fair baseline comparison, we also refit 2-parameter $\Lambda$CDM ($\Omega_{m,0}, H_0$) to the identical 18-point likelihood, obtaining $\chi^2_{\Lambda\text{CDM}} = 19.68$ at $\Omega_{m,0} = 0.2980$ and $H_0 = 67.23\text{ km s}^{-1}\text{ Mpc}^{-1}$ (Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}).
 
 \begin{table}[h]
 \centering
-\caption{MCMC posterior constraints ($68\%$ and $95\%$ CL) and comparison with $\Lambda$CDM and the exact Weyl-geometry prediction $\lambda_{\text{th}} = \sqrt{2/3}$.}
+\caption{MCMC posterior constraints ($68\%$ and $95\%$ CL) at $\lambda_{\text{th}} = \sqrt{2/3}$ ($\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$) compared to refitted 2-parameter $\Lambda$CDM.}
 \label{tab:mcmc}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 Parameter & $68\%$ CL & $95\%$ CL \\
 \midrule
-$\lambda$ & $1.13^{+0.77}_{-0.78}$ & $[0.11,\, 2.16]$ \\
-$\beta_{\text{eff}}$ & $0.037^{+0.050}_{-0.060}$ & $[-0.052,\, +0.117]$ \\
-$\Delta N_{\text{eff}}$ & $0.059^{+0.057}_{-0.040}$ & $[0.002,\, 0.212]$ \\
-$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.21^{+0.43}_{-0.44}$ & $[66.36,\, 68.32]$ \\
+$\beta_{\text{eff}}$ & $0.081^{+0.051}_{-0.066}$ & $[-0.013,\, +0.148]$ \\
+$\Delta N_{\text{eff}}$ & $0.069^{+0.094}_{-0.049}$ & $[0.002,\, 0.274]$ \\
+$\Omega_{m,0}$ & $0.295^{+0.014}_{-0.014}$ & $[0.268,\, 0.324]$ \\
+$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.26^{+0.55}_{-0.67}$ & $[66.01,\, 68.36]$ \\
 \midrule
-\multicolumn{3}{l}{MCMC Best Fit: $\chi^2_{\min} = 23.57$ (vs.\ $\chi^2_{\Lambda\text{CDM}} = 26.37$, $\Delta\chi^2 = -2.80$)} \\
-\multicolumn{3}{l}{$\lambda_{\text{th}} = \sqrt{2/3}$ ($\beta_{\text{eff}}=0, \phi_{\text{init}}=1.6$): $w_0=-0.927, w_a=-0.117, \chi^2=24.67$} \\
+\multicolumn{3}{l}{Weyl Theory ($k=4$): $\chi^2_{\min} = 18.58$ vs.\ Refit $\Lambda$CDM ($k=2$): $\chi^2 = 19.68$} \\
+\multicolumn{3}{l}{$\Delta\chi^2 = -1.11$, $\Delta\text{AIC} = +2.89$, $\Delta\text{BIC} = +4.67$ ($\text{ESS} \approx 226$)} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Three key conclusions emerge from the MCMC fit:
+Three honest statistical conclusions emerge from Table~\ref{tab:mcmc}:
 \begin{enumerate}
-    \item \emph{Consistency with $\lambda_{\text{th}} = \sqrt{2/3}$:} The exact Weyl-geometry prediction $\lambda_{\text{th}} \approx 0.8165$ sits squarely inside the $1\sigma$ posterior ($\lambda = 1.13^{+0.77}_{-0.78}$) and achieves $\chi^2 = 24.67$ (improving on $\Lambda$CDM's $26.37$) with $\max|\Delta D_M/D_M^{\Lambda\text{CDM}}| = 0.96\%$ and $S_8 = 0.8206$.
-    \item \emph{Structural Bound on Dark-Matter Mass Generation:} The $95\%$ bound $|\beta_{\text{eff}}| \lesssim 0.1$ combined with $\beta_{\text{eff}} = f_{\text{conf}}/\sqrt{6}$ implies $f_{\text{conf}} \lesssim 0.25$: at least $\sim 75\%$ of the dark-sector mass budget must be generated conformally ($\beta_i = 0$) rather than from an unaligned confinement scale.
-    \item \emph{Dark Radiation Ceiling:} Hidden-sector relativistic species are bounded to $\Delta N_{\text{eff}} < 0.212$ ($95\%$ CL), with a mild $(\lambda, \beta_{\text{eff}})$ anti-correlation at small $\lambda$ where $\beta_{\text{eff}} > 0$ compensates steeper potential rolling.
+    \item \emph{Consistency, Not Statistical Preference over $\Lambda$CDM:} While the 4-parameter Weyl theory achieves a slightly lower $\chi^2_{\min} = 18.58$ ($\Delta\chi^2 = -1.11$), the information criteria penalize the two extra parameters ($\Delta\text{AIC} = +2.89$, $\Delta\text{BIC} = +4.67$). Thus, $\Lambda$CDM remains statistically favored by parsimony; the fit demonstrates full consistency of the Weyl-sequestered model with current BAO and RSD data.
+    \item \emph{Structural Bound on Dark-Matter Mass Generation:} The $95\%$ bound $\beta_{\text{eff}} < 0.148$ combined with $\beta_{\text{eff}} = f_{\text{conf}}/\sqrt{6}$ implies $f_{\text{conf}} \lesssim 0.36$: at least $\sim 64\%$ of the dark-sector mass budget must be $\chi$-locked ($\beta_i = 0$) rather than arising from an unaligned fixed scale.
+    \item \emph{Dark Radiation Bound:} Hidden-sector relativistic species are bounded to $\Delta N_{\text{eff}} < 0.274$ ($95\%$ CL), primarily anchored by the Planck CMB-only prior.
 \end{enumerate}
 
-\section{Explaining the DESI Dynamical Dark Energy Signal}
+\section{Relation to the DESI Dynamical Dark Energy Signal}
 \label{sec:desi}
-A central empirical motivation for moving beyond $\Lambda$CDM is the DESI 2024 DR1 BAO preference (when combined with CMB and Type Ia supernovae) for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant ($w_0 \approx -0.83$, $w_a \approx -0.75$ for DESI+CMB+Pantheon+)~\cite{DESI2024}, including hints of an apparent phantom crossing ($w(z) < -1$) at $z \gtrsim 0.5$. Relational Multi-Sector Gravity explains both features naturally without introducing ghosts or violating the Null Energy Condition:
+DESI 2024 DR1 BAO, when combined with CMB and Type Ia supernovae, shows a preference for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant (e.g.\ $w_0 = -0.827 \pm 0.063$, $w_a = -0.75^{+0.29}_{-0.25}$ for DESI+CMB+Pantheon+)~\cite{DESI2024}. Canonical thawing quintessence models naturally populate the $w_0 > -1$, $w_a < 0$ quadrant along the approximate locus $w_a \approx -1.6(1 + w_0)$: for instance, at $\phi_{\text{init}} = 1.3\,M_{\text{Pl}}$ ($\beta_{\text{eff}} = 0$), our potential yields $w_0 = -0.822$ and $w_a = -0.306$ (whereas $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ gives $w_0 = -0.927, w_a = -0.117$). Thus, while the model naturally accounts for $w_0 > -1$ and $w_a < 0$ without phantom instabilities, its thawing slope $w_a \approx -0.3$ is milder than the DESI+CMB+SNe central value $w_a \approx -0.75$, and a $>3\sigma$ confirmation of genuine phantom crossing ($w < -1$) in future data would falsify this canonical single-modulus realization.
 
-\subsection{Natural Thawing from the Weyl Plateau ($w_0 > -1$, $w_a < 0$)}
-Unlike $\Lambda$CDM, where $w = -1$ is fixed by hand, the Weyl-derived potential $V_{\text{rel}}(\phi) = V_0(1 - e^{-\sqrt{2/3}\,\phi/M_{\text{Pl}}})^2$ is inherently dynamical. At early times, Hubble friction freezes $\phi$ on the plateau ($w_\phi \approx -1$); as $\phi$ begins rolling toward the unsplit minimum ($\phi = 0$) at $z \lesssim 1$, it automatically enters the $w_0 > -1$, $w_a < 0$ thawing regime. For $\phi_{\text{init}} = 1.3\,M_{\text{Pl}}$ ($\beta_{\text{eff}} = 0$), the theory yields $w_0 = -0.822$ and $w_a = -0.306$, matching the DESI+CMB+Pantheon+ central value $w_0 = -0.827 \pm 0.063$ within $0.1\sigma$.
-
-\subsection{Apparent Phantom Crossing from Dark-Sector Coupling}
-Crucially, any analysis that fits $H(z)$ under the $\Lambda$CDM assumption of uncoupled dark matter ($\rho_{\text{DM}}^{\text{std}} = \rho_{\text{DM},0}(1+z)^3$) reconstructs an \emph{effective} dark energy density:
-\begin{equation}
-\rho_{\text{DE}}^{\text{eff}}(z) \equiv \rho_\phi(z) + \left[\rho_{\text{dark}}(z) - \rho_{\text{DM},0}(1+z)^3\right],
-\end{equation}
-with an inferred effective equation of state:
-\begin{equation}
-w_{\text{eff}}(z) = -1 + \frac{1}{3}\frac{d\ln\rho_{\text{DE}}^{\text{eff}}}{d\ln(1+z)}.
-\end{equation}
-When $\beta_{\text{eff}} > 0$ and $\phi$ rolls down the plateau ($\phi(z) > \phi_0$), dark-sector masses grow slightly toward $z = 0$, so $\rho_{\text{dark}}(z) < \rho_{\text{DM},0}(1+z)^3$ at $z > 0$. This negative offset causes $\rho_{\text{DE}}^{\text{eff}}(z)$ to increase toward the present epoch, producing an \emph{apparent} phantom crossing ($w_{\text{eff}}(z) < -1$ at $z \sim 0.5\text{--}1.5$, e.g.\ $\min w_{\text{eff}} = -1.019$ at $\beta_{\text{eff}} = 0.05, \phi_{\text{init}} = 1.4\,M_{\text{Pl}}$) while the underlying scalar $\phi$ remains strictly NEC-safe ($w_\phi \ge -1$, $c_s^2 = 1$). Thus, an apparent $w(z) < -1$ signal in BAO+SNe data is a direct observational signature of dark-sector energy exchange rather than phantom pathology.
-
-\section{Falsifiable Predictions}
+\section{Falsifiable Predictions and Empirical Bounds}
 \label{sec:predictions}
-Relational Multi-Sector Gravity makes five sharp, quantitative predictions:
+Relational Multi-Sector Gravity makes five concrete observational tests:
 \begin{enumerate}
-    \item \textbf{Capped Multiverse Budget:} The sum of all coexisting dark sectors today is strictly bounded by $\sum_{j \neq k} \Omega_{j,0} \approx 0.264$.
-    \item \textbf{Non-Phantom Dark Energy ($w_0 \ge -1$):} Because $V_{\text{rel}}(\phi)$ is canonical and NEC-safe, confirmed phantom crossing ($w < -1$) at $>3\sigma$ in DESI, Euclid, or Nancy Grace Roman Space Telescope data would falsify this minimal single-modulus realization.
-    \item \textbf{Multi-Component Small-Scale Suppression:} A subdominant ($5\text{--}20\%$) self-interacting or warm sector flattens dwarf-galaxy cores and suppresses $P(k)$ at $k \gtrsim 1\,h\,\text{Mpc}^{-1}$ (testable via Rubin Observatory satellite counts, strong lensing substructure, and Lyman-$\alpha$ forest flux spectra) without violating Bullet Cluster limits.
-    \item \textbf{Dark Radiation Floor ($0 < \Delta N_{\text{eff}} < 0.212$):} If any hidden sector contains massless gauge bosons, its residual thermal bath lies directly within the $\sigma(N_{\text{eff}}) \approx 0.03$ sensitivity target of Simons Observatory and CMB-S4.
-    \item \textbf{Null Direct-Detection Signals:} Because $G_{\text{total}} = \bigotimes_i G_i$ has no shared renormalizable gauge portals, terrestrial direct-detection experiments (LZ, XENONnT, PandaX) and colliders will observe zero WIMP-nucleon scattering.
+    \item \textbf{Empirical Dark-Sector Normalization:} As an input constraint of single-metric GR, the sum of all coexisting dark sectors today is bounded by $\sum_{j \neq k} \Omega_{j,0} \approx 0.25$.
+    \item \textbf{Non-Phantom Dark Energy ($w_0 \ge -1$):} Confirmed phantom crossing ($w < -1$) at $>3\sigma$ in DESI, Euclid, or Roman would falsify this canonical realization.
+    \item \textbf{Multi-Component Small-Scale Suppression:} A subdominant ($5\text{--}20\%$) self-interacting or warm sector flattens dwarf-galaxy cores and suppresses $P(k)$ at $k \gtrsim 1\,h\,\text{Mpc}^{-1}$ (testable via Rubin Observatory, strong lensing, and Lyman-$\alpha$) without violating Bullet Cluster limits.
+    \item \textbf{Dark Radiation Floor ($0 < \Delta N_{\text{eff}} < 0.274$):} Any light/massless hidden-sector gauge bosons remain directly testable by Simons Observatory and CMB-S4 ($\sigma(N_{\text{eff}}) \approx 0.03$).
+    \item \textbf{Null Direct-Detection Signals:} Zero WIMP-nucleon scattering in LZ, XENONnT, and PandaX.
 \end{enumerate}
 
 \section{Discussion and Conclusions}
