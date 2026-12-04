@@ -7,7 +7,7 @@
 
 \begin{document}
 
-\title{Relational Multi-Sector Gravity: A Single-Metric Origin for Dark Matter, Dark Energy, and Testable Multiverse Bounds}
+\title{Relational Multi-Sector Cosmology: A Single-Metric Framework for Dark Sectors, Sequestered Plateau Dark Energy, and Cosmological Constraints}
 
 \author{Anshveer Bindra}
 \affiliation{Independent Researcher}
@@ -15,7 +15,7 @@
 \date{\today}
 
 \begin{abstract}
-We present \emph{Relational Multi-Sector Gravity}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. Rather than treating Dark Matter, Dark Energy, and the Planck scale as independent inputs, we derive them from a single scale-invariant split modulus $\chi$: (i) with $M=0$ in the Jordan frame, the Planck mass $M_{\text{Pl}}^2 = \xi\chi^2$ is dynamically emergent from the inter-sector split; (ii) universal scale invariance locks every confinement scale $\Lambda_{\text{conf},i} \propto \chi$, deriving $\beta_i = 0$ across all sectors, preserving exact indexical symmetry, and clearing Solar System PPN bounds; (iii) with $N \simeq 6$ sectors populated by universal $\chi$-driven reheating and baryogenesis, any observer perceives $1$ visible sector and $N-1 \simeq 5$ dark sectors, explaining the coincidence $\Omega_{\text{DM}}/\Omega_b \approx N - 1 \approx 5$ (and naturally yielding a subdominant $f_{\text{light}} \sim 10\%$ light sector that lowers $S_8$ to $0.76\text{--}0.78$); and (iv) a Weyl transformation yields the Starobinsky/$\alpha$-attractor plateau ($\lambda_{\text{th}} = \sqrt{2/3}$) unified with an instanton-generated dark-energy scale $\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$ ($\alpha_{\text{DE}} \approx 0.023$). A high-ESS ($\text{ESS} \approx 789$) 3-parameter MCMC fit against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 CMB-only priors yields $\chi^2_{\min} = 19.53$ versus refitted $\Lambda$CDM $\chi^2 = 19.68$ ($\Delta\text{AIC} = +1.85$), while improving on $\Lambda$CDM ($\Delta\chi^2 = -2.28$, $\Delta\text{AIC} = -0.28$) on the DESI+CMB+Pantheon+ $(w_0, w_a)$ likelihood.
+We present \emph{Relational Multi-Sector Cosmology}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. An observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical sectors can evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame action with a softly broken scale-invariant split modulus $\chi$ ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the Starobinsky/$\alpha$-attractor plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$. Under universal $\chi$-locked mass scaling ($\beta_i = 0$ across sectors), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). A high-ESS ($\text{ESS} \approx 789$) 3-parameter MCMC fit ($k=3$: $\phi_{\text{init}}, \Omega_{m,0}, H_0$) against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 CMB-only priors yields $\chi^2_{\min} = 19.53$ versus refitted $\Lambda$CDM $\chi^2 = 19.68$ ($\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85$, $\Delta\text{BIC} = +2.74$), demonstrating statistical consistency with current data while $\phi_{\text{init}}$ remains prior-dominated over $[1.6, 3.5]\,M_{\text{Pl}}$.
 \end{abstract}
 
 \maketitle
@@ -108,26 +108,18 @@ Substituting $\chi^2 = (M_{\text{Pl}}^2/\xi)\,e^{\sqrt{2/3}\,\phi/M_{\text{Pl}}}
 \label{eq:Vrel}
 V_{\text{rel}}(\phi) = V_0 \left(1 - e^{-\lambda_{\text{th}} \frac{\phi}{M_{\text{Pl}}}}\right)^2, \qquad \lambda_{\text{th}} = \sqrt{\frac{2}{3}} \approx 0.8165,
 \end{equation}
-with $V_0 = \kappa M_{\text{Pl}}^4 / (4\xi^2)$. This is the Starobinsky / Higgs-inflation / $\alpha$-attractor plateau potential ($\alpha = 1$)~\cite{Bezrukov2008,Kallosh2013}. To avoid a fine-tuned tree-level $\kappa/\xi^2 \sim 10^{-120}$ ratio, we invoke non-perturbative dimensional transmutation in a hidden pure-Yang--Mills sector $G_{\text{DE}}$ (with $b_0 = 11$ for $SU(3)$):
+with $V_0 = \kappa M_{\text{Pl}}^4 / (4\xi^2)$. This is the Starobinsky / Higgs-inflation / $\alpha$-attractor plateau potential ($\alpha = 1$)~\cite{Bezrukov2008,Kallosh2013}. Note that obtaining a non-constant plateau-plus-wall potential $(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}})^2$ requires explicit scale-symmetry breaking ($v \neq 0$ or $M \neq 0$ in Eq.~\eqref{eq:jordan_action}; if $M = v = 0$ exactly, $\frac{\kappa}{4}\chi^4/\Omega^4$ reduces to a pure constant $\kappa M_{\text{Pl}}^4/(4\xi^2)$). Matching the observed dark-energy scale $V_0 \sim 10^{-120} M_{\text{Pl}}^4$ requires $\kappa/\xi^2 \sim 10^{-120}$—a severe hierarchy if set at tree level. In a hidden pure-Yang--Mills sector ($b_0 = 11$ for $SU(3)$), non-perturbative dimensional transmutation,
 \begin{equation}
-\Lambda_{\text{DE}} = M_{\text{Pl}} \exp\!\left(-\frac{8\pi^2}{b_0 g_{\text{DE}}^2(M_{\text{Pl}})}\right), \qquad V_0 \sim \Lambda_{\text{DE}}^4.
+\Lambda_{\text{DE}} = M_{\text{Pl}} \exp\!\left(-\frac{8\pi^2}{b_0 g_{\text{DE}}^2(M_{\text{Pl}})}\right),
 \end{equation}
-For a completely natural UV gauge coupling $\alpha_{\text{DE}} \equiv g_{\text{DE}}^2/(4\pi) \approx 0.023$ ($g_{\text{DE}} \approx 0.54$), dimensional transmutation yields $\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$ without fine-tuning a tiny dimensionless parameter, while conformal sequestering~\cite{Kaloper2014} cancels perturbative UV vacuum-energy loops.
+yields $\Lambda_{\text{DE}} \sim 10^{-30} M_{\text{Pl}}$ ($\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$) for an exponent $\approx 69$, corresponding to $\alpha_{\text{DE}} \equiv g_{\text{DE}}^2/(4\pi) \approx 0.0083$ ($g_{\text{DE}} \approx 0.32$). While this trades a $10^{-120}$ tuning for an $\mathcal{O}(10\%)$ tuning of $g_{\text{DE}}$, an explicit dynamical mechanism linking $\Lambda_{\text{DE}}^4$ to the Starobinsky-shaped $V_0$ remains an open model-building task, and conformal sequestering~\cite{Kaloper2014} cancels only perturbative vacuum-energy loops.
 
-\subsection{Unified Two-Scale Inflationary Dynamics}
-Because $V_{\text{rel}}(\phi)$ has the exact $\alpha=1$ $\alpha$-attractor form~\cite{Kallosh2013}, the same modulus $\chi$ naturally unifies primordial inflation and late-time acceleration in a two-scale quintessential $\alpha$-attractor framework: at large field values ($\phi \gtrsim 5\,M_{\text{Pl}}$), the tree-level quartic coupling ($\kappa/\xi^2 \sim 10^{-10}$) drives $N_e \approx 55\text{--}60$ $e$-folds of Starobinsky inflation, predicting:
-\begin{align}
-n_s &= 1 - \frac{2}{N_e} \approx 0.964\text{--}0.967, \\
-r &= \frac{12}{N_e^2} \approx 0.0033\text{--}0.0040,
-\end{align}
-in excellent agreement with Planck 2018 and BICEP/Keck bounds~\cite{Planck2018}. Following inflationary reheating (which populates the $N$ gauge sectors via $\chi$ decay), $\phi$ undergoes kination and Hubble-friction freezing onto the instanton-supported late-time plateau $\Lambda_{\text{DE}}^4$, dynamically setting the late-time initial condition $\phi_{\text{init}}$ without requiring an independent dark-energy field.
-
-\subsection{Universal Scale Invariance ($\beta_i = 0$) and Indexical Symmetry}
-In the Einstein frame, matter fields in sector $i$ couple to the rescaled metric $\Omega^{-2}(\phi)g_{\mu\nu}$. Crucially, if we impose \emph{universal classical scale invariance} across all gauge sectors ($M = 0$ in the Jordan frame, with $\chi$ as the sole scale-setting dilaton as in Higgs--Dilaton cosmology~\cite{Shaposhnikov2009}), then every sector's mass and confinement scale is locked to $\chi$ ($\Lambda_{\text{conf},i} \propto \chi$, including $\Lambda_{\text{QCD}} \propto \chi$):
+\subsection{Conformal Mass Alignment ($\beta_i = 0$) and Solar System Bounds}
+In the Einstein frame, matter fields in sector $i$ couple to the rescaled metric $\Omega^{-2}(\phi)g_{\mu\nu}$. If all mass and confinement scales in sector $i$ scale linearly with $\chi$ ($\Lambda_{\text{conf},i} \propto \chi$, including $\Lambda_{\text{QCD}} \propto \chi$ as in Higgs--Dilaton models~\cite{Shaposhnikov2009}), then in the $\xi\chi^2 \gg M^2$ plateau limit:
 \begin{equation}
 m_i^{\text{E}}(\phi) = \frac{y_i \chi}{\Omega(\chi)} \xrightarrow{\xi \gg 1} \frac{y_i M_{\text{Pl}}}{\sqrt{\xi}} = \text{const} \implies \beta_i = 0 \quad \forall i.
 \end{equation}
-This resolves two problems at once: (i) **Indexical symmetry is fully preserved** (our visible sector $k$ is not privileged over dark sectors $j \neq k$), and (ii) **Solar System PPN bounds** ($|\gamma_{\text{PPN}} - 1| < 2.3 \times 10^{-5}$, MICROSCOPE $\eta < 10^{-15}$) are satisfied universally with loop corrections suppressed by $M_{\text{Pl}}^{-4}$. (For completeness, our solver also retains an optional effective coupling $\beta_{\text{eff}}$ to parameterize any subdominant scale-symmetry-breaking sector.)
+We adopt $\beta_i = 0$ universally as a simplifying alignment assumption: this preserves indexical symmetry across sectors and guarantees Solar System PPN compliance ($|\gamma_{\text{PPN}} - 1| < 2.3 \times 10^{-5}$, MICROSCOPE $\eta < 10^{-15}$) with loop corrections suppressed by $M_{\text{Pl}}^{-4}$. Under $\beta_i = 0$, the multi-sector dark matter behaves identically to uncoupled cold dark matter in the background Friedmann equations, so the late-time cosmological fit reduces to single-field Starobinsky-plateau quintessence with free initial condition $\phi_{\text{init}}$.
 
 Varying Eq.~\eqref{eq:einstein_action} with respect to $g^{\mu\nu}$ gives the Einstein field equations:
 \begin{equation}
@@ -160,17 +152,12 @@ To confront structure-growth data ($f\sigma_8(z)$), we track the linear density 
 \end{align}
 where $\tilde{\rho}_i \equiv \rho_i / (3 M_{\text{Pl}}^2 H_0^2)$. Dark-sector perturbations thus experience an enhanced effective Newton's constant $G_{\text{eff,dark}} = G(1 + 2\beta_{\text{eff}}^2)$ mediated by $\phi$ exchange, while the total matter perturbation $\delta_m = (\tilde{\rho}_{\text{obs}}\delta_{\text{obs}} + \tilde{\rho}_{\text{dark}}\delta_{\text{dark}})/(\tilde{\rho}_{\text{obs}} + \tilde{\rho}_{\text{dark}})$ determines the linear growth rate $f(z) = d\ln\delta_m/dN$ and $f\sigma_8(z)$.
 
-\section{Explaining the Cosmic Coincidences}
+\section{Cosmic Coincidences as Qualitative Ans{\"a}tze}
 \label{sec:coincidences}
-Beyond matching expansion and growth data, an explanatory theory should account for why the universe's fundamental scales and density ratios take their observed values:
+Within a multi-sector ontology, two standard cosmological coincidences can be framed qualitatively, though neither is uniquely derived without additional microphysical structure:
 \begin{enumerate}
-    \item \textbf{Emergent Planck Scale ($M_{\text{Pl}}^2 = \xi\chi^2$):} Setting $M = 0$ in Eq.~\eqref{eq:jordan_action} enforces exact classical scale invariance. Newton's constant $G = (8\pi\xi\langle\chi\rangle^2)^{-1}$ is therefore not a fundamental input, but an emergent gravitational stiffness induced by the inter-sector split modulus $\chi$ itself.
-    \item \textbf{Why $\Omega_{\text{DM}} / \Omega_b \approx 5.4$ (Sector Equipartition):} In $\Lambda$CDM, the near-equality of dark matter and baryonic densities ($\Omega_{\text{DM},0}/\Omega_{b,0} \approx 5.4$) is an unexplained coincidence. In Relational Multi-Sector Gravity, all $N$ sectors share a single metric and are populated by the same $\chi$-driven reheating and baryogenesis epoch. Under statistical sector equipartition (comparable average matter yield $\bar{\Omega}_i$ across $N$ confining sectors), an observer in sector $k$ perceives $1$ visible sector and $N - 1$ dark sectors, directly predicting:
-    \begin{equation}
-    \frac{\Omega_{\text{DM},0}}{\Omega_{b,0}} \simeq N - 1.
-    \end{equation}
-    A minimal ensemble of $N = 6$ sectors (with $N-1 = 5$ confining/massive dark sectors lacking massless dark photons) immediately yields $\Omega_{\text{DM},0}/\Omega_{b,0} \approx 5$ and $\Delta N_{\text{eff}} \approx 0$ without tuning. Moreover, if a single sector among the $N-1=5$ dark sectors carries a lighter fermion mass ($m_{\text{light}} \sim 20\text{--}30\text{ eV}$), its natural fraction $f_{\text{light}} \sim \mathcal{O}(10\%)$ automatically places $S_8$ in the weak-lensing band (Sec.~\ref{sec:s8}).
-    \item \textbf{Why $\Lambda_{\text{DE}} \sim (\text{meV})^4$ and Why Now:} Combining hidden-sector dimensional transmutation ($\Lambda_{\text{DE}} = M_{\text{Pl}} \exp[-8\pi^2/(b_0 g_{\text{DE}}^2)]$, yielding $10^{-120} M_{\text{Pl}}^4$ for a GUT-like coupling $\alpha_{\text{DE}} \approx 0.023$) with global sequestering ($\Lambda_{\text{bare}} = \frac{1}{4}\langle T^\mu{}_\mu\rangle + \frac{M_{\text{Pl}}^2}{4}\langle R\rangle$) ties the residual vacuum energy to the spacetime-averaged matter trace, addressing both the UV loop problem and the late-time coincidence.
+    \item \textbf{Multi-Sector Budget ($\Omega_{\text{DM}}/\Omega_b \approx 5.4$):} If $N$ confining sectors are populated with comparable average matter yields $\bar{\Omega}_i$ during reheating and baryogenesis, an observer in sector $k$ sees $1$ visible sector and $N-1$ dark sectors, giving $\Omega_{\text{DM},0}/\Omega_{b,0} \simeq N - 1$. Choosing $N = 6$ matches the observed ratio $\sim 5$, though this is an equipartition ansatz rather than a prediction, as distinct gauge couplings and asymmetries generically yield different abundances.
+    \item \textbf{Softly Broken Scale Symmetry and $\Lambda_{\text{DE}}$:} While setting $M \ll \sqrt{\xi}\chi$ makes the effective Planck scale $M_{\text{Pl}}^2 \simeq \xi\chi^2$ predominantly induced by $\chi$, the explicit scale-breaking term $v \neq 0$ (or $M \neq 0$) required for the plateau wall and the $10^{-120}$ amplitude $V_0$ remain open theoretical problems.
 \end{enumerate}
 
 \section{Resolution of Mirror-Matter Constraints}
@@ -285,85 +272,69 @@ $H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.26^{+0.60}_{-0.57}$ & $[66.14,\, 
 
 With universal scale invariance ($\beta_{\text{eff}} = 0$) reducing the model to only one extra parameter over $\Lambda$CDM ($\phi_{\text{init}}$), the Weyl-sequestered theory achieves $\chi^2_{\min} = 19.53$ ($\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85 < 2$, $\Delta\text{BIC} = +2.74$), placing it in statistical parity with $\Lambda$CDM while remaining strictly NEC-safe and indexically symmetric.
 
-\section{Multi-Component Dark Sectors and the $S_8$ Tension}
+\section{Illustrative Small-Scale $P(k)$ Sensitivity}
 \label{sec:s8}
-A natural consequence of $G_{\text{total}} = \bigotimes_{i=1}^N G_i$ is that the dark matter budget $\rho_{\text{dark}} = \sum_{j \neq k} \rho_j$ need not be a single particle species. If the dark ensemble comprises a dominant cold, collisionless sector ($1 - f_{\text{light}}$) plus a subdominant ($f_{\text{light}} \sim 5\text{--}15\%$) cold-reheated light-relic sector with particle mass $m_{\text{light}} \sim 20\text{--}50\text{ eV}$ (carrying negligible $\Delta N_{\text{eff}}$ at recombination when $T_j \lesssim 0.2\,T_\gamma$), free-streaming suppresses the linear matter power spectrum $P(k)$ at $k \gtrsim 0.3\,h\,\text{Mpc}^{-1}$ while leaving BAO scales ($k \sim 0.02\text{--}0.15\,h\,\text{Mpc}^{-1}$) completely untouched.
+If the dark-matter budget $\rho_{\text{dark}} = \sum_{j \neq k} \rho_j$ includes a subdominant thermal light-relic sector alongside a dominant cold sector, free-streaming suppresses the linear matter power spectrum $P(k)$ at $k \gtrsim 0.3\,h\,\text{Mpc}^{-1}$ while leaving BAO scales ($k \sim 0.02\text{--}0.15\,h\,\text{Mpc}^{-1}$) largely untouched. For a thermal fermion of mass $m_{\text{light}} \approx 25\text{ eV}$ cooled to $T_{\text{light}} \approx 0.25\,T_\nu$, the standard relic abundance is $\Omega_{\text{light}} h^2 \simeq (m_{\text{light}}/94\text{ eV})(T_{\text{light}}/T_\nu)^3 \approx 0.004$, corresponding to $f_{\text{light}} \approx 3\text{--}5\%$ of $\Omega_{\text{DM}}$ and negligible $\Delta N_{\text{eff}} < 0.01$.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{matter_power_S8.png}
-    \caption{Left: Linear matter power spectrum $P(k)$ for single-sector CDM vs.\ multi-sector dark matter containing a subdominant light-relic sector ($f_{\text{light}} = 5\text{--}12\%$, $m_{\text{light}} = 20\text{--}50\text{ eV}$), showing zero distortion on BAO scales. Right: Resulting $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ contours across $(f_{\text{light}}, m_{\text{light}})$, reaching the weak-lensing $S_8 \approx 0.76\text{--}0.78$ band.}
+    \caption{Illustrative sensitivity of the linear matter power spectrum $P(k)$ (left) and $S_8$ (right) to a subdominant light-relic sector ($f_{\text{light}}, m_{\text{light}}$) at fixed $\Omega_{m,0} = 0.302$, $n_s = 0.965$, computed without a joint refit to $f\sigma_8(z)$ or CMB lensing.}
     \label{fig:pk}
 \end{figure*}
 
-Modeling the mixed transfer function via Eisenstein--Hu $T_{\text{CDM}}(k)$ combined with the Viel et al.\ free-streaming suppression $T_{\text{light}}(k) = [1 + (\alpha_{\text{fs}} k)^{2\nu}]^{-5/\nu}$ ($\nu = 1.12$) at $\Omega_{m,0} = 0.302$, $n_s = 0.965$ (Fig.~\ref{fig:pk}), we find that a subdominant light sector with $f_{\text{light}} = 8\text{--}14\%$ and $m_{\text{light}} \approx 20\text{--}30\text{ eV}$ lowers $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ from $0.814$ directly into the KiDS/DES weak-lensing band ($S_8 \approx 0.76\text{--}0.78$) without degrading the BAO fit.
+Figure~\ref{fig:pk} illustrates the resulting $P(k)$ suppression using the Eisenstein--Hu $T_{\text{CDM}}(k)$ combined with the Viel et al.\ transfer factor $T_{\text{light}}(k) = [1 + (\alpha_{\text{fs}} k)^{2\nu}]^{-5/\nu}$ ($\nu = 1.12$) at fixed $\Omega_{m,0} = 0.302$, $n_s = 0.965$. For $f_{\text{light}} = 5\%$ and $m_{\text{light}} = 20\text{ eV}$, $S_8$ shifts modestly from $0.814$ to $0.794$; larger reductions ($S_8 \approx 0.76\text{--}0.78$) require $f_{\text{light}} \sim 8\text{--}14\%$ (e.g.\ via non-thermal production). Because adding a light component also modifies $f\sigma_8(z)$ and CMB lensing, a full joint Boltzmann refit is left to future work.
 
-\section{Relation to the DESI + CMB + Pantheon+ Signal}
+\section{Comparison with DESI + CMB + Pantheon+ CPL Bounds}
 \label{sec:desi}
-While DESI 2024 BAO alone is consistent with $\Lambda$CDM, combining DESI BAO with CMB and Type Ia supernovae (Pantheon+) yields a preference for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant ($w_0 = -0.827 \pm 0.063$, $w_a = -0.75^{+0.29}_{-0.25}$)~\cite{DESI2024}. Canonical thawing models populate this quadrant along $w_a \approx -1.6(1 + w_0)$: at $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ ($\lambda_{\text{th}} = \sqrt{2/3}$, $\beta_{\text{eff}} = 0$), our model yields $w_0 = -0.930$ and $w_a = -0.117$. Evaluating the published DESI+CMB+Pantheon+ $(w_0, w_a)$ Gaussian likelihood (with $r \approx -0.85$), $\Lambda$CDM ($w_0 = -1, w_a = 0$) gives $\chi^2_{\text{CPL}} = 8.25$, whereas $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ achieves $\chi^2_{\text{CPL}} = 5.97$ ($\Delta\chi^2 = -2.28$, $\Delta\text{AIC} = -0.28$). Thus, when SNe Ia are included, the Weyl-sequestered thawing branch improves on $\Lambda$CDM while remaining strictly NEC-safe; conversely, a $>3\sigma$ confirmation of genuine phantom crossing ($w < -1$) would falsify this canonical realization.
+While DESI 2024 BAO alone is consistent with $\Lambda$CDM, combining DESI BAO with CMB and Type Ia supernovae (Pantheon+) yields a preference for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant ($w_0 = -0.827 \pm 0.063$, $w_a = -0.75^{+0.29}_{-0.25}$)~\cite{DESI2024}. Canonical thawing models lie along the approximate relation $w_a \approx -1.6(1 + w_0)$: for example, at $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ ($\lambda_{\text{th}} = \sqrt{2/3}, \beta_{\text{eff}} = 0$), our model yields $w_0 = -0.930, w_a = -0.117$, whereas at the BAO+RSD prior-dominated median $\phi_{\text{init}} = 2.57\,M_{\text{Pl}}$, $w_0$ approaches $-0.99$. Thus, the thawing slope $w_a$ is milder than the DESI+CMB+SNe central value $w_a \approx -0.75$, and a $>3\sigma$ confirmation of genuine phantom crossing ($w < -1$) in a full joint BAO+CMB+SNe likelihood would falsify this canonical single-modulus realization.
 
 \section{Species-Scale Bound on $N$, Black Holes, and Gravitational Waves}
 \label{sec:qg_gw}
 Sharing a single metric $g_{\mu\nu}$ across $N$ gauge sectors introduces sharp quantum-gravity and strong-field astrophysical consequences:
 
 \subsection{Why $N$ Cannot Be Arbitrarily Large: The Species Scale}
-In any 4D effective field theory with $N_{\text{sp}}$ total particle species coupled to one graviton, one-loop graviton self-energy corrections lower the quantum-gravity UV cutoff from $M_{\text{Pl}}$ to the \emph{species scale}:
-\begin{equation}
-\Lambda_{\text{sp}} = \frac{M_{\text{Pl}}}{\sqrt{N_{\text{sp}}}}, \qquad N_{\text{sp}} = \sum_{i=1}^N g_i,
-\end{equation}
-where $g_i$ is the number of light degrees of freedom in sector $i$. Requiring the inflationary Hubble scale ($H_{\text{inf}} \sim 10^{13}\text{--}10^{14}\text{ GeV}$) and energy density ($V_{\text{inf}}^{1/4} \sim 10^{16}\text{ GeV}$) to remain strictly below $\Lambda_{\text{sp}}$ bounds $N_{\text{sp}} \lesssim (M_{\text{Pl}}/V_{\text{inf}}^{1/4})^2 \sim 10^5$, while requiring one-loop $\chi$-radiative corrections from $N$ sectors to preserve perturbative unitarity of the $\chi^4$ coupling ($\Delta\kappa \sim N y^4 / 16\pi^2 \lesssim \kappa$) naturally restricts $N$ to $\mathcal{O}(\text{few}\text{--}10)$—consistent with $N \simeq 6$ from $\Omega_{\text{DM}}/\Omega_b \approx N - 1$.
+In any 4D effective field theory with $N_{\text{sp}}$ total particle species coupled to one graviton, one-loop graviton self-energy corrections lower the quantum-gravity UV cutoff from $M_{\text{Pl}}$ to the \emph{species scale} $\Lambda_{\text{sp}} = M_{\text{Pl}} / \sqrt{N_{\text{sp}}}$ ($N_{\text{sp}} = \sum_{i=1}^N g_i$). Requiring the inflationary energy density ($V_{\text{inf}}^{1/4} \sim 10^{16}\text{ GeV}$) to remain below $\Lambda_{\text{sp}}$ bounds $N_{\text{sp}} \lesssim (M_{\text{Pl}}/V_{\text{inf}}^{1/4})^2 \sim 10^5$ (i.e.\ $N \lesssim 10^3$ for SM-sized sectors), while maintaining perturbative control of $\chi$-sector loops ($\Delta\kappa \sim N y^4 / 16\pi^2 \lesssim \kappa$) depends on the assumed Yukawa couplings $y$.
 
 \subsection{Multi-Sector Black Hole Evaporation and Dark Compact Objects}
 Because all $N$ sectors share the same metric $g_{\mu\nu}$, every black hole event horizon is universal across all sectors:
 \begin{itemize}
-    \item \textbf{Accelerated Hawking Evaporation:} A black hole of mass $M_{\text{BH}}$ radiates Hawking quanta into \emph{all} $N$ sectors simultaneously via gravity, enhancing the total mass-loss rate by $N_{\text{eff}}^{\text{BH}} \equiv \sum_{i=1}^N g_i^{\text{BH}} / g_{\text{SM}}^{\text{BH}} \sim N$:
+    \item \textbf{Multi-Sector Hawking Evaporation:} A black hole of mass $M_{\text{BH}}$ and Hawking temperature $T_{\text{BH}}$ radiates into all species with mass $m < T_{\text{BH}}$ across the $N$ sectors, enhancing the mass-loss rate by $N_{\text{eff}}^{\text{BH}}(T_{\text{BH}}) \equiv \sum_{i=1}^N g_i^{\text{eff}}(m < T_{\text{BH}}) / g_{\text{SM}}^{\text{eff}}(T_{\text{BH}})$:
     \begin{equation}
-    \frac{dM_{\text{BH}}}{dt} \simeq -N_{\text{eff}}^{\text{BH}}\,\frac{\alpha_{\text{H}} \hbar c^4}{G^2 M_{\text{BH}}^2}.
+    \frac{dM_{\text{BH}}}{dt} \simeq -N_{\text{eff}}^{\text{BH}}(T_{\text{BH}})\,\frac{\alpha_{\text{H}} \hbar c^4}{G^2 M_{\text{BH}}^2}.
     \end{equation}
-    For $N = 6$, primordial black holes (PBHs) evaporate $\sim 6\times$ faster than in single-sector GR, shifting the critical PBH mass evaporating today ($t_0 \simeq 13.8\text{ Gyr}$) upward by $N^{1/3} \approx 1.8$ and relaxing extragalactic $\gamma$-ray bounds on low-mass PBHs.
-    \item \textbf{Sub-Solar and Mass-Gap Dark Compact Objects:} In any dark sector $j \neq k$ that permits cooling or compact-object formation with dark-baryon mass $m_{p,j}$, the Chandrasekhar limit scales as:
+    Depending on the dark-sector mass spectra relative to $T_{\text{BH}}$, faster evaporation shifts the critical primordial black hole mass evaporating today upward by $(N_{\text{eff}}^{\text{BH}})^{1/3}$.
+    \item \textbf{Sub-Solar and Mass-Gap Dark Compact Objects:} In any dark sector $j \neq k$ that permits cooling and compact-object formation with dark-baryon mass $m_{p,j}$, the Chandrasekhar limit scales as:
     \begin{equation}
-    M_{\text{Ch}, j} \sim \left(\frac{M_{\text{Pl}}}{m_{p,j}}\right)^3 m_{p,j} = 1.4\,M_\odot \left(\frac{m_p}{m_{p,j}}\right)^2.
+    M_{\text{Ch}, j} \sim \left(\frac{M_{\text{Pl}}}{m_{p,j}}\right)^3 m_{p,j} = 1.4\,M_\odot \left(\frac{m_p}{m_{p,j}}\right)^2,
     \end{equation}
-    A dark sector with $m_{p,j} \approx 2\,m_p$ naturally forms sub-solar-mass black holes or compact objects ($M \sim 0.35\text{--}1.0\,M_\odot$) and LIGO/Virgo/KAGRA mass-gap binaries ($2\text{--}5\,M_\odot$) with \emph{zero} electromagnetic counterpart (no kilonova or X-ray afterglow).
+    assuming SM-like degeneracy pressure. A sector with $m_{p,j} \approx 2\,m_p$ can form sub-solar-mass compact objects ($M \sim 0.35\text{--}1.0\,M_\odot$) or LIGO/Virgo/KAGRA mass-gap binaries with \emph{zero} electromagnetic counterpart.
 \end{itemize}
 
 \subsection{Stochastic Gravitational Waves from Sector Confinement}
-Finally, if one of the $N-1$ confining dark sectors undergoes a first-order chiral/confinement phase transition at temperature $T_*$, bubble collisions and sound waves in the dark plasma source a stochastic gravitational-wave background (SGWB) peaking today at:
+Finally, if a confining dark sector undergoes a first-order phase transition at temperature $T_*$, bubble collisions and sound waves source a stochastic gravitational-wave background (Caprini et al.) peaking today at:
 \begin{equation}
-f_{\text{peak}} \simeq 1.65 \times 10^{-7}\,\text{Hz} \left(\frac{T_*}{1\text{ GeV}}\right) \left(\frac{g_*}{100}\right)^{1/6} \left(\frac{\beta_{\text{PT}}}{H_*}\right),
+f_{\text{peak}} \simeq 1.65 \times 10^{-5}\,\text{Hz} \left(\frac{T_*}{100\text{ GeV}}\right) \left(\frac{g_*}{100}\right)^{1/6} \left(\frac{\beta_{\text{PT}}}{H_*}\right),
 \end{equation}
-placing a GeV-scale dark-sector transition directly in the nanohertz Pulsar Timing Array (NANOGrav/EPTA) band and an electroweak-scale transition ($T_* \sim 100\text{ GeV}$) in the LISA millihertz band, even when $\Delta N_{\text{eff}} \ll 0.1$ after reheating.
+placing a GeV-scale transition ($\beta_{\text{PT}}/H_* \sim 1\text{--}10$) in the $10^{-7}\text{--}10^{-6}\text{ Hz}$ band near Pulsar Timing Arrays and an electroweak-scale transition ($T_* \sim 100\text{ GeV}$) in the LISA millihertz band.
 
-\section{Early-Universe History: Inflation, Reheating, and Adiabaticity}
+\section{Early-Universe History: Reheating and Adiabaticity}
 \label{sec:early}
-For a multi-sector cosmology to be physically complete, it must explain *how* the $N$ sectors were populated, *why* $\phi$ froze at $\phi_{\text{init}} \sim 1.6\text{--}2.6\,M_{\text{Pl}}$, and *why* primordial perturbations remain adiabatic:
-
-\subsection{Universal $\chi$-Reheating and the Origin of $\Delta N_{\text{eff}} \approx 0$}
-At the end of the $\alpha$-attractor inflationary phase ($\phi \lesssim M_{\text{Pl}}$), oscillations of the split modulus $\chi$ reheat all $N$ gauge sectors via its scale-invariant Yukawa and trace-anomaly couplings ($\mathcal{L}_{\text{int}} \supset \sum_{i=1}^N y_i \chi \bar{\psi}_i\psi_i$). Under statistical sector equipartition with comparable branching widths across the $N-1$ confining dark sectors, each dark sector receives a thermal bath at $T_{\text{reh}}$. Because those $N-1$ sectors lack massless dark photons and confine at scales $\Lambda_{\text{conf},j} \gtrsim \text{MeV}\text{--}\text{GeV}$, their relativistic entropy converts into massive dark hadrons and dark baryons well before Big Bang Nucleosynthesis, leaving $\Delta N_{\text{eff}} \approx 0$. Meanwhile, a single lighter dark sector ($m_{\text{light}} \sim 20\text{--}30\text{ eV}$) with a modestly suppressed branching ratio ($\Gamma_{\text{light}}/\Gamma_k \lesssim 10^{-3}$) cools to $T_{\text{light}}/T_\gamma \lesssim 0.2$, contributing negligible $\Delta N_{\text{eff}} < 0.01$ at recombination while still supplying the $f_{\text{light}} \sim 10\%$ free-streaming component that resolves the $S_8$ tension (Sec.~\ref{sec:s8}).
-
-\subsection{Post-Inflationary Kination and Freezing at $\phi_{\text{init}}$}
-During the transition from the high-scale inflationary plateau ($\kappa/\xi^2 \sim 10^{-10}$) to the instanton-supported late-time plateau ($\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$), the field $\phi$ enters a brief kination/rolling phase before radiation domination begins. Once $H(t)$ drops below the kinetic energy scale, Hubble friction ($3H\dot{\phi}$) rapidly decelerates $\phi$ and freezes it at a field value determined logarithmically by the reheating epoch:
-\begin{equation}
-\Delta\phi_{\text{kin}} \sim \sqrt{\frac{2}{3}}\,M_{\text{Pl}} \ln\!\left(\frac{\rho_{\text{end}}}{\rho_{\text{reh}}}\right)^{1/6}.
-\end{equation}
-For standard reheating temperatures $T_{\text{reh}} \sim 10^9\text{--}10^{12}\text{ GeV}$, $\phi$ naturally freezes in the range $\phi_{\text{init}} \sim 1.5\text{--}3.0\,M_{\text{Pl}}$—directly explaining the $\phi_{\text{init}}/M_{\text{Pl}} = 2.57^{+0.63}_{-0.64}$ posterior preferred by our 3D MCMC fit.
-
-\subsection{Purely Adiabatic Initial Conditions}
-Because a \emph{single} inflaton/modulus $\phi$ generates the primordial curvature perturbation $\zeta$ and simultaneously populates all $N$ gauge sectors at $T_{\text{reh}}$, the relative entropy perturbations between sectors vanish at leading order:
-\begin{equation}
-\mathcal{S}_{ij} \equiv \frac{\delta\rho_i}{\dot{\rho}_i} - \frac{\delta\rho_j}{\dot{\rho}_j} = 0.
-\end{equation}
-The multi-sector ensemble therefore inherits purely adiabatic initial conditions, automatically satisfying Planck 2018's stringent upper bound on dark-matter isocurvature ($\beta_{\text{iso}} < 0.038$)~\cite{Planck2018}.
+For a multi-sector cosmology to be viable, it must specify \emph{how} the $N$ sectors were populated, \emph{why} $\Delta N_{\text{eff}} \approx 0$ at BBN/CMB, and \emph{why} primordial perturbations are adiabatic:
+\begin{enumerate}
+    \item \textbf{Asymmetric / Confining Reheating ($\Delta N_{\text{eff}} \approx 0$):} Following inflation, oscillations of $\chi$ reheat the visible sector and any dark sectors via $\mathcal{L}_{\text{int}}$. If the dark sectors lack massless dark photons and confine at scales $\Lambda_{\text{conf},j} \gtrsim \text{MeV}\text{--}\text{GeV}$, their thermal entropy converts into massive dark hadrons/baryons well before BBN, leaving $\Delta N_{\text{eff}} \approx 0$.
+    \item \textbf{Prior-Dominated $\phi_{\text{init}}$:} In the post-inflationary kination-to-freezing transition, $\Delta\phi_{\text{kin}} \sim \sqrt{2/3}\,M_{\text{Pl}}\ln(\rho_{\text{end}}/\rho_{\text{reh}})^{1/6}$ typically spans $\mathcal{O}(10\,M_{\text{Pl}})$ for high reheating scales, so achieving $\phi_{\text{init}} \sim 1.6\text{--}3.5\,M_{\text{Pl}}$ requires specific reheating or two-stage potential dynamics; in our BAO+RSD fit, $\phi_{\text{init}}$ remains prior-dominated over $[1.6, 3.5]\,M_{\text{Pl}}$.
+    \item \textbf{Adiabatic Initial Conditions:} When a \emph{single} inflaton/modulus $\phi$ generates $\zeta$ and populates all sectors at $T_{\text{reh}}$, relative entropy perturbations vanish ($\mathcal{S}_{ij} = 0$), satisfying Planck 2018 dark-matter isocurvature bounds ($\beta_{\text{iso}} < 0.038$)~\cite{Planck2018}.
+\end{enumerate}
 
 \section{Falsifiable Predictions and Model Assumptions}
 \label{sec:predictions}
 Distinguishing genuine falsifiable tests from structural model inputs, the framework makes two sharp observational predictions alongside three baseline assumptions:
 \begin{enumerate}
-    \item \textbf{Non-Phantom Dark Energy ($w_0 \ge -1$, Falsifiable Test):} Confirmed phantom crossing ($w < -1$) at $>3\sigma$ in DESI, Euclid, or Roman would falsify this canonical single-modulus realization.
-    \item \textbf{Multi-Component Small-Scale Suppression (Falsifiable Test):} If a subdominant ($5\text{--}20\%$) dark sector is self-interacting or warm, it flattens dwarf-galaxy cores and suppresses $P(k)$ at $k \gtrsim 1\,h\,\text{Mpc}^{-1}$ (testable via Rubin Observatory, strong lensing, and Lyman-$\alpha$) without violating Bullet Cluster limits, while $f\sigma_8(z)$ bounds $\beta_{\text{eff}} < 0.145$ ($95\%$ CL).
+    \item \textbf{Non-Phantom Dark Energy ($w_0 \ge -1$, Falsifiable Test):} Confirmed phantom crossing ($w < -1$) at $>3\sigma$ in a joint DESI, Euclid, and Roman BAO+CMB+SNe analysis would falsify this canonical single-modulus realization.
+    \item \textbf{Multi-Component Small-Scale Suppression (Falsifiable Test):} If a subdominant ($3\text{--}10\%$) dark sector is warm or self-interacting, it suppresses $P(k)$ at $k \gtrsim 0.5\,h\,\text{Mpc}^{-1}$ (testable via Rubin Observatory, strong lensing, and Lyman-$\alpha$) without violating Bullet Cluster limits.
 \end{enumerate}
-By contrast, the dark-matter budget ($\sum_{j \neq k} \Omega_{j,0} \approx 0.25$), the absence of renormalizable gauge portals (null direct-detection signals), and the prior-anchored radiation bound ($\Delta N_{\text{eff}} < 0.278$) are empirical inputs or model-building assumptions rather than derived predictions.
+By contrast, the dark-matter budget ($\sum_{j \neq k} \Omega_{j,0} \approx 0.25$), universal $\beta_i = 0$ alignment, and the absence of renormalizable gauge portals (null direct-detection signals) are empirical inputs or model-building assumptions rather than derived predictions.
 
 \section{Discussion and Conclusions}
 \label{sec:conclusion}
