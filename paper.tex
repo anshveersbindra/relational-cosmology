@@ -54,7 +54,7 @@ Coupled Quintessence~\cite{Amendola2000,Das2006} & Single $g_{\mu\nu}$ & Phenome
 }
 \end{table*}
 
-The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating resolve $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, and our MCMC posterior constraints. In Sec.~\ref{sec:desi}, we show how the model explains DESI dynamical dark energy and apparent phantom crossing. In Sec.~\ref{sec:predictions}, we list five falsifiable observational signatures, and we conclude with future research extensions in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
+The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating resolve $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, and our MCMC posterior constraints. In Sec.~\ref{sec:s8}, we quantify how a subdominant light dark sector resolves the $S_8$ tension without distorting BAO scales, and in Sec.~\ref{sec:desi}, we evaluate the model against the DESI+CMB+Pantheon+ $(w_0, w_a)$ likelihood. In Sec.~\ref{sec:predictions}, we list five falsifiable observational signatures, and we conclude with future research extensions in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
 
 \section{Theoretical Formalism and Stability}
 \label{sec:formalism}
@@ -113,6 +113,14 @@ with $V_0 = \kappa M_{\text{Pl}}^4 / (4\xi^2)$. This is the Starobinsky / Higgs-
 \Lambda_{\text{DE}} = M_{\text{Pl}} \exp\!\left(-\frac{8\pi^2}{b_0 g_{\text{DE}}^2(M_{\text{Pl}})}\right), \qquad V_0 \sim \Lambda_{\text{DE}}^4.
 \end{equation}
 For a completely natural UV gauge coupling $\alpha_{\text{DE}} \equiv g_{\text{DE}}^2/(4\pi) \approx 0.023$ ($g_{\text{DE}} \approx 0.54$), dimensional transmutation yields $\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$ without fine-tuning a tiny dimensionless parameter, while conformal sequestering~\cite{Kaloper2014} cancels perturbative UV vacuum-energy loops.
+
+\subsection{Unified Two-Scale Inflationary Dynamics}
+Because $V_{\text{rel}}(\phi)$ has the exact $\alpha=1$ $\alpha$-attractor form~\cite{Kallosh2013}, the same modulus $\chi$ naturally unifies primordial inflation and late-time acceleration in a two-scale quintessential $\alpha$-attractor framework: at large field values ($\phi \gtrsim 5\,M_{\text{Pl}}$), the tree-level quartic coupling ($\kappa/\xi^2 \sim 10^{-10}$) drives $N_e \approx 55\text{--}60$ $e$-folds of Starobinsky inflation, predicting:
+\begin{align}
+n_s &= 1 - \frac{2}{N_e} \approx 0.964\text{--}0.967, \\
+r &= \frac{12}{N_e^2} \approx 0.0033\text{--}0.0040,
+\end{align}
+in excellent agreement with Planck 2018 and BICEP/Keck bounds~\cite{Planck2018}. Following inflationary reheating (which populates the $N$ gauge sectors via $\chi$ decay), $\phi$ undergoes kination and Hubble-friction freezing onto the instanton-supported late-time plateau $\Lambda_{\text{DE}}^4$, dynamically setting the late-time initial condition $\phi_{\text{init}}$ without requiring an independent dark-energy field.
 
 \subsection{Universal Scale Invariance ($\beta_i = 0$) and Indexical Symmetry}
 In the Einstein frame, matter fields in sector $i$ couple to the rescaled metric $\Omega^{-2}(\phi)g_{\mu\nu}$. Crucially, if we impose \emph{universal classical scale invariance} across all gauge sectors ($M = 0$ in the Jordan frame, with $\chi$ as the sole scale-setting dilaton as in Higgs--Dilaton cosmology~\cite{Shaposhnikov2009}), then every sector's mass and confinement scale is locked to $\chi$ ($\Lambda_{\text{conf},i} \propto \chi$, including $\Lambda_{\text{QCD}} \propto \chi$):
@@ -264,9 +272,22 @@ $H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.26^{+0.60}_{-0.57}$ & $[66.14,\, 
 
 With universal scale invariance ($\beta_{\text{eff}} = 0$) reducing the model to only one extra parameter over $\Lambda$CDM ($\phi_{\text{init}}$), the Weyl-sequestered theory achieves $\chi^2_{\min} = 19.53$ ($\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85 < 2$, $\Delta\text{BIC} = +2.74$), placing it in statistical parity with $\Lambda$CDM while remaining strictly NEC-safe and indexically symmetric.
 
-\section{Relation to the DESI Dynamical Dark Energy Signal}
+\section{Multi-Component Dark Sectors and the $S_8$ Tension}
+\label{sec:s8}
+A natural consequence of $G_{\text{total}} = \bigotimes_{i=1}^N G_i$ is that the dark matter budget $\rho_{\text{dark}} = \sum_{j \neq k} \rho_j$ need not be a single particle species. If the dark ensemble comprises a dominant cold, collisionless sector ($1 - f_{\text{light}}$) plus a subdominant ($f_{\text{light}} \sim 5\text{--}15\%$) cold-reheated light-relic sector with particle mass $m_{\text{light}} \sim 20\text{--}50\text{ eV}$ (carrying negligible $\Delta N_{\text{eff}}$ at recombination when $T_j \lesssim 0.2\,T_\gamma$), free-streaming suppresses the linear matter power spectrum $P(k)$ at $k \gtrsim 0.3\,h\,\text{Mpc}^{-1}$ while leaving BAO scales ($k \sim 0.02\text{--}0.15\,h\,\text{Mpc}^{-1}$) completely untouched.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{matter_power_S8.png}
+    \caption{Left: Linear matter power spectrum $P(k)$ for single-sector CDM vs.\ multi-sector dark matter containing a subdominant light-relic sector ($f_{\text{light}} = 5\text{--}12\%$, $m_{\text{light}} = 20\text{--}50\text{ eV}$), showing zero distortion on BAO scales. Right: Resulting $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ contours across $(f_{\text{light}}, m_{\text{light}})$, reaching the weak-lensing $S_8 \approx 0.76\text{--}0.78$ band.}
+    \label{fig:pk}
+\end{figure*}
+
+Modeling the mixed transfer function via Eisenstein--Hu $T_{\text{CDM}}(k)$ combined with the Viel et al.\ free-streaming suppression $T_{\text{light}}(k) = [1 + (\alpha_{\text{fs}} k)^{2\nu}]^{-5/\nu}$ ($\nu = 1.12$) at $\Omega_{m,0} = 0.302$, $n_s = 0.965$ (Fig.~\ref{fig:pk}), we find that a subdominant light sector with $f_{\text{light}} = 8\text{--}14\%$ and $m_{\text{light}} \approx 20\text{--}30\text{ eV}$ lowers $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$ from $0.814$ directly into the KiDS/DES weak-lensing band ($S_8 \approx 0.76\text{--}0.78$) without degrading the BAO fit.
+
+\section{Relation to the DESI + CMB + Pantheon+ Signal}
 \label{sec:desi}
-DESI 2024 DR1 BAO, when combined with CMB and Type Ia supernovae, shows a preference for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant (e.g.\ $w_0 = -0.827 \pm 0.063$, $w_a = -0.75^{+0.29}_{-0.25}$ for DESI+CMB+Pantheon+)~\cite{DESI2024}. Canonical thawing quintessence models naturally populate the $w_0 > -1$, $w_a < 0$ quadrant along the approximate locus $w_a \approx -1.6(1 + w_0)$: for instance, at $\phi_{\text{init}} = 1.3\,M_{\text{Pl}}$ ($\beta_{\text{eff}} = 0$), our potential yields $w_0 = -0.822$ and $w_a = -0.306$ (whereas $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ gives $w_0 = -0.927, w_a = -0.117$). Thus, while the model naturally accounts for $w_0 > -1$ and $w_a < 0$ without phantom instabilities, its thawing slope $w_a \approx -0.3$ is milder than the DESI+CMB+SNe central value $w_a \approx -0.75$, and a $>3\sigma$ confirmation of genuine phantom crossing ($w < -1$) in future data would falsify this canonical single-modulus realization.
+While DESI 2024 BAO alone is consistent with $\Lambda$CDM, combining DESI BAO with CMB and Type Ia supernovae (Pantheon+) yields a preference for dynamical dark energy in the $w_0 > -1$, $w_a < 0$ quadrant ($w_0 = -0.827 \pm 0.063$, $w_a = -0.75^{+0.29}_{-0.25}$)~\cite{DESI2024}. Canonical thawing models populate this quadrant along $w_a \approx -1.6(1 + w_0)$: at $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ ($\lambda_{\text{th}} = \sqrt{2/3}$, $\beta_{\text{eff}} = 0$), our model yields $w_0 = -0.930$ and $w_a = -0.117$. Evaluating the published DESI+CMB+Pantheon+ $(w_0, w_a)$ Gaussian likelihood (with $r \approx -0.85$), $\Lambda$CDM ($w_0 = -1, w_a = 0$) gives $\chi^2_{\text{CPL}} = 8.25$, whereas $\phi_{\text{init}} = 1.6\,M_{\text{Pl}}$ achieves $\chi^2_{\text{CPL}} = 5.97$ ($\Delta\chi^2 = -2.28$, $\Delta\text{AIC} = -0.28$). Thus, when SNe Ia are included, the Weyl-sequestered thawing branch improves on $\Lambda$CDM while remaining strictly NEC-safe; conversely, a $>3\sigma$ confirmation of genuine phantom crossing ($w < -1$) would falsify this canonical realization.
 
 \section{Falsifiable Predictions and Model Assumptions}
 \label{sec:predictions}

@@ -36,14 +36,19 @@ $$
 
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
-| **Refitted LambdaCDM** ($k=2$) | $\chi^2 = 19.68$ | $`\Omega_{m,0} = 0.2980`$, $`H_0 = 67.23`$ |
-| **Weyl Theory** ($k=3$, $`\lambda_{\text{th}} = \sqrt{2/3}`$, $`\beta_{\text{eff}} = 0`$) | $`\chi^2_{\min} = 19.53`$ | $`\Delta\chi^2 = -0.15`$, $`\Delta\text{AIC} = +1.85`$, $`\Delta\text{BIC} = +2.74`$ ($\text{ESS} \approx 789$) |
+| **Refitted LambdaCDM** ($k=2$, BAO+RSD) | $\chi^2 = 19.68$ | $`\Omega_{m,0} = 0.2980`$, $`H_0 = 67.23`$ |
+| **Weyl Theory** ($k=3$, BAO+RSD) | $`\chi^2_{\min} = 19.53`$ | $`\Delta\chi^2 = -0.15`$, $`\Delta\text{AIC} = +1.85`$, $`\Delta\text{BIC} = +2.74`$ ($\text{ESS} \approx 789$) |
+| **DESI+CMB+Pantheon+ CPL** ($`\phi_{\text{init}}=1.6`$) | $`\chi^2_{\text{CPL}} = 5.97`$ | $`\Delta\chi^2 = -2.28`$ vs. $\Lambda\text{CDM}$ ($8.25$), $`\Delta\text{AIC} = -0.28`$ |
+| **Multi-Sector $S_8$ Resolution** ($`f_{\text{light}} \sim 10\%`$) | $`S_8 \approx 0.76\text{--}0.78`$ | $`m_{\text{light}} \sim 20\text{--}30\,\text{eV}`$; zero BAO distortion |
 | $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.57^{+0.63}_{-0.64}$ | $[1.59, 3.45]$ |
 | $`\Omega_{m,0}`$ | $0.302^{+0.015}_{-0.014}$ | $[0.277, 0.331]$ |
 | $`H_0`$ [km/s/Mpc] | $67.26^{+0.60}_{-0.57}$ | $[66.14, 68.45]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)
+
+### Multi-Sector $P(k)$ Suppression & $S_8$ Tension Resolution
+![Multi-Sector Power Spectrum and S8](matter_power_S8.png)
 
 ### 4D MCMC Posterior Contours
 ![MCMC Corner Plot](mcmc_corner.png)
@@ -61,8 +66,10 @@ $$
 ├── toy_model.py                                     # FLRW background + linear growth solver
 ├── parameter_scan.py                                # (w0, wa) and (S8, dDM) parameter scan
 ├── mcmc_fit.py                                      # emcee MCMC fit to DESI + eBOSS + Planck
+├── small_scale_power.py                             # Multi-sector P(k) & S8 contour solver
 ├── generate_residuals_plot.py                       # Generates data_comparison.png
 ├── data_comparison.png                              # DESI BAO & eBOSS f*sigma8 comparison
+├── matter_power_S8.png                              # Multi-sector P(k) & S8 contours
 ├── mcmc_corner.png                                  # MCMC posterior contours
 ├── parameter_space_scan.png                         # (w0, wa) & S8 parameter space
 ├── relational_cosmology_predictions.png             # Background & NEC diagnostics
@@ -84,6 +91,7 @@ Reproduce all figures and MCMC bounds:
 python3 toy_model.py
 python3 parameter_scan.py
 python3 mcmc_fit.py
+python3 small_scale_power.py
 python3 generate_residuals_plot.py
 ```
 
