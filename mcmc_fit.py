@@ -1,16 +1,15 @@
 import time
 import multiprocessing as mp
 import numpy as np
-from scipy.integrate import solve_ivp, cumulative_trapezoid, trapezoid
+from scipy.integrate import solve_ivp, cumulative_trapezoid
 from scipy.optimize import brentq, minimize
 import emcee
 import corner
 
-from toy_model import OMEGA_B0, OMEGA_GAMMA0, omega_rad_total
-
 SIGMA8_REF = 0.8114
 C_LIGHT = 299792.458
 LAM_TH = np.sqrt(2.0 / 3.0)
+OMB_H2 = 0.02236
 
 # Load exact CAMB Boltzmann suppression and Delta N_eff table
 _CAMB_TAB = np.load("/Users/anshveerbindra/Documents/Relational Cosmology/camb_suppression_table.npz")
@@ -18,17 +17,22 @@ _F_GRID = _CAMB_TAB["f_grid"]
 _SUPP_GRID = _CAMB_TAB["supp_grid"]
 _DNEFF_GRID = _CAMB_TAB["dneff_grid"]
 
-# DESI 2024 VI (arXiv:2404.03002, Table 1) with D_M-D_H correlations r
-DESI_ISO_DATA = [
-    (0.295, 7.93, 0.15),  # BGS D_V/r_d
-]
+# Chen, Huang & Wang (2019, JCAP 02, 028) Planck 2018 TT,TE,EE+lowE distance priors: {R, l_A, ombh2}
+CMB_MEAN = np.array([1.7502, 301.47, 0.02236])
+CMB_ICOV = np.array([
+    [94392.3971, -1360.4913, 1664517.2916],
+    [-1360.4913, 161.4349, 3671.6180],
+    [1664517.2916, 3671.6180, 79719182.5162],
+])
 
+# DESI 2024 VI (arXiv:2404.03002, Table 1) with D_M-D_H correlations r
+DESI_ISO_DATA = [(0.295, 7.93, 0.15)]
 DESI_ANISO_DATA = [
-    (0.510, 13.62, 0.25, 20.98, 0.61, -0.445),  # LRG1
-    (0.706, 16.85, 0.32, 20.08, 0.60, -0.420),  # LRG2
-    (0.930, 21.71, 0.28, 17.88, 0.35, -0.389),  # LRG3+ELG1
-    (1.317, 27.79, 0.69, 13.82, 0.42, -0.444),  # ELG2
-    (2.330, 39.71, 0.94, 8.52, 0.17, -0.477),   # Lya QSO
+    (0.510, 13.62, 0.25, 20.98, 0.61, -0.445),
+    (0.706, 16.85, 0.32, 20.08, 0.60, -0.420),
+    (0.930, 21.71, 0.28, 17.88, 0.35, -0.389),
+    (1.317, 27.79, 0.69, 13.82, 0.42, -0.444),
+    (2.330, 39.71, 0.94, 8.52, 0.17, -0.477),
 ]
 
 # BOSS/eBOSS DR16 RSD f*sigma8 (Alam et al. 2021)
@@ -40,37 +44,41 @@ RSD_FS8_DATA = [
     (1.480, 0.462, 0.045),
 ]
 
-# DES Y3 3x2pt weak-lensing S8 (Abbott et al. 2022, PRD 105, 023520)
+# DES Y3 3x2pt weak-lensing S8 (Abbott et al. 2022)
 S8_DES_Y3 = (0.776, 0.017)
 
+
 def light_sector_effects(f_light):
-    """Exact CAMB-interpolated Delta N_eff and sigma8 suppression for light dark sector."""
     if f_light <= 1e-6:
         return 0.0, 1.0
-    dneff = float(np.interp(f_light, _F_GRID, _DNEFF_GRID))
-    supp = float(np.interp(f_light, _F_GRID, _SUPP_GRID))
-    return dneff, supp
+    return float(np.interp(f_light, _F_GRID, _DNEFF_GRID)), float(np.interp(f_light, _F_GRID, _SUPP_GRID))
 
 
-def compute_rd(H0, omega_m0, delta_neff):
+def omega_rad(H0, delta_neff):
     h = H0 / 100.0
-    omega_b = OMEGA_B0 * h ** 2
-    omega_m = omega_m0 * h ** 2
-    b1 = 0.313 * (omega_m ** -0.419) * (1.0 + 0.607 * (omega_m ** 0.674))
-    b2 = 0.238 * (omega_m ** 0.223)
-    z_d = 1291.0 * (omega_m ** 0.251) / (1.0 + 0.659 * (omega_m ** 0.828)) * (1.0 + b1 * (omega_b ** b2))
-
-    z_grid = np.geomspace(z_d, 1e5, 400)
-    omega_r0 = omega_rad_total(delta_neff)
-    E_early = np.sqrt(omega_m0 * (1.0 + z_grid) ** 3 + omega_r0 * (1.0 + z_grid) ** 4)
-    R_b = (3.0 * OMEGA_B0) / (4.0 * OMEGA_GAMMA0 * (1.0 + z_grid))
-    c_s = C_LIGHT / np.sqrt(3.0 * (1.0 + R_b))
-    return float(np.trapezoid(c_s / (H0 * E_early), z_grid))
+    og0 = 2.469e-5 / (h ** 2)
+    return og0, og0 * (1.0 + (7.0 / 8.0) * (4.0 / 11.0) ** (4.0 / 3.0) * (3.044 + delta_neff))
 
 
-def solve_theory(lam, phi_init, delta_neff, omega_m0, suppression=1.0):
-    omega_dm0 = omega_m0 - OMEGA_B0
-    omega_r0 = omega_rad_total(delta_neff)
+def z_star_hu_sugiyama(obh2, omh2):
+    g1 = 0.0783 * (obh2 ** -0.238) / (1.0 + 39.5 * (obh2 ** 0.763))
+    g2 = 0.560 / (1.0 + 21.1 * (obh2 ** 1.81))
+    return 1048.0 * (1.0 + 0.00124 * (obh2 ** -0.738)) * (1.0 + g1 * (omh2 ** g2))
+
+
+def rs_exact(z_lim, H0, omega_m0, delta_neff):
+    h = H0 / 100.0
+    ob0 = OMB_H2 / (h ** 2)
+    og0, or0 = omega_rad(H0, delta_neff)
+    zg = np.geomspace(z_lim, 1e6, 700)
+    E_e = np.sqrt(omega_m0 * (1.0 + zg) ** 3 + or0 * (1.0 + zg) ** 4)
+    Rb = 3.0 * ob0 / (4.0 * og0 * (1.0 + zg))
+    cs = C_LIGHT / np.sqrt(3.0 * (1.0 + Rb))
+    return float(np.trapezoid(cs / (H0 * E_e), zg))
+
+
+def solve_theory(lam, phi_init, delta_neff, omega_m0, H0, suppression=1.0):
+    _, omega_r0 = omega_rad(H0, delta_neff)
 
     def V_rel(phi, V0):
         return V0 * (1.0 - np.exp(-lam * phi)) ** 2
@@ -82,18 +90,17 @@ def solve_theory(lam, phi_init, delta_neff, omega_m0, suppression=1.0):
     def integrate_bg(V0, N_eval):
         def ode(N, y):
             phi, dphi = y
-            ro = OMEGA_B0 * np.exp(-3.0 * N)
-            rd = omega_dm0 * np.exp(-3.0 * N)
+            rm = omega_m0 * np.exp(-3.0 * N)
             rr = omega_r0 * np.exp(-4.0 * N)
             denom = max(1.0 - dphi ** 2 / 6.0, 0.05)
-            E2 = (ro + rd + rr + V_rel(phi, V0)) / denom
-            de_e = -1.5 * (ro + rd + (4.0 / 3.0) * rr + E2 * dphi ** 2 / 3.0) / E2
+            E2 = (rm + rr + V_rel(phi, V0)) / denom
+            de_e = -1.5 * (rm + (4.0 / 3.0) * rr + E2 * dphi ** 2 / 3.0) / E2
             ddphi = -(3.0 + de_e) * dphi - (3.0 / E2) * dV_dphi(phi, V0)
             return [dphi, ddphi]
 
         return solve_ivp(ode, [N_eval[0], N_eval[-1]], [phi_init, 0.0], t_eval=N_eval, rtol=1e-4, atol=1e-6)
 
-    N_bg = np.linspace(-7.0, 0.0, 120)
+    N_bg = np.linspace(-7.05, 0.0, 160)
     V0_guess = (1.0 - omega_m0) / max((1.0 - np.exp(-lam * phi_init)) ** 2, 1e-6)
 
     def res_fn(V0):
@@ -107,10 +114,7 @@ def solve_theory(lam, phi_init, delta_neff, omega_m0, suppression=1.0):
     V0_opt = brentq(res_fn, 0.2 * V0_guess, 5.0 * V0_guess, xtol=1e-4)
     sol_bg = integrate_bg(V0_opt, N_bg)
     phi, dphi = sol_bg.y[0], sol_bg.y[1]
-    ro = OMEGA_B0 * np.exp(-3.0 * N_bg)
-    rd = omega_dm0 * np.exp(-3.0 * N_bg)
-    rr = omega_r0 * np.exp(-4.0 * N_bg)
-    E = np.sqrt((ro + rd + rr + V_rel(phi, V0_opt)) / (1.0 - dphi ** 2 / 6.0))
+    E = np.sqrt((omega_m0 * np.exp(-3.0 * N_bg) + omega_r0 * np.exp(-4.0 * N_bg) + V_rel(phi, V0_opt)) / (1.0 - dphi ** 2 / 6.0))
     z_bg = np.exp(-N_bg) - 1.0
 
     mask = N_bg >= -4.6
@@ -137,10 +141,10 @@ def solve_theory(lam, phi_init, delta_neff, omega_m0, suppression=1.0):
     return z_bg[::-1], E[::-1], (np.exp(-N_p) - 1.0)[::-1], fsigma8[::-1], S8_0
 
 
-def solve_lcdm_params(omega_m0):
-    omega_r0 = omega_rad_total(0.0)
+def solve_lcdm_params(omega_m0, H0):
+    _, omega_r0 = omega_rad(H0, 0.0)
     omega_L0 = 1.0 - omega_m0 - omega_r0
-    N_bg = np.linspace(-7.0, 0.0, 120)
+    N_bg = np.linspace(-7.05, 0.0, 160)
     E = np.sqrt(omega_m0 * np.exp(-3.0 * N_bg) + omega_r0 * np.exp(-4.0 * N_bg) + omega_L0)
     N_p = N_bg[N_bg >= -4.6]
 
@@ -163,7 +167,13 @@ def solve_lcdm_params(omega_m0):
 
 
 def eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff):
-    r_d = compute_rd(H0, omega_m0, delta_neff)
+    h = H0 / 100.0
+    omh2 = omega_m0 * (h ** 2)
+    b1 = 0.313 * (omh2 ** -0.419) * (1.0 + 0.607 * (omh2 ** 0.674))
+    b2 = 0.238 * (omh2 ** 0.223)
+    zd = 1291.0 * (omh2 ** 0.251) / (1.0 + 0.659 * (omh2 ** 0.828)) * (1.0 + b1 * (OMB_H2 ** b2))
+    r_d = rs_exact(zd, H0, omega_m0, delta_neff)
+
     dm_grid = (C_LIGHT / H0) * cumulative_trapezoid(1.0 / E_bg, z_bg, initial=0.0)
     dh_grid = (C_LIGHT / H0) / E_bg
 
@@ -183,18 +193,23 @@ def eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff):
     for z_eff, val, sig in RSD_FS8_DATA:
         chi2 += ((np.interp(z_eff, z_p, fs8_p) - val) / sig) ** 2
 
-    # DES Y3 S8
     chi2 += ((S8_0 - S8_DES_Y3[0]) / S8_DES_Y3[1]) ** 2
 
-    # Planck 2018 TT,TE,EE+lowE (without BAO)
-    chi2 += ((delta_neff - (2.92 - 3.044)) / 0.19) ** 2
-    chi2 += ((H0 - 67.27) / 0.60) ** 2
+    # Planck 2018 (R, l_A, ombh2) distance priors
+    zs = z_star_hu_sugiyama(OMB_H2, omh2)
+    rs = rs_exact(zs, H0, omega_m0, delta_neff)
+    z_hi = np.geomspace(1e-4, zs, 800)
+    dm_s = (C_LIGHT / H0) * np.trapezoid(1.0 / np.interp(z_hi, z_bg, E_bg), z_hi)
+    R = np.sqrt(omega_m0) * (H0 / C_LIGHT) * dm_s
+    lA = np.pi * dm_s / rs
+    dv = np.array([R, lA, OMB_H2]) - CMB_MEAN
+    chi2 += float(dv @ CMB_ICOV @ dv)
     return chi2
 
 
 def log_prior(theta):
     phi_init, f_light, omega_m0, H0 = theta
-    if not (1.4 <= phi_init <= 3.5 and 0.0 <= f_light <= 0.14 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
+    if not (1.4 <= phi_init <= 4.0 and 0.0 <= f_light <= 0.14 and 0.25 <= omega_m0 <= 0.38 and 64.0 <= H0 <= 72.0):
         return -np.inf
     return 0.0
 
@@ -203,7 +218,7 @@ def log_likelihood(theta):
     phi_init, f_light, omega_m0, H0 = theta
     try:
         delta_neff, supp = light_sector_effects(f_light)
-        z_bg, E_bg, z_p, fs8_p, S8_0 = solve_theory(LAM_TH, phi_init, delta_neff, omega_m0, supp)
+        z_bg, E_bg, z_p, fs8_p, S8_0 = solve_theory(LAM_TH, phi_init, delta_neff, omega_m0, H0, supp)
         return -0.5 * eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff)
     except Exception:
         return -np.inf
@@ -221,25 +236,24 @@ if __name__ == "__main__":
 
     def lcdm_chi2(p):
         om, h0 = p
-        if not (0.20 <= om <= 0.45 and 60.0 <= h0 <= 75.0):
+        if not (0.25 <= om <= 0.38 and 64.0 <= h0 <= 72.0):
             return 1e9
-        z_bg, E_bg, z_p, fs8_p, S8_0 = solve_lcdm_params(om)
+        z_bg, E_bg, z_p, fs8_p, S8_0 = solve_lcdm_params(om, h0)
         return eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, h0, om, 0.0)
 
-    res_lcdm = minimize(lcdm_chi2, [0.30, 67.5], method="Nelder-Mead")
+    res_lcdm = minimize(lcdm_chi2, [0.313, 68.0], method="Nelder-Mead")
     chi2_lcdm = res_lcdm.fun
     om_lcdm, h0_lcdm = res_lcdm.x
-    _, _, _, _, s8_lcdm = solve_lcdm_params(om_lcdm)
-    print(f"Refitted LCDM (k=2, incl. DES Y3 S8): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}, S8={s8_lcdm:.4f}")
+    _, _, _, _, s8_lcdm = solve_lcdm_params(om_lcdm, h0_lcdm)
+    print(f"Refitted LCDM (k=2, Planck R,lA + DESI + RSD + DES Y3): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}, S8={s8_lcdm:.4f}")
 
-    # 4D Joint MCMC (phi_init, f_light, Omega_m0, H0)
     ndim, nwalkers, nsteps, burn = 4, 24, 1500, 300
     rng = np.random.default_rng(42)
     p0 = np.column_stack([
-        rng.uniform(1.6, 3.0, nwalkers),
-        rng.uniform(0.02, 0.14, nwalkers),
-        rng.normal(om_lcdm, 0.01, nwalkers),
-        rng.normal(h0_lcdm, 0.4, nwalkers),
+        rng.uniform(2.0, 3.8, nwalkers),
+        rng.uniform(0.03, 0.11, nwalkers),
+        rng.normal(om_lcdm, 0.008, nwalkers),
+        rng.normal(h0_lcdm, 0.3, nwalkers),
     ])
 
     with mp.Pool() as pool:
@@ -251,13 +265,13 @@ if __name__ == "__main__":
     log_probs = sampler.get_log_prob(discard=burn, flat=True)
     chi2_min = -2.0 * np.max(log_probs)
 
-    n_data = 19
+    n_data = 20
     aic_lcdm = chi2_lcdm + 2 * 2
     aic_rel = chi2_min + 2 * 4
     bic_lcdm = chi2_lcdm + 2 * np.log(n_data)
     bic_rel = chi2_min + 4 * np.log(n_data)
 
-    print(f"Joint Multi-Sector MCMC (k=4, 19 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    print(f"Planck+DESI+RSD+S8 Joint MCMC (k=4, 20 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {aic_rel - aic_lcdm:+.2f} | Delta BIC = {bic_rel - bic_lcdm:+.2f}")
     print(f"Autocorrelation times tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))}")
     for i, name in enumerate(["phi_init", "f_light", "Omega_m0", "H0"]):
