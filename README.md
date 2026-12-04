@@ -36,12 +36,12 @@ $$
 
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
-| **Refitted LambdaCDM** ($k=2$, BAO+RSD) | $\chi^2 = 19.68$ | $`\Omega_{m,0} = 0.2980`$, $`H_0 = 67.23`$ |
-| **Weyl Theory** ($k=3$, BAO+RSD) | $`\chi^2_{\min} = 19.53`$ | $`\Delta\chi^2 = -0.15`$, $`\Delta\text{AIC} = +1.85`$, $`\Delta\text{BIC} = +2.74`$ ($\text{ESS} \approx 789$) |
-| **Illustrative $P(k)$ Sensitivity** ($`f_{\text{light}} = 5\%`$) | $`S_8 = 0.794`$ | $`m_{\text{light}} = 20\,\text{eV}`$; zero BAO distortion |
-| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.57^{+0.63}_{-0.64}$ | $[1.59, 3.45]$ (prior-dominated) |
-| $`\Omega_{m,0}`$ | $0.302^{+0.015}_{-0.014}$ | $[0.277, 0.331]$ |
-| $`H_0`$ [km/s/Mpc] | $67.26^{+0.60}_{-0.57}$ | $[66.14, 68.45]$ |
+| **Refitted LambdaCDM** ($k=2$, 19 pts incl. DES Y3 $S_8$) | $\chi^2 = 20.30$ | $`\Omega_{m,0} = 0.2906`$, $`H_0 = 67.25`$, $`S_8 = 0.7828`$ |
+| **Joint Multi-Sector MCMC** ($k=4$, 19 pts) | $`\chi^2_{\min} = 20.30`$ | $`\Delta\chi^2 = 0.00`$, $`\Delta\text{AIC} = +4.00`$, $`\Delta\text{BIC} = +5.89`$ ($\text{ESS} \approx 395$) |
+| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.56^{+0.62}_{-0.62}$ | $[1.61, 3.45]$ (prior-dominated) |
+| $`f_{\text{light}}`$ ($m_{\text{light}} = 25\,\text{eV}$) | $0.053^{+0.055}_{-0.037}$ | $[0.003, 0.161]$ (self-consistent $\Delta N_{\text{eff}}$ & $\sigma_8$) |
+| $`\Omega_{m,0}`$ | $0.299^{+0.010}_{-0.009}$ | $[0.282, 0.320]$ |
+| $`H_0`$ [km/s/Mpc] | $67.21^{+0.54}_{-0.58}$ | $[66.08, 68.32]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)

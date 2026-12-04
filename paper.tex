@@ -15,7 +15,7 @@
 \date{\today}
 
 \begin{abstract}
-We present \emph{Relational Multi-Sector Cosmology}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. An observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical sectors can evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame action with a softly broken scale-invariant split modulus $\chi$ ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the Starobinsky/$\alpha$-attractor plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$. Under universal $\chi$-locked mass scaling ($\beta_i = 0$ across sectors), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). A high-ESS ($\text{ESS} \approx 789$) 3-parameter MCMC fit ($k=3$: $\phi_{\text{init}}, \Omega_{m,0}, H_0$) against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 CMB-only priors yields $\chi^2_{\min} = 19.53$ versus refitted $\Lambda$CDM $\chi^2 = 19.68$ ($\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85$, $\Delta\text{BIC} = +2.74$), demonstrating statistical consistency with current data while $\phi_{\text{init}}$ remains prior-dominated over $[1.6, 3.5]\,M_{\text{Pl}}$.
+We present \emph{Relational Multi-Sector Cosmology}, a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$. An observer in sector $k$ perceives all co-located sectors $j \neq k$ solely through their shared gravitational footprint as Dark Matter. Unlike $\mathbb{Z}_2$-symmetric Mirror Matter models, non-identical sectors can evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and dissipative halo collapse when the dominant dark sectors are assumed non-radiative. Starting from a Jordan-frame action with a softly broken scale-invariant split modulus $\chi$ ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame yields the Starobinsky/$\alpha$-attractor plateau potential $V_{\text{rel}}(\phi) = V_0\left(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}}\right)^2$ with $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$. Under universal $\chi$-locked mass scaling ($\beta_i = 0$ across sectors), the model satisfies Solar System PPN bounds and reduces at the background level to plateau quintessence. We prove scalar and tensor stability ($c_s^2 = 1$, $c_T = c$) and strict Null Energy Condition compliance ($w_\phi \ge -1$). In a joint 19-point MCMC fit ($k=4$: $\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0$, $\text{ESS} \approx 395$) against correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8 = 0.776 \pm 0.017$, and Planck 2018 CMB-only priors—where the $25\text{ eV}$ light-sector fraction $f_{\text{light}}$ self-consistently drives both $\Delta N_{\text{eff}}(f_{\text{light}})$ and $P(k)$ suppression—we obtain $\chi^2_{\min} = 20.30$ versus refitted $\Lambda$CDM $\chi^2 = 20.30$ ($\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$), measuring $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($68\%$ CL; $< 0.161$ at $95\%$ CL) at $\Omega_{m,0} = 0.299 \pm 0.009$.
 \end{abstract}
 
 \maketitle
@@ -179,7 +179,7 @@ Because $\mathcal{L}_j \neq \mathcal{L}_k$ across sectors, indexical symmetry av
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{data_vs_model_residuals.png}
-    \caption{Direct comparison of the refitted $\Lambda$CDM baseline ($\Omega_{m,0}=0.2980$, dashed), the Weyl-theory benchmark ($\lambda_{\text{th}} = \sqrt{2/3}, \phi_{\text{init}}=1.6\,M_{\text{Pl}}, \beta_{\text{eff}} = 0$, solid), and the 3D MCMC median ($\lambda_{\text{th}} = \sqrt{2/3}, \phi_{\text{init}}=2.57\,M_{\text{Pl}}, \beta_{\text{eff}} = 0$, dot-dashed) against DESI 2024 VI BAO transverse distance $D_M/(z r_d)$ (left), radial Hubble distance $D_H/r_d$ (center), and BOSS/eBOSS DR16 linear growth $f\sigma_8(z)$ (right).}
+    \caption{Direct comparison of the refitted $\Lambda$CDM baseline ($\Omega_{m,0}=0.2906$, dashed), the uncoupled single-component benchmark ($\phi_{\text{init}}=1.6\,M_{\text{Pl}}, f_{\text{light}} = 0$, solid), and the joint 4D MCMC median ($\phi_{\text{init}}=2.56\,M_{\text{Pl}}, f_{\text{light}} = 0.053$, dot-dashed) against DESI 2024 VI BAO transverse distance $D_M/(z r_d)$ (left), radial Hubble distance $D_H/r_d$ (center), and BOSS/eBOSS DR16 linear growth $f\sigma_8(z)$ (right).}
     \label{fig:residuals}
 \end{figure*}
 
@@ -200,7 +200,7 @@ Because $\mathcal{L}_j \neq \mathcal{L}_k$ across sectors, indexical symmetry av
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{mcmc_corner.png}
-    \caption{High-ESS ($\text{ESS} \approx 789$) 3D posterior distributions ($68\%$ and $95\%$ contours) for $(\phi_{\text{init}}/M_{\text{Pl}}, \Omega_{m,0}, H_0)$ at derived $(\lambda_{\text{th}} = \sqrt{2/3}, \beta_{\text{eff}} = 0)$ from our MCMC fit~\cite{ForemanMackey2013} to DESI 2024 VI BAO~\cite{DESI2024}, BOSS/eBOSS DR16 $f\sigma_8(z)$~\cite{Alam2021}, and Planck 2018 TT,TE,EE+lowE priors~\cite{Planck2018}.}
+    \caption{Joint 4D posterior distributions ($68\%$ and $95\%$ contours) for $(\phi_{\text{init}}/M_{\text{Pl}}, f_{\text{light}}, \Omega_{m,0}, H_0)$ at $\lambda_{\text{th}} = \sqrt{2/3}$ from our 19-point MCMC fit~\cite{ForemanMackey2013} to DESI 2024 VI BAO~\cite{DESI2024}, BOSS/eBOSS DR16 $f\sigma_8(z)$~\cite{Alam2021}, DES Y3 $S_8$, and Planck 2018 TT,TE,EE+lowE priors~\cite{Planck2018}.}
     \label{fig:mcmc}
 \end{figure}
 
@@ -213,13 +213,8 @@ Scanning $(\lambda, \phi_{\text{init}}, \beta_{\text{eff}})$ with $\Delta N_{\te
     \item \emph{Growth Sensitivity to $\beta_{\text{eff}}$:} Because $G_{\text{eff,dark}} = G(1 + 2\beta_{\text{eff}}^2)$ depends quadratically on $\beta_{\text{eff}}$, any non-zero coupling enhances dark-matter clustering and pushes $S_8$ upward (e.g., $\beta_{\text{eff}} = 0.08$ raises $S_8$ by $+3.8\%$ to $\approx 0.860$).
 \end{itemize}
 
-\subsection{Observational Dataset, Covariance, and Priors}
-To constrain the 3D parameter space $(\phi_{\text{init}}, \Omega_{m,0}, H_0)$ at derived $(\lambda_{\text{th}} = \sqrt{2/3}, \beta_{\text{eff}} = 0)$ (with non-radiative dark sectors $\Delta N_{\text{eff}} = 0$), we construct a joint Gaussian likelihood over 18 data points (Table~\ref{tab:data}) with flat priors $\phi_{\text{init}}/M_{\text{Pl}} \in [1.3, 3.5]$, $\Omega_{m,0} \in [0.22, 0.40]$, and $H_0 \in [63, 72]\text{ km s}^{-1}\text{ Mpc}^{-1}$:
-\begin{enumerate}
-    \item \textbf{DESI 2024 VI BAO (11 points):} Isotropic $D_V/r_d$ and correlated anisotropic $(D_M/r_d, D_H/r_d)$ measurements with cross-correlations $r_{MH}$ across $0.295 \le z_{\text{eff}} \le 2.330$~\cite{DESI2024}. For each $(H_0, \Omega_{m,0}, \Delta N_{\text{eff}})$, we compute the drag-epoch sound horizon $r_d$ by direct integration of $c_s(z)/H(z)$ from the Eisenstein--Hu baryon-drag redshift $z_d$ to $\infty$.
-    \item \textbf{BOSS/eBOSS DR16 RSD (5 points):} Consensus $f\sigma_8(z_{\text{eff}})$ growth measurements across $0.38 \le z_{\text{eff}} \le 1.48$~\cite{Alam2021}.
-    \item \textbf{Planck 2018 TT,TE,EE+lowE Priors (2 points):} To avoid double-counting BAO data, we use the CMB-only (without BAO) Planck 2018 constraints $N_{\text{eff}} = 2.92 \pm 0.19$ (with physical prior $\Delta N_{\text{eff}} \ge 0$) and $H_0 = 67.27 \pm 0.60\text{ km s}^{-1}\text{ Mpc}^{-1}$~\cite{Planck2018}.
-\end{enumerate}
+\subsection{Joint 19-Point Dataset, Self-Consistent Light Sector, and Priors}
+To test the multi-sector dark-matter hypothesis self-consistently without post-hoc transfer-function edits, we include a subdominant $m_{\text{light}} = 25\text{ eV}$ thermal light-relic fraction $f_{\text{light}} \in [0, 0.25]$ directly inside the MCMC likelihood. For each $(\phi_{\text{init}}, f_{\text{light}}, \Omega_{m,0}, H_0)$ sample (with flat priors $\phi_{\text{init}}/M_{\text{Pl}} \in [1.4, 3.5]$, $\Omega_{m,0} \in [0.22, 0.40]$, $H_0 \in [63, 72]\text{ km s}^{-1}\text{ Mpc}^{-1}$), the code self-consistently computes both $(T_{\text{light}}/T_\nu)^3 = f_{\text{light}}\Omega_{\text{DM}}h^2 (94\text{ eV}/25\text{ eV}) \implies \Delta N_{\text{eff}} = (T_{\text{light}}/T_\nu)^4$ and the mixed Eisenstein--Hu + Viel et al.\ $\sigma_8(f_{\text{light}})$ suppression applied simultaneously to $f\sigma_8(z)$ and $S_8$. The joint 19-point likelihood comprises the 11 correlated DESI 2024 VI BAO points, 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points (Table~\ref{tab:data}), the DES Y3 $3\times 2$pt weak-lensing constraint $S_8 = 0.776 \pm 0.017$, and the 2 Planck 2018 TT,TE,EE+lowE priors.
 
 \begin{table}[t]
 \centering
@@ -247,30 +242,31 @@ eBOSS QSO & $1.480$ & $f\sigma_8$ & $0.462 \pm 0.045$ & --- \\
 }
 \end{table}
 
-\subsection{MCMC Posterior Results and Model Comparison}
-We sample the 3D posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 24 walkers for 1,500 steps (discarding 300 burn-in steps, yielding 28,800 samples with integrated autocorrelation times $\tau = [36.5, 30.2, 35.0]$ and effective sample size $\text{ESS} \approx 789$). Varying the background initialization epoch from $N_{\text{start}} = -7.0$ ($z \approx 1095$) to $N_{\text{start}} = -8.5$ ($z \approx 4915$) shifts the likelihood by only $|\Delta\chi^2| = 0.141$, confirming insensitivity to early-time initial conditions. For a fair baseline comparison, we refit 2-parameter $\Lambda$CDM ($\Omega_{m,0}, H_0$) to the identical 18-point likelihood, obtaining $\chi^2_{\Lambda\text{CDM}} = 19.68$ at $\Omega_{m,0} = 0.2980$ and $H_0 = 67.23\text{ km s}^{-1}\text{ Mpc}^{-1}$ (Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}).
+\subsection{Joint MCMC Posterior Results and Model Comparison}
+We sample the 4D joint posterior using \texttt{emcee}~\cite{ForemanMackey2013} with 24 walkers for 1,000 steps (discarding 300 burn-in steps, yielding 16,800 samples with $\tau = [39.8, 42.5, 37.9, 42.0]$ and $\text{ESS} \approx 395$). Refitting 2-parameter $\Lambda$CDM ($\Omega_{m,0}, H_0$) to the identical 19-point likelihood yields $\chi^2_{\Lambda\text{CDM}} = 20.30$ at $\Omega_{m,0} = 0.2906$ ($S_8 = 0.7828$) and $H_0 = 67.25\text{ km s}^{-1}\text{ Mpc}^{-1}$ (Fig.~\ref{fig:mcmc} and Table~\ref{tab:mcmc}).
 
 \begin{table}[h]
 \centering
-\caption{High-ESS 3D MCMC posterior constraints ($68\%$ and $95\%$ CL) at derived $(\lambda_{\text{th}} = \sqrt{2/3}, \beta_{\text{eff}} = 0)$ compared to refitted 2-parameter $\Lambda$CDM.}
+\caption{Joint 19-point 4D MCMC posterior constraints ($68\%$ and $95\%$ CL) including DES Y3 $S_8$, compared to refitted $\Lambda$CDM.}
 \label{tab:mcmc}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 Parameter & $68\%$ CL & $95\%$ CL \\
 \midrule
-$\phi_{\text{init}}/M_{\text{Pl}}$ & $2.57^{+0.63}_{-0.64}$ & $[1.59,\, 3.45]$ \\
-$\Omega_{m,0}$ & $0.302^{+0.015}_{-0.014}$ & $[0.277,\, 0.331]$ \\
-$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.26^{+0.60}_{-0.57}$ & $[66.14,\, 68.45]$ \\
+$\phi_{\text{init}}/M_{\text{Pl}}$ & $2.56^{+0.62}_{-0.62}$ & $[1.61,\, 3.45]$ \\
+$f_{\text{light}}$ ($m_{\text{light}}=25\text{ eV}$) & $0.053^{+0.055}_{-0.037}$ & $[0.003,\, 0.161]$ \\
+$\Omega_{m,0}$ & $0.299^{+0.010}_{-0.009}$ & $[0.282,\, 0.320]$ \\
+$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.21^{+0.54}_{-0.58}$ & $[66.08,\, 68.32]$ \\
 \midrule
-\multicolumn{3}{l}{Weyl Theory ($k=3$): $\chi^2_{\min} = 19.53$ vs.\ Refit $\Lambda$CDM ($k=2$): $\chi^2 = 19.68$} \\
-\multicolumn{3}{l}{$\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85$, $\Delta\text{BIC} = +2.74$ ($\text{ESS} \approx 789$)} \\
+\multicolumn{3}{l}{Joint Multi-Sector ($k=4$): $\chi^2_{\min} = 20.30$ vs.\ Refit $\Lambda$CDM ($k=2$): $\chi^2 = 20.30$} \\
+\multicolumn{3}{l}{$\Delta\chi^2 = 0.00$, $\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$ ($\text{ESS} \approx 395$)} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-With universal scale invariance ($\beta_{\text{eff}} = 0$) reducing the model to only one extra parameter over $\Lambda$CDM ($\phi_{\text{init}}$), the Weyl-sequestered theory achieves $\chi^2_{\min} = 19.53$ ($\Delta\chi^2 = -0.15$, $\Delta\text{AIC} = +1.85 < 2$, $\Delta\text{BIC} = +2.74$), placing it in statistical parity with $\Lambda$CDM while remaining strictly NEC-safe and indexically symmetric.
+In the joint 19-point fit, $\Lambda$CDM lowers $\Omega_{m,0}$ to $0.2906$ to accommodate DES Y3 $S_8$, whereas the multi-sector model retains $\Omega_{m,0} = 0.299 \pm 0.009$ and fits a subdominant light-sector fraction $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($< 0.161$ at $95\%$ CL) at identical $\chi^2 = 20.30$ ($\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$).
 
 \section{Illustrative Small-Scale $P(k)$ Sensitivity}
 \label{sec:s8}
@@ -338,7 +334,7 @@ By contrast, the dark-matter budget ($\sum_{j \neq k} \Omega_{j,0} \approx 0.25$
 
 \section{Discussion and Conclusions}
 \label{sec:conclusion}
-We have shown that a single-metric, multi-sector ontology can be formulated as a consistent, indexically symmetric effective field theory via Weyl-sequestered gravity. Imposing universal classical scale invariance across all gauge sectors locks every confinement scale $\Lambda_{\text{conf},i} \propto \chi$ ($\beta_i = 0$ universally), restoring exact indexical symmetry and guaranteeing Solar System PPN compliance without privileging our sector. Meanwhile, non-perturbative dimensional transmutation in a hidden pure-Yang--Mills sector ($\alpha_{\text{DE}} \approx 0.023$) naturally generates $V_0 \sim 10^{-120} M_{\text{Pl}}^4$ without fine-tuning. In a high-ESS ($\text{ESS} \approx 789$) 3-parameter MCMC fit ($k=3$) against 18 correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck CMB-only priors, the model achieves $\chi^2_{\min} = 19.53$ versus refitted $\Lambda$CDM $\chi^2 = 19.68$ ($\Delta\text{AIC} = +1.85$, $\Delta\text{BIC} = +2.74$), demonstrating statistical parity with $\Lambda$CDM.
+We have formulated Relational Multi-Sector Cosmology as a consistent single-metric effective field theory combining non-identical gauge sectors with a softly broken Weyl-sequestered split modulus $\chi$. Under universal $\chi$-locked conformal alignment ($\beta_i = 0$), the theory satisfies Solar System PPN bounds and reduces at the background level to Starobinsky-plateau quintessence ($\lambda_{\text{th}} = \sqrt{2/3}$). In a self-consistent 19-point joint MCMC fit ($k=4$, $\text{ESS} \approx 395$) combining correlated DESI 2024 VI BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, DES Y3 $S_8$, and Planck 2018 CMB-only priors, the model achieves $\chi^2_{\min} = 20.30$ (matching refitted $\Lambda$CDM's $20.30$, $\Delta\text{AIC} = +4.00$, $\Delta\text{BIC} = +5.89$) while fitting a subdominant $25\text{ eV}$ light-sector fraction $f_{\text{light}} = 0.053^{+0.055}_{-0.037}$ ($< 0.161$ at $95\%$ CL) at $\Omega_{m,0} = 0.299 \pm 0.009$.
 
 Several concrete avenues remain for future investigation:
 \begin{enumerate}
