@@ -12,17 +12,17 @@
 
 ## Summary
 
-**Relational Multi-Sector Gravity** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($G_{\text{total}} = \bigotimes_{i=1}^N G_i$) coexist on a single four-dimensional Lorentzian manifold, replacing $\mathbb{Z}_2$ Mirror Matter with indexical symmetry so that co-located dark sectors naturally evade Bullet Cluster self-collision, $\Delta N_{\text{eff}}$ doubling, and radiative halo collapse. Starting from a renormalizable Jordan-frame split modulus $\chi$ with conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame uniquely derives the dark-energy plateau potential and a quantized spectrum of dark-sector couplings. Confronted against 18 DESI 2024 DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, the zero-free-slope theory benchmark ($\lambda_{\text{th}} = \sqrt{2/3}$) achieves $\chi^2 = 24.67$ (vs. $\Lambda\text{CDM}$ $\chi^2 = 26.37$) and naturally explains DESI's dynamical dark energy signal ($w_0 > -1$, $w_a < 0$) and apparent phantom crossing without violating the Null Energy Condition.
+**Relational Multi-Sector Gravity** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($`G_{\text{total}} = \bigotimes_{i=1}^N G_i`$) coexist on a single four-dimensional Lorentzian manifold, replacing $`\mathbb{Z}_2`$ Mirror Matter with indexical symmetry so that co-located dark sectors naturally evade Bullet Cluster self-collision, $`\Delta N_{\text{eff}}`$ doubling, and radiative halo collapse. Starting from a renormalizable Jordan-frame split modulus $\chi$ with conformal vacuum-energy sequestering, a Weyl transformation to the Einstein frame uniquely derives the dark-energy plateau potential and a quantized spectrum of dark-sector couplings. Confronted against 18 DESI 2024 DR1 BAO, BOSS/eBOSS DR16 $`f\sigma_8(z)`$, and Planck 2018 data points, the zero-free-slope theory benchmark ($`\lambda_{\text{th}} = \sqrt{2/3}`$) achieves $\chi^2 = 24.67$ (vs. $\Lambda\text{CDM}$ $\chi^2 = 26.37$) and naturally explains DESI's dynamical dark energy signal ($`w_0 > -1`$, $`w_a < 0`$) and apparent phantom crossing without violating the Null Energy Condition.
 
 ### Key Derived Equations
 
-**Einstein-Frame Relational Potential** (derived slope $\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165$):
+**Einstein-Frame Relational Potential** (derived slope $`\lambda_{\text{th}} = \sqrt{2/3} \approx 0.8165`$):
 
 $$
 V_{\text{rel}}(\phi) = V_0 \left(1 - e^{-\lambda_{\text{th}} \phi / M_{\text{Pl}}}\right)^2, \qquad \lambda_{\text{th}} = \sqrt{\frac{2}{3}}
 $$
 
-**Quantized Dark-Sector Coupling Spectrum** ($\beta_k = 0$ for conformal $\chi$-locked sectors, clearing Solar System PPN tests; $\beta_j = 1/\sqrt{6} \approx 0.408$ for confined sectors):
+**Quantized Dark-Sector Coupling Spectrum** ($`\beta_k = 0`$ for conformal $\chi$-locked sectors, clearing Solar System PPN tests; $`\beta_j = 1/\sqrt{6} \approx 0.408`$ for confined sectors):
 
 $$
 \beta_j \equiv -M_{\text{Pl}} \frac{d \ln m_j^{\text{E}}}{d\phi} \in \left\lbrace 0, \frac{1}{\sqrt{6}}\right\rbrace, \qquad \beta_{\text{eff}} = \frac{f_{\text{conf}}}{\sqrt{6}}
@@ -36,13 +36,13 @@ $$
 
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
-| **LambdaCDM Baseline** | $\chi^2 = 26.37$ | $w_0 = -1.000$, $w_a = 0.000$ |
-| **Weyl Theory Benchmark** ($\lambda_{\text{th}} = \sqrt{2/3}$, $\beta_{\text{eff}} = 0$) | $\chi^2 = 24.67$ | $w_0 = -0.927$, $w_a = -0.117$, $S_8 = 0.8206$ |
-| **MCMC Best Fit** ($\chi^2_{\min} = 23.57$) | $\Delta\chi^2 = -2.80$ | 16 walkers × 300 steps (3,200 samples) |
+| **LambdaCDM Baseline** | $\chi^2 = 26.37$ | $`w_0 = -1.000`$, $`w_a = 0.000`$ |
+| **Weyl Theory Benchmark** ($`\lambda_{\text{th}} = \sqrt{2/3}`$, $`\beta_{\text{eff}} = 0`$) | $\chi^2 = 24.67$ | $`w_0 = -0.927`$, $`w_a = -0.117`$, $`S_8 = 0.8206`$ |
+| **MCMC Best Fit** ($`\chi^2_{\min} = 23.57`$) | $\Delta\chi^2 = -2.80$ | 16 walkers × 300 steps (3,200 samples) |
 | $\lambda$ | $1.13^{+0.77}_{-0.78}$ | $[0.11, 2.16]$ |
-| $\beta_{\text{eff}}$ | $0.037^{+0.050}_{-0.060}$ | $[-0.052, +0.117]$ ($f_{\text{conf}} \lesssim 0.25$) |
-| $\Delta N_{\text{eff}}$ | $0.059^{+0.057}_{-0.040}$ | $< 0.212$ (testable by Simons Obs. / CMB-S4) |
-| $H_0$ [km/s/Mpc] | $67.21^{+0.43}_{-0.44}$ | $[66.36, 68.32]$ |
+| $`\beta_{\text{eff}}`$ | $0.037^{+0.050}_{-0.060}$ | $[-0.052, +0.117]$ ($`f_{\text{conf}} \lesssim 0.25`$) |
+| $`\Delta N_{\text{eff}}`$ | $0.059^{+0.057}_{-0.040}$ | $< 0.212$ (testable by Simons Obs. / CMB-S4) |
+| $`H_0`$ [km/s/Mpc] | $67.21^{+0.43}_{-0.44}$ | $[66.36, 68.32]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)
