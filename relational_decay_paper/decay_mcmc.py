@@ -11,9 +11,10 @@ import corner
 import mcmc_fit as mf
 
 RSD_WITH_6DF = [(0.067, 0.423, 0.055)] + list(mf.RSD_FS8_DATA)
+EPS_SPLIT = 0.02
 
 
-def solve_ddm(f_dec, gam_H0, om_m_early, H0, lnas=3.044):
+def solve_2body_ddm(f_dec, gam_H0, om_m_early, H0, lnas=3.044, eps=EPS_SPLIT):
     omh2_early = om_m_early * (H0 / 100.0) ** 2
     _, s8_0_ref = mf.light_sector_effects(0.0, omh2_early)
     s8_0_ref *= np.sqrt(np.exp(lnas) / np.exp(3.044))
@@ -24,25 +25,30 @@ def solve_ddm(f_dec, gam_H0, om_m_early, H0, lnas=3.044):
 
     def int_bg(omL):
         def ode(N, y):
-            r1, rdr = y
+            r1, r2, rdr = y
             rb = ob0 * np.exp(-3.0 * N)
             rc_s = (1.0 - f_dec) * oc_early * np.exp(-3.0 * N)
             rr = or0 * np.exp(-4.0 * N)
-            E = np.sqrt(max(rb + rc_s + r1 + rdr + rr + omL, 1e-8))
-            return [-(3.0 + gam_H0 / E) * r1, -4.0 * rdr + (gam_H0 / E) * r1]
+            E = np.sqrt(max(rb + rc_s + r1 + r2 + rdr + rr + omL, 1e-8))
+            dec = (gam_H0 / E) * r1
+            return [-3.0 * r1 - dec, -3.0 * r2 + (1.0 - eps) * dec, -4.0 * rdr + eps * dec]
 
-        return solve_ivp(ode, [N_bg[0], 0.0], [f_dec * oc_early * np.exp(-3.0 * N_bg[0]), 0.0], t_eval=N_bg, rtol=1e-5, atol=1e-7)
+        return solve_ivp(ode, [N_bg[0], 0.0], [f_dec * oc_early * np.exp(-3.0 * N_bg[0]), 0.0, 0.0], t_eval=N_bg, rtol=1e-5, atol=1e-7)
 
-    omL_g = 1.0 - om_m_early * (1.0 - 0.5 * f_dec) - or0
-    for _ in range(8):
+    omL_g = 1.0 - om_m_early - or0
+    for _ in range(6):
         sol = int_bg(omL_g)
-        E2_0 = ob0 + (1.0 - f_dec) * oc_early + sol.y[0, -1] + sol.y[1, -1] + or0 + omL_g
+        E2_0 = ob0 + (1.0 - f_dec) * oc_early + sol.y[0, -1] + sol.y[1, -1] + sol.y[2, -1] + or0 + omL_g
         omL_g += 1.0 - E2_0
     sol = int_bg(omL_g)
-    r1, rdr = sol.y
+    r1, r2, rdr = sol.y
     rb = ob0 * np.exp(-3.0 * N_bg)
     rc_s = (1.0 - f_dec) * oc_early * np.exp(-3.0 * N_bg)
-    rm_tot = rb + rc_s + r1
+
+    k_fs = 3.33e-4 / max(eps, 1e-4)  # h/Mpc at z=0
+    fs_weight = 1.0 / (1.0 + (k_fs / 0.2) ** 2)
+    rm_tot = rb + rc_s + r1 + r2
+    rm_clust = rb + rc_s + r1 + (1.0 - fs_weight) * r2
     E = np.sqrt(rm_tot + rdr + or0 * np.exp(-4.0 * N_bg) + omL_g)
     om_m0_eff = rm_tot[-1]
 
@@ -51,7 +57,7 @@ def solve_ddm(f_dec, gam_H0, om_m_early, H0, lnas=3.044):
 
     def gode(Nv, y):
         d, dd = y
-        rmv = np.interp(Nv, N_bg, rm_tot)
+        rmv = np.interp(Nv, N_bg, rm_clust)
         ev = np.interp(Nv, N_bg, E)
         ep = np.interp(Nv, N_bg, e_grad)
         return [dd, -(2.0 + ep / ev) * dd + (1.5 / (ev ** 2)) * rmv * d]
@@ -72,7 +78,8 @@ def solve_ddm(f_dec, gam_H0, om_m_early, H0, lnas=3.044):
     s8_0 = s8_0_ref * (dm[-1] / sgl.y[0, -1])
     fs8 = fg * (dm / dm[-1]) * s8_0
     S8 = s8_0 * np.sqrt(om_m0_eff / 0.3)
-    return (np.exp(-N_bg) - 1.0)[::-1], E[::-1], (np.exp(-N_p) - 1.0)[::-1], fs8[::-1], S8, om_m0_eff, (rm_tot / (E ** 2))[::-1]
+    dneff_0 = rdr[-1] / 1.2e-5
+    return (np.exp(-N_bg) - 1.0)[::-1], E[::-1], (np.exp(-N_p) - 1.0)[::-1], fs8[::-1], S8, om_m0_eff, dneff_0, (rm_clust / rm_tot)[::-1]
 
 
 def eval_ddm_parts(zb, eb, zp, fp, s8v, h0, om_early, lnas, s8_obs=mf.S8_DES_Y3):
@@ -84,10 +91,10 @@ def eval_ddm_parts(zb, eb, zp, fp, s8v, h0, om_early, lnas, s8_obs=mf.S8_DES_Y3)
 
 def log_prob_ddm(theta):
     f_dec, gam_H0, om_e, H0, lnas = theta
-    if not (0.0 <= f_dec <= 0.6 and 0.05 <= gam_H0 <= 3.0 and 0.25 <= om_e <= 0.38 and 64.0 <= H0 <= 72.0 and 2.95 <= lnas <= 3.15):
+    if not (0.0 <= f_dec <= 0.85 and 0.05 <= gam_H0 <= 5.0 and 0.25 <= om_e <= 0.38 and 64.0 <= H0 <= 72.0 and 2.95 <= lnas <= 3.15):
         return -np.inf
     try:
-        zb, eb, zp, fp, s8v, _, _ = solve_ddm(f_dec, gam_H0, om_e, H0, lnas)
+        zb, eb, zp, fp, s8v, _, _, _ = solve_2body_ddm(f_dec, gam_H0, om_e, H0, lnas)
         return -0.5 * eval_ddm_parts(zb, eb, zp, fp, s8v, H0, om_e, lnas, mf.S8_DES_Y3)[4]
     except Exception:
         return -np.inf
@@ -114,13 +121,13 @@ if __name__ == "__main__":
     parts_l = eval_ddm_parts(zb_l, eb_l, zp_l, fp_l, s8_l, h0_l, om_l, lnas_l, mf.S8_DES_Y3)
     print(f"Refitted LCDM (k=3, free As, 23 pts): chi2={chi2_lcdm:.2f} at Om={om_l:.4f}, H0={h0_l:.2f}, lnAs={lnas_l:.4f}, S8={s8_l:.4f}")
 
-    ndim, nwalkers, nsteps, burn = 5, 24, 3000, 600
+    ndim, nwalkers, nsteps, burn = 5, 24, 4000, 800
     rng = np.random.default_rng(19)
     p0 = np.column_stack([
-        rng.uniform(0.25, 0.50, nwalkers),
-        rng.uniform(0.20, 0.80, nwalkers),
-        rng.normal(0.321, 0.005, nwalkers),
-        rng.normal(68.1, 0.3, nwalkers),
+        rng.uniform(0.20, 0.55, nwalkers),
+        rng.uniform(0.50, 2.50, nwalkers),
+        rng.normal(0.325, 0.004, nwalkers),
+        rng.normal(67.2, 0.3, nwalkers),
         rng.normal(3.044, 0.014, nwalkers),
     ])
 
@@ -134,7 +141,7 @@ if __name__ == "__main__":
     lps = sampler.get_log_prob(discard=burn, flat=True)
     chi2_min = -2.0 * np.max(lps)
     n_data = 23
-    print(f"DDM 5D MCMC (k=5, 23 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    print(f"2-Body DDM 5D MCMC (k=5, eps=0.02, 23 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {chi2_min - chi2_lcdm + 4:+.2f} | Delta BIC = {chi2_min - chi2_lcdm + 2*np.log(n_data):+.2f}")
     print(f"tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))} | R-hat = {np.round(rhat, 4)}")
     for i, name in enumerate(["f_dec", "Gamma/H0", "Omega_m_early", "H0", "ln(10^10 As)"]):
@@ -143,12 +150,12 @@ if __name__ == "__main__":
         print(f"  {name:14s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%] | [{q025:.4f}, {q975:.4f}] [95%]")
 
     best = samples[np.argmax(lps)]
-    zb_b, eb_b, zp_b, fp_b, s8_b, om0_eff_b, omm_z_b = solve_ddm(*best)
+    zb_b, eb_b, zp_b, fp_b, s8_b, om0_eff_b, dn0_b, clust_frac_b = solve_2body_ddm(*best)
     parts_b = eval_ddm_parts(zb_b, eb_b, zp_b, fp_b, s8_b, best[3], best[2], best[4], mf.S8_DES_Y3)
-    print(f"\nBest fit: f_dec={best[0]:.3f}, Gam/H0={best[1]:.3f}, Om_early={best[2]:.4f}, Om0_eff={om0_eff_b:.4f}, H0={best[3]:.2f}, lnAs={best[4]:.4f}, S8={s8_b:.4f}, fs8(0)={fp_b[0]:.3f}")
+    print(f"\nBest fit: f_dec={best[0]:.3f}, Gam/H0={best[1]:.3f}, Om_early={best[2]:.4f}, Om0_eff={om0_eff_b:.4f}, H0={best[3]:.2f}, lnAs={best[4]:.4f}, S8={s8_b:.4f}, fs8(0)={fp_b[0]:.3f}, dNeff(0)={dn0_b:.1f}")
     print("Per-dataset breakdown:")
-    print(f"  LCDM : CMB+As={parts_l[0]:.2f}, BAO={parts_l[1]:.2f}, RSD={parts_l[2]:.2f}, S8={parts_l[3]:.2f}, Total={parts_l[4]:.2f}")
-    print(f"  DDM  : CMB+As={parts_b[0]:.2f}, BAO={parts_b[1]:.2f}, RSD={parts_b[2]:.2f}, S8={parts_b[3]:.2f}, Total={parts_b[4]:.2f}")
+    print(f"  LCDM      : CMB+As={parts_l[0]:.2f}, BAO={parts_l[1]:.2f}, RSD={parts_l[2]:.2f}, S8={parts_l[3]:.2f}, Total={parts_l[4]:.2f}")
+    print(f"  2Body-DDM : CMB+As={parts_b[0]:.2f}, BAO={parts_b[1]:.2f}, RSD={parts_b[2]:.2f}, S8={parts_b[3]:.2f}, Total={parts_b[4]:.2f}")
 
     fig = corner.corner(
         samples,
@@ -161,7 +168,6 @@ if __name__ == "__main__":
     )
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/relational_decay_paper/mcmc_corner_ddm.png", dpi=180)
 
-    # 3-panel plot: Omega_m(z) depletion, DESI DR2 D_M/(z r_d), and f*sigma8(z)
     omh2_l = om_l * (h0_l / 100.0) ** 2
     zd_l = 1291.0 * (omh2_l ** 0.251) / (1.0 + 0.659 * (omh2_l ** 0.828)) * (1.0 + 0.313 * (omh2_l ** -0.419) * (1.0 + 0.607 * (omh2_l ** 0.674)) * (mf.OMB_H2 ** (0.238 * (omh2_l ** 0.223))))
     rd_l = mf.rs_exact(zd_l, h0_l, om_l, 0.0)
@@ -174,16 +180,15 @@ if __name__ == "__main__":
 
     fig2, ax2 = plt.subplots(1, 3, figsize=(13.5, 4.3))
     z_g = np.linspace(0.0, 3.0, 200)
-    omm_lcdm_z = om_l * ((1.0 + z_g) ** 3) / (np.interp(z_g, zb_l, eb_l) ** 2)
-    ax2[0].plot(z_g, omm_lcdm_z, "k--", lw=1.5, label=r"$\Lambda$CDM $\Omega_m(z)$")
-    ax2[0].plot(z_g, np.interp(z_g, zb_b, omm_z_b), color="teal", lw=2.0, label=r"Decaying Dark Sector $\Omega_m(z)$")
-    ax2[0].set(xlabel="Redshift $z$", ylabel=r"$\Omega_m(z)$", title="Late-Time Matter Density Depletion")
+    ax2[0].axhline(1.0, color="k", ls="--", lw=1.5, label=r"$\Lambda$CDM ($f_{\rm clust}=1$)")
+    ax2[0].plot(z_g, np.interp(z_g, zb_b, clust_frac_b), color="teal", lw=2.0, label=r"2-Body DDM ($\epsilon=0.02$)")
+    ax2[0].set(xlabel="Redshift $z$", ylabel=r"$\rho_{m,\text{clust}}(z) / \rho_{m,\text{tot}}(z)$", title="Warm-Kick Clustering Fraction")
     ax2[0].legend(fontsize=7.5)
     ax2[0].grid(alpha=0.3)
 
     z_bao = np.linspace(0.2, 2.5, 200)
     ax2[1].plot(z_bao, np.interp(z_bao, zb_l, dm_l) / (rd_l * z_bao), "k--", lw=1.5, label=r"$\Lambda$CDM")
-    ax2[1].plot(z_bao, np.interp(z_bao, zb_b, dm_b) / (rd_b * z_bao), color="teal", lw=2.0, label="Decaying Dark Sector")
+    ax2[1].plot(z_bao, np.interp(z_bao, zb_b, dm_b) / (rd_b * z_bao), color="teal", lw=2.0, label="2-Body DDM")
     ax2[1].errorbar([x[0] for x in mf.DESI_DR2_ANISO], [x[1] / x[0] for x in mf.DESI_DR2_ANISO],
                     yerr=[np.sqrt(x[2]) / x[0] for x in mf.DESI_DR2_ANISO], fmt="o", color="crimson", capsize=3, ms=5, label="DESI DR2 (2025)")
     ax2[1].set(xlabel="Redshift $z$", ylabel=r"$D_M(z) / (z\,r_d)$", title="DESI DR2 Transverse BAO")
@@ -192,7 +197,7 @@ if __name__ == "__main__":
 
     z_rsd = np.linspace(0.0, 1.8, 150)
     ax2[2].plot(z_rsd, np.interp(z_rsd, zp_l, fp_l), "k--", lw=1.5, label=rf"$\Lambda$CDM ($S_8={s8_l:.3f}$)")
-    ax2[2].plot(z_rsd, np.interp(z_rsd, zp_b, fp_b), color="teal", lw=2.0, label=rf"Decaying Dark Sector ($S_8={s8_b:.3f}$)")
+    ax2[2].plot(z_rsd, np.interp(z_rsd, zp_b, fp_b), color="teal", lw=2.0, label=rf"2-Body DDM ($S_8={s8_b:.3f}$)")
     ax2[2].errorbar([x[0] for x in RSD_WITH_6DF], [x[1] for x in RSD_WITH_6DF], yerr=[x[2] for x in RSD_WITH_6DF],
                     fmt="^", color="navy", capsize=3, ms=5.5, label="6dFGS + BOSS/eBOSS RSD")
     ax2[2].set(xlabel="Redshift $z$", ylabel=r"$f\sigma_8(z)$", title=r"Linear Growth Rate down to $z=0$")

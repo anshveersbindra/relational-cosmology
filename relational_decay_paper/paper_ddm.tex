@@ -7,7 +7,7 @@
 
 \begin{document}
 
-\title{Relational Decaying Dark Sector Cosmology: Planck-Suppressed Dark Matter Decay, DESI DR2 BAO, and the $S_8$ Tension}
+\title{Two-Body Decaying Dark Sector Cosmology: Planck-Suppressed Dark-Matter Transitions, DESI DR2 BAO, and the $S_8$ Tension}
 
 \author{Anshveer Bindra}
 \affiliation{Independent Researcher}
@@ -15,68 +15,62 @@
 \date{\today}
 
 \begin{abstract}
-We present \emph{Relational Decaying Dark Sector Cosmology}, a single-metric multi-sector effective field theory in which $N$ gauge-separated sectors share one Lorentzian manifold $(\mathcal{M}, g_{\mu\nu})$ and interact gravitationally through the Weyl-sequestered split modulus $\chi$. When a subdominant dark-sector state of mass $m_{\text{DM}} \sim \mathcal{O}(15\text{ MeV})$ decays into massless dark-sector radiation ($\text{DM}_1 \to \text{DR}$) via a dimension-5 Planck-suppressed operator, its decay rate $\Gamma_{\text{dec}} \sim m_{\text{DM}}^3/M_{\text{Pl}}^2 \sim (H_0 M_{\text{Pl}}^2)^{1/3}/M_{\text{Pl}}^2 \sim H_0$ naturally matches the present-day Hubble scale without $10^{-120}$ tuning. Because the decay occurs only at $z \lesssim 2$, recombination ($r_d$), BBN, and primary CMB acoustic peaks are preserved with zero early-universe $\Delta N_{\text{eff}}$ or $m_{\text{eff}}^{\text{sterile}} < 0.65\text{ eV}$ tension, while late-time matter depletion ($\Omega_{m,0}^{\text{eff}} = 0.276$ vs.\ $\Omega_{m,\text{early}} = 0.322$) simultaneously relieves both DESI DR2 BAO and weak-lensing $S_8$. In a fair 23-point $A_s$-normalized MCMC with $\ln(10^{10}A_s)$ free in both models (combining Planck 2018 $(R, \ell_A, \Omega_b h^2, \ln A_s)$, 13 DESI DR2 BAO, 6dFGS + BOSS/eBOSS DR16 $f\sigma_8(z)$, and DES Y3 $S_8 = 0.776 \pm 0.017$), the model achieves $\chi^2_{\min} = 41.55$ vs.\ free-$A_s$ $\Lambda$CDM's $62.22$ ($\Delta\chi^2 = -20.67$, $\Delta\text{AIC} = -16.67$, $\Delta\text{BIC} = -14.40$), improving DESI DR2 $\chi^2_{\text{BAO}}$ ($36.89 \to 28.28$) and $\chi^2_{S_8}$ ($16.53 \to 0.31$) while keeping low-$z$ growth healthy ($\chi^2_{\text{RSD}} = 5.69$ vs.\ $6.15$, $f\sigma_8(0) = 0.414$). Crucially, the model also outperforms free-$A_s$ $\Lambda$CDM under KiDS-Legacy ($S_8 = 0.815 \pm 0.018$, $\Delta\chi^2 = -6.55$, $\Delta\text{AIC} = -2.55$, $\Delta\text{BIC} = -0.28$).
+We investigate \emph{Two-Body Decaying Dark Sector Cosmology} ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$ with mass splitting $\epsilon = (m_1^2 - m_2^2)/(2 m_1^2) \ll 1$) within a single-metric multi-sector effective field theory, taking the large-field $\Lambda$CDM limit of the Weyl-sequestered Starobinsky plateau as the dark-energy background. Whereas pure $\text{DM} \to \text{DR}$ ($\epsilon = 1$) with large decaying fraction $f_{\text{dec}} \gtrsim 0.1$ is excluded by Planck low-$\ell$ ISW and lensing~\cite{Poulin2016} and injects $\Delta N_{\text{eff}}(z=0) \sim 10^3$, a small mass splitting $\epsilon = 0.02$ leaves $\Omega_{m,0}^{\text{eff}} = 0.3252$ within $0.3\%$ of $\Omega_{m,\text{early}} = 0.3262$ while imparting a warm recoil kick $v_{\text{kick}} = \epsilon c \approx 6{,}000\text{ km s}^{-1}$ to $\text{DM}_2$~\cite{Abellan2021}. A dimension-5 Planck-suppressed transition $\Gamma_{\text{dec}} = (c_5^2/16\pi)\,m_1^3/M_{\text{Pl}}^2$ matches $H_0$ for $m_1 \sim 60\text{ MeV}$ ($c_5 \sim 1$), a mass-scale coincidence that activates free-streaming suppression exclusively at $z \lesssim 2$ with $\Delta N_{\text{eff}}(z=1100) = 0$ and $\Delta N_{\text{eff}}(z=0) \approx 26$. In a 23-point $A_s$-normalized MCMC ($\text{ESS} \approx 548$, $\hat{R} \le 1.069$) with $\ln(10^{10}A_s)$ free in both models (combining Planck 2018 $(R, \ell_A, \Omega_b h^2, \ln A_s)$, 13 DESI DR2 BAO, 6dFGS + BOSS/eBOSS DR16 $f\sigma_8(z)$, and DES Y3 $S_8 = 0.776 \pm 0.017$), the model achieves $\chi^2_{\min} = 47.36$ vs.\ free-$A_s$ $\Lambda$CDM's $62.22$ ($\Delta\chi^2 = -14.85$, $\Delta\text{AIC} = -10.85$, $\Delta\text{BIC} = -8.58$), lowering $S_8$ from $0.845$ to $0.801$ via $\sigma_8$ suppression ($f\sigma_8(0) = 0.381$) while raising $\chi^2_{\text{RSD}}$ ($6.15 \to 10.91$). Under KiDS-Legacy ($S_8 = 0.815 \pm 0.018$), the improvement narrows to $\Delta\chi^2 = -5.00$ ($\Delta\text{AIC} = -1.00$), and without $S_8$ data it vanishes ($\Delta\chi^2 = -0.23$).
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
-Two empirical tensions challenge the minimal $\Lambda$CDM model: (i) the $S_8 \equiv \sigma_8\sqrt{\Omega_{m,0}/0.3}$ discrepancy between Planck 2018 CMB predictions ($S_8 \approx 0.845$ when combined with DESI DR2 BAO)~\cite{Planck2018} and weak-lensing surveys such as DES Y3 ($S_8 = 0.776 \pm 0.017$) and KiDS-Legacy ($S_8 = 0.815 \pm 0.018$), and (ii) the DESI DR2 (2025) BAO preference for late-time expansion histories that depart slightly from a pure Planck-pinned $\Lambda$CDM trajectory.
+Two empirical tensions challenge the minimal $\Lambda$CDM model: (i) the $S_8 \equiv \sigma_8\sqrt{\Omega_{m,0}/0.3}$ discrepancy between Planck 2018 CMB predictions ($S_8 \approx 0.845$ when combined with DESI DR2 BAO)~\cite{Planck2018} and weak-lensing surveys such as DES Y3 ($S_8 = 0.776 \pm 0.017$) and KiDS-Legacy ($S_8 = 0.815 \pm 0.018$), and (ii) the DESI DR2 (2025) BAO preference for late-time distance ratios slightly shifted from Planck-pinned $\Lambda$CDM.
 
-In single-metric multi-sector cosmology, $N$ distinct gauge sectors coexist on one shared four-dimensional Lorentzian manifold $(\mathcal{M}, \hat{g}_{\mu\nu})$, with a vacuum-sequestered~\cite{Kaloper2014} split modulus $\chi$ generating the Einstein-frame Starobinsky plateau $V_{\text{rel}}(\phi) = V_0(1 - e^{-\lambda_{\text{th}}\phi/M_{\text{Pl}}})^2$ ($\lambda_{\text{th}} = \sqrt{2/3}$)~\cite{Bezrukov2008,Kallosh2013}. Previously, two routes within this framework ran into sharp observational barriers:
+Within multi-sector dark matter frameworks~\cite{Kaloper2014,Bezrukov2008,Kallosh2013}, two natural mechanisms face sharp observational constraints:
 \begin{enumerate}
-    \item \emph{An eV thermal relic ($f_{\text{light}} \sim 6\text{--}10\%$):} Requires $m_{\text{eff}} \approx 0.73\text{ eV}$, which exceeds Planck 2018's $m_{\text{eff}}^{\text{sterile}} < 0.65\text{ eV}$ lensing+BAO limit~\cite{Planck2018}.
-    \item \emph{Derivative Type-3 momentum exchange ($\frac{1}{2}\gamma_{\text{rel}}(u\cdot\partial\phi)^2$):} Once $(1+\gamma_{\text{rel}})$ is included consistently in the background, the drag is bounded by $\Gamma_{\text{rel}} \le (1+w_\phi)\rho_\phi/\rho_{\text{DM}}$, which is too small ($\lesssim 0.06$) to lower $S_8$ while satisfying DESI DR2 + Planck.
+    \item \emph{Pure $\text{DM} \to \text{DR}$ decay ($\epsilon = 1$):} Depleting a large fraction $f_{\text{dec}} \gtrsim 0.1$ of dark matter into radiation at $\Gamma \sim H_0$ generates $\Delta N_{\text{eff}}(z=0) \sim 10^3$ and strongly enhances the late-time ISW effect, which Planck low-$\ell$ and lensing data exclude above $f_{\text{dec}} \approx 0.04$~\cite{Poulin2016}.
+    \item \emph{An eV thermal relic ($f_{\text{light}} \sim 6\text{--}10\%$):} Requires $m_{\text{eff}} \approx 0.73\text{ eV}$, exceeding Planck 2018's $m_{\text{eff}}^{\text{sterile}} < 0.65\text{ eV}$ lensing+BAO bound~\cite{Planck2018}.
 \end{enumerate}
 
-Here we develop a third, genuinely cosmological mechanism native to a multi-sector universe: **Planck-suppressed dark-sector decay** ($\text{DM}_1 \to \text{DR}$) mediated by the shared gravitational / split-modulus sector. Because a dimension-5 Planck-suppressed decay rate $\Gamma_{\text{dec}} \sim m_{\text{DM}}^3 / M_{\text{Pl}}^2$ equals $H_0 \sim 10^{-33}\text{ eV}$ for a natural MeV-scale dark state ($m_{\text{DM}} \sim (H_0 M_{\text{Pl}}^2)^{1/3} \sim 18\text{ MeV}$), the decay turns on automatically at $z \lesssim 2$, preserving the entire early universe while depleting $\Omega_m(z=0)$ and lowering $S_8$ without violating low-$z$ 6dFGS RSD.
+Here we study \emph{two-body decaying dark matter} ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$)~\cite{Abellan2021} between two nearly degenerate dark-sector states with small mass splitting $\epsilon \equiv (m_1^2 - m_2^2)/(2m_1^2) = 0.02$. Because only $2\%$ of the decaying mass converts to dark radiation, $\Omega_m(z)$ remains within $0.3\%$ of $\Lambda$CDM (evading the $\epsilon = 1$ ISW exclusion), while the daughter particle $\text{DM}_2$ receives a recoil kick $v_{\text{kick}} = \epsilon c \approx 6{,}000\text{ km s}^{-1}$ that suppresses $\sigma_8$ directly at $z \lesssim 2$.
 
-\section{Covariant Multi-Sector Decay Dynamics}
+\section{Two-Body Decay Dynamics and Scale}
 \label{sec:formalism}
-Within the multi-sector dark matter budget ($\rho_{\text{DM}} = \rho_{\text{stable}} + \rho_1$), suppose a fraction $f_{\text{dec}}$ resides in a dark-sector state $\text{DM}_1$ of mass $m_{\text{DM}} \sim 10\text{--}20\text{ MeV}$ that couples to a massless dark-sector radiation species $\text{DR}$ (such as dark gluons or dark photons internal to sector $j$) via a dimension-5 gravitational/$\chi$-portal operator:
+Suppose a fraction $f_{\text{dec}}$ of the dark-matter budget resides in a heavy state $\text{DM}_1$ of mass $m_1$ that decays into a nearly degenerate state $\text{DM}_2$ plus a massless dark-sector gauge boson $\text{DR}$ via a dimension-5 gravitational/modulus-mediated operator:
 \begin{equation}
-\mathcal{L}_{\text{dec}} \sim \frac{c_5}{M_{\text{Pl}}} \bar{\psi}_1 \sigma^{\mu\nu} \psi_1 F^{(j)}_{\mu\nu} \quad \text{or} \quad \frac{c_5}{M_{\text{Pl}}} (\partial_\mu\chi) \bar{\psi}_1 \gamma^\mu \gamma_5 \psi_2.
+\mathcal{L}_{\text{dec}} \sim \frac{c_5}{M_{\text{Pl}}} \bar{\psi}_2 \sigma^{\mu\nu} \psi_1 F^{(j)}_{\mu\nu}.
 \end{equation}
-On dimensional grounds, the resulting two-body decay rate is
+Including the $1/(16\pi)$ phase-space factor, the decay rate is
 \begin{equation}
-\Gamma_{\text{dec}} \simeq \frac{c_5^2}{16\pi} \frac{m_{\text{DM}}^3}{M_{\text{Pl}}^2} \sim H_0 \left(\frac{c_5}{1}\right)^2 \left(\frac{m_{\text{DM}}}{18\text{ MeV}}\right)^3,
+\Gamma_{\text{dec}} \simeq \frac{c_5^2}{16\pi} \frac{m_1^3}{M_{\text{Pl}}^2} \sim H_0 \left(\frac{c_5}{1}\right)^2 \left(\frac{m_1}{60\text{ MeV}}\right)^3,
 \end{equation}
-naturally yielding $\Gamma_{\text{dec}}/H_0 \sim \mathcal{O}(0.3\text{--}1)$ without fine-tuning.
+which matches $H_0 \sim 10^{-33}\text{ eV}$ for $m_1 \sim 60\text{ MeV}$ at $c_5 \sim 1$ (or $m_1 \sim 18\text{ MeV}$ at $c_5 \sim 5$); we note that $m_1 \sim 60\text{ MeV}$ is a mass-scale coincidence rather than a derived prediction.
 
-Covariant energy-momentum conservation $\nabla^\mu(T_{\mu\nu}^{(1)} + T_{\mu\nu}^{(\text{DR})}) = 0$ gives the exact background continuity equations in $e$-fold time $N = \ln a$:
+Covariant energy-momentum conservation gives the background continuity equations in $e$-fold time $N = \ln a$:
 \begin{align}
 \frac{d\tilde{\rho}_1}{dN} &= -\left(3 + \frac{\Gamma_{\text{dec}}}{H_0 E}\right)\tilde{\rho}_1, \\
-\frac{d\tilde{\rho}_{\text{DR}}}{dN} &= -4\tilde{\rho}_{\text{DR}} + \frac{\Gamma_{\text{dec}}}{H_0 E}\tilde{\rho}_1,
+\frac{d\tilde{\rho}_2}{dN} &= -3\tilde{\rho}_2 + (1 - \epsilon)\frac{\Gamma_{\text{dec}}}{H_0 E}\tilde{\rho}_1, \\
+\frac{d\tilde{\rho}_{\text{DR}}}{dN} &= -4\tilde{\rho}_{\text{DR}} + \epsilon\frac{\Gamma_{\text{dec}}}{H_0 E}\tilde{\rho}_1,
 \end{align}
-where $\tilde{\rho}_i \equiv \rho_i / (3 M_{\text{Pl}}^2 H_0^2)$, $E \equiv H/H_0$, and $E^2 = \tilde{\rho}_b + \tilde{\rho}_{\text{stable}} + \tilde{\rho}_1 + \tilde{\rho}_{\text{DR}} + \tilde{\rho}_r + \Omega_\Lambda$ (taking the large-field $\Lambda$CDM limit of the Starobinsky plateau $V_{\text{rel}}(\phi)$). In the sub-horizon quasi-static limit, linear matter perturbations evolve according to~\cite{Enqvist2015,Abellan2021}:
+where $\tilde{\rho}_i \equiv \rho_i / (3 M_{\text{Pl}}^2 H_0^2)$ and $E \equiv H/H_0$. Because $\text{DM}_2$ acquires a relativistic recoil velocity $v_{\text{kick}} = \epsilon c$, its free-streaming wavenumber today is $k_{\text{fs}} \approx H_0/(\epsilon c) \approx 0.017\,h\,\text{Mpc}^{-1}$ for $\epsilon = 0.02$. On $\sigma_8$ scales ($k \sim 0.2\,h\,\text{Mpc}^{-1} \gg k_{\text{fs}}$), $\text{DM}_2$ free-streams out of linear potential wells with clustering weight $1 - w_{\text{fs}} = (k_{\text{fs}}/0.2)^2 / [1 + (k_{\text{fs}}/0.2)^2] \approx 0.007$, so the clustering matter density driving sub-horizon growth is $\tilde{\rho}_{m,\text{clust}} = \tilde{\rho}_b + \tilde{\rho}_{\text{stable}} + \tilde{\rho}_1 + (1 - w_{\text{fs}})\tilde{\rho}_2$:
 \begin{equation}
-\delta_m'' + \left(2 + \frac{E'}{E}\right)\delta_m' - \frac{3}{2E^2}\tilde{\rho}_m(N)\,\delta_m = 0,
+\delta_m'' + \left(2 + \frac{E'}{E}\right)\delta_m' - \frac{3}{2E^2}\tilde{\rho}_{m,\text{clust}}(N)\,\delta_m = 0.
 \end{equation}
-where $\tilde{\rho}_m(N) = \tilde{\rho}_b + \tilde{\rho}_{\text{stable}} + \tilde{\rho}_1(N)$ tracks the decaying total matter density. Because $\tilde{\rho}_{\text{DR}}$ is negligible at $z \gg 2$ and $\tilde{\rho}_m(0) < \Omega_{m,\text{early}}$, the growth factor $D(z=0)$ and effective $\Omega_{m,0}^{\text{eff}}$ are both lowered while $\Omega_{m,\text{early}}$ at recombination ($z = 1100$) remains fixed.
 
 \section{23-Point DESI DR2 + 6dFGS + Free-$A_s$ MCMC}
 \label{sec:mcmc}
-To ensure a strictly fair comparison, we free the primordial scalar amplitude $\ln(10^{10} A_s)$ in \emph{both} $\Lambda$CDM ($k=3$: $\Omega_{m,0}, H_0, \ln(10^{10}A_s)$) and the Decaying Dark Sector model ($k=5$: $f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s)$), imposing the Planck 2018 prior $\ln(10^{10} A_s) = 3.044 \pm 0.014$~\cite{Planck2018} alongside:
-\begin{itemize}
-    \item \textbf{Planck 2018 $(R, \ell_A, \Omega_b h^2)$:} Exact $3 \times 3$ inverse covariance~\cite{Chen2019} evaluated at $\Omega_{m,\text{early}}$.
-    \item \textbf{DESI DR2 (2025) BAO:} All 13 correlated BAO distance points.
-    \item \textbf{Growth & Lensing:} 6dFGS ($z=0.067$, $f\sigma_8 = 0.423 \pm 0.055$) + 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points~\cite{Alam2021}, and DES Y3 $S_8 = 0.776 \pm 0.017$ (23 points total).
-\end{itemize}
-At each sample, $\sigma_{8,0}$ is computed from \texttt{CAMB}~\cite{camb} at $(\Omega_{m,\text{early}} h^2, \ln A_s)$ and modulated by $D_{\text{DDM}}(0)/D_{\Lambda\text{CDM}}(0)$.
+We free $\ln(10^{10} A_s)$ in \emph{both} $\Lambda$CDM ($k=3$: $\Omega_{m,0}, H_0, \ln(10^{10}A_s)$) and Two-Body DDM ($k=5$: $f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s)$ at fixed $\epsilon = 0.02$), imposing the Planck 2018 prior $\ln(10^{10} A_s) = 3.044 \pm 0.014$~\cite{Planck2018} alongside Planck 2018 $(R, \ell_A, \Omega_b h^2)$~\cite{Chen2019}, 13 correlated DESI DR2 (2025) BAO points, 6dFGS ($z=0.067$) + 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points~\cite{Alam2021}, and DES Y3 $S_8 = 0.776 \pm 0.017$ (23 points total). At each sample, $\sigma_{8,0}$ is computed from \texttt{CAMB}~\cite{camb} at $(\Omega_{m,\text{early}} h^2, \ln A_s)$ and modulated by $D_{\text{DDM}}(0)/D_{\Lambda\text{CDM}}(0)$. (We note that treating DES Y3 $S_8$ as a Gaussian and using compressed distance priors rather than a full \texttt{CLASS}/\texttt{plik} lensing likelihood are approximations.)
 
-Sampling with \texttt{emcee}~\cite{ForemanMackey2013} ($24$ walkers $\times$ $3{,}000$ steps, $600$ burn-in, flat priors $f_{\text{dec}} \in [0, 0.6]$, $\Gamma_{\text{dec}}/H_0 \in [0.05, 3.0]$, $\Omega_{m,\text{early}} \in [0.25, 0.38]$, $H_0 \in [64, 72]$, $\ln(10^{10}A_s) \in [2.95, 3.15]$) yields $\text{ESS} \approx 351$ (with a hyperbolic degeneracy along $f_{\text{dec}} \cdot \Gamma_{\text{dec}}/H_0 \approx 0.21$ giving $\hat{R} \approx 1.17\text{--}1.20$ on decay parameters and $\hat{R} \le 1.067$ on cosmological parameters; Figs.~\ref{fig:corner_ddm}, \ref{fig:dyn_ddm} and Table~\ref{tab:ddm_results}).
+Sampling with \texttt{emcee}~\cite{ForemanMackey2013} ($24$ walkers $\times$ $4{,}000$ steps, $800$ burn-in, flat priors $f_{\text{dec}} \in [0, 0.85]$, $\Gamma_{\text{dec}}/H_0 \in [0.05, 5.0]$, $\Omega_{m,\text{early}} \in [0.25, 0.38]$, $H_0 \in [64, 72]$, $\ln(10^{10}A_s) \in [2.95, 3.15]$) yields $\text{ESS} \approx 548$ and Gelman--Rubin $\hat{R} = [1.069, 1.058, 1.031, 1.032, 1.024]$ (Figs.~\ref{fig:corner_ddm}, \ref{fig:dyn_ddm} and Table~\ref{tab:ddm_results}).
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{mcmc_corner_ddm.png}
-    \caption{Joint 5D posterior ($68\%$ and $95\%$ CL) for $(f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s))$ on the 23-point DESI DR2 + 6dFGS + BOSS/eBOSS + Planck + DES Y3 likelihood, showing the characteristic hyperbolic correlation along constant late-time depleted mass $f_{\text{dec}} \cdot \Gamma_{\text{dec}}/H_0 \approx 0.21$.}
+    \caption{Joint 5D posterior ($68\%$ and $95\%$ CL) for $(f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s))$ on the 23-point DESI DR2 + 6dFGS + BOSS/eBOSS + Planck + DES Y3 likelihood ($\hat{R} \le 1.069$).}
     \label{fig:corner_ddm}
 \end{figure}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{ddm_dynamics_residuals.png}
-    \caption{Best-fit Relational Decaying Dark Sector ($f_{\text{dec}}=0.594$, $\Gamma_{\text{dec}}/H_0=0.350$, $\Omega_{m,\text{early}}=0.3223$, $\Omega_{m,0}^{\text{eff}}=0.2762$, $S_8=0.7855$, teal) vs.\ free-$A_s$ $\Lambda$CDM ($S_8=0.8451$, dashed). Left: Late-time $\Omega_m(z)$ depletion. Center: DESI DR2 (2025) transverse BAO ($\chi^2_{\text{BAO}}: 36.89 \to 28.28$). Right: Linear growth $f\sigma_8(z)$ down to $z = 0$ ($f\sigma_8(0) = 0.414$, matching 6dFGS + BOSS/eBOSS with $\chi^2_{\text{RSD}} = 5.69$).}
+    \caption{Best-fit Two-Body Decaying Dark Sector ($f_{\text{dec}}=0.181$, $\Gamma_{\text{dec}}/H_0=3.96$, $\Omega_{m,\text{early}}=0.3262$, $\Omega_{m,0}^{\text{eff}}=0.3252$, $S_8=0.8009$, teal) vs.\ free-$A_s$ $\Lambda$CDM ($S_8=0.8451$, dashed). Left: Clustering matter fraction $\rho_{m,\text{clust}}/\rho_{m,\text{tot}}$. Center: DESI DR2 transverse BAO ($\chi^2_{\text{BAO}}: 36.89 \to 31.46$). Right: Linear growth $f\sigma_8(z)$ down to $z = 0$ ($f\sigma_8(0) = 0.381$).}
     \label{fig:dyn_ddm}
 \end{figure*}
 
@@ -89,34 +83,26 @@ Sampling with \texttt{emcee}~\cite{ForemanMackey2013} ($24$ walkers $\times$ $3{
 \toprule
 Parameter & $68\%$ CL & $95\%$ CL \\
 \midrule
-$f_{\text{dec}}$ & $0.309^{+0.186}_{-0.130}$ & $[0.108,\, 0.581]$ \\
-$\Gamma_{\text{dec}}/H_0$ & $0.752^{+0.849}_{-0.321}$ & $[0.286,\, 2.540]$ \\
-$\Omega_{m,\text{early}}$ & $0.3203^{+0.0033}_{-0.0036}$ & $[0.3134,\, 0.3268]$ \\
-$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $68.16^{+0.29}_{-0.26}$ & $[67.65,\, 68.77]$ \\
-$\ln(10^{10} A_s)$ & $3.041^{+0.014}_{-0.012}$ & $[3.016,\, 3.069]$ \\
+$f_{\text{dec}}$ & $0.295^{+0.281}_{-0.121}$ & $[0.111,\, 0.794]$ \\
+$\Gamma_{\text{dec}}/H_0$ & $1.79^{+1.81}_{-1.03}$ & $[0.44,\, 4.72]$ \\
+$\Omega_{m,\text{early}}$ & $0.3255^{+0.0036}_{-0.0036}$ & $[0.3183,\, 0.3327]$ \\
+$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.32^{+0.23}_{-0.22}$ & $[66.87,\, 67.78]$ \\
+$\ln(10^{10} A_s)$ & $3.041^{+0.014}_{-0.014}$ & $[3.013,\, 3.070]$ \\
 \midrule
-\multicolumn{3}{l}{DDM ($k=5$, DES Y3): $\chi^2_{\min} = 41.55$ ($\Delta\chi^2 = -20.67$, $\Delta\text{AIC} = -16.67$, $\Delta\text{BIC} = -14.40$)} \\
-\multicolumn{3}{l}{Per-dataset: $\chi^2_{\text{CMB}+A_s}=7.27$, $\chi^2_{\text{BAO}}=28.28$, $\chi^2_{\text{RSD}}=5.69$, $\chi^2_{S_8}=0.31$ ($S_8=0.7855$)} \\
+\multicolumn{3}{l}{2-Body DDM ($k=5$, DES Y3): $\chi^2_{\min} = 47.36$ ($\Delta\chi^2 = -14.85$, $\Delta\text{AIC} = -10.85$, $\Delta\text{BIC} = -8.58$)} \\
+\multicolumn{3}{l}{Per-dataset: $\chi^2_{\text{CMB}+A_s}=2.85$, $\chi^2_{\text{BAO}}=31.46$, $\chi^2_{\text{RSD}}=10.91$, $\chi^2_{S_8}=2.14$ ($S_8=0.8009$)} \\
 \multicolumn{3}{l}{$\Lambda$CDM ($k=3$, DES Y3): $\chi^2 = 62.22$ ($\chi^2_{\text{CMB}+A_s}=2.65, \chi^2_{\text{BAO}}=36.89, \chi^2_{\text{RSD}}=6.15, \chi^2_{S_8}=16.53, S_8=0.8451$)} \\
 \midrule
-\multicolumn{3}{l}{\textbf{$S_8$ Robustness Scan (DDM $k=5$ vs.\ Free-$A_s$ $\Lambda$CDM $k=3$)}} \\
-\multicolumn{3}{l}{KiDS-Legacy ($0.815 \pm 0.018$, 23 pts): $\chi^2 = 40.42$ vs.\ $46.97$ ($\Delta\chi^2 = -6.55$, $\Delta\text{AIC} = -2.55$, $\Delta\text{BIC} = -0.28$)} \\
-\multicolumn{3}{l}{No $S_8$ prior (22 pts): $\chi^2 = 40.30$ vs.\ $40.43$ ($\Delta\chi^2 = -0.14$, $\Delta\text{AIC} = +3.86$, $\Delta\text{BIC} = +6.05$)} \\
+\multicolumn{3}{l}{\textbf{$S_8$ Robustness Scan (2-Body DDM $k=5$ vs.\ Free-$A_s$ $\Lambda$CDM $k=3$)}} \\
+\multicolumn{3}{l}{KiDS-Legacy ($0.815 \pm 0.018$, 23 pts): $\chi^2 = 41.97$ vs.\ $46.97$ ($\Delta\chi^2 = -5.00$, $\Delta\text{AIC} = -1.00$, $\Delta\text{BIC} = +1.27$)} \\
+\multicolumn{3}{l}{No $S_8$ prior (22 pts): $\chi^2 = 40.20$ vs.\ $40.43$ ($\Delta\chi^2 = -0.23$, $\Delta\text{AIC} = +3.77$, $\Delta\text{BIC} = +5.95$)} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{Why This Resolves Both Tensions Without Breaking Early or Low-$z$ Probes}
-Table~\ref{tab:ddm_results} and Fig.~\ref{fig:dyn_ddm} highlight three decisive advantages over both sterile-neutrino and momentum-exchange models:
-\begin{enumerate}
-    \item \emph{Simultaneous DESI DR2 BAO and $S_8$ improvement:} Late-time $\Omega_m(z)$ depletion drops $\chi^2_{\text{BAO}}$ from $36.89$ to $28.28$ ($\Delta\chi^2_{\text{BAO}} = -8.61$) while lowering $S_8$ from $0.8451$ to $0.7855$, beating free-$A_s$ $\Lambda$CDM even under KiDS-Legacy ($\Delta\text{BIC} = -0.28$).
-    \item \emph{Healthy low-$z$ growth:} Unlike late-time velocity drag (which crushed $f\sigma_8(0) \to 0.264$), DDM yields $f\sigma_8(0) = 0.414$ and improves $\chi^2_{\text{RSD}}$ ($6.15 \to 5.69$) with 6dFGS included.
-    \item \emph{Falsifiable predictions:} The best fit predicts $\Delta N_{\text{eff}}(z=0) \sim 0.3\text{--}0.5$ in late-time dark radiation (with $\Delta N_{\text{eff}}(z=1100) = 0$), a $\sim 14\%$ drop in $\Omega_{m,0}^{\text{eff}} = 0.276$ relative to $\Omega_{m,\text{early}} = 0.322$, and a characteristic $z < 1.5$ ISW enhancement testable by CMB--galaxy cross-correlations, Euclid, and Rubin Observatory.
-\end{enumerate}
-
 \section{Conclusions}
-Relational Decaying Dark Sector Cosmology provides a mathematically consistent, covariant multi-sector alternative to $\Lambda$CDM. A dimension-5 Planck-suppressed decay of a $\sim 15\text{ MeV}$ dark-sector state naturally sets $\Gamma_{\text{dec}} \sim H_0$, preserves recombination and low-$z$ 6dFGS growth ($f\sigma_8(0) = 0.414$), and outperforms free-$A_s$ $\Lambda$CDM on the 23-point DESI DR2 + 6dFGS + Planck + DES Y3 dataset ($\Delta\chi^2 = -20.67$, $\Delta\text{BIC} = -14.40$) as well as under KiDS-Legacy ($\Delta\text{BIC} = -0.28$).
+Two-Body Decaying Dark Sector Cosmology ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$ with $\epsilon = 0.02$) avoids the $\epsilon = 1$ Planck ISW exclusion~\cite{Poulin2016} ($\Omega_{m,0}^{\text{eff}} = 0.3252$ vs.\ $\Omega_{m,\text{early}} = 0.3262$) and lowers $S_8$ genuinely through $\sigma_8$ suppression ($0.845 \to 0.801$, $f\sigma_8(0) = 0.381$). On the 23-point DESI DR2 + 6dFGS + Planck + DES Y3 dataset with free $A_s$, it achieves $\Delta\chi^2 = -14.85$ ($\Delta\text{BIC} = -8.58$), while under KiDS-Legacy the improvement narrows to $\Delta\chi^2 = -5.00$ ($\Delta\text{BIC} = +1.27$) and disappears without an $S_8$ prior ($\Delta\chi^2 = -0.23$), noting that the DESI BAO gain appears because the $S_8$ prior pulls $\Lambda$CDM to a worse BAO fit. Future full-Boltzmann \texttt{CLASS} analyses with Euclid and Rubin Observatory will directly test the predicted scale-dependent kick suppression ($k_{\text{fs}} \approx 0.017\,h\,\text{Mpc}^{-1}$) and late-time dark radiation ($\Delta N_{\text{eff}}(z=0) \approx 26$).
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}
