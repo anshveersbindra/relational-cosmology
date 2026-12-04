@@ -159,8 +159,9 @@ def solve_lcdm(N_start=-7.0, n_pts=1000):
 
 if __name__ == "__main__":
     lcdm = solve_lcdm()
-    rel_uncoupled = RelationalCosmology(lam=1.0, phi_init=1.6, beta=0.0, delta_neff=0.0).solve()
-    rel_coupled = RelationalCosmology(lam=1.0, phi_init=1.6, beta=0.08, delta_neff=0.15).solve()
+    lam_th = np.sqrt(2.0 / 3.0)
+    rel_uncoupled = RelationalCosmology(lam=lam_th, phi_init=1.6, beta=0.0, delta_neff=0.0).solve()
+    rel_coupled = RelationalCosmology(lam=lam_th, phi_init=1.6, beta=0.08, delta_neff=0.07).solve()
 
     norm = 0.811 / lcdm["delta_m"][-1]
     for m in (lcdm, rel_uncoupled, rel_coupled):
@@ -184,7 +185,7 @@ if __name__ == "__main__":
 
     axes[0, 0].axhline(-1.0, color="k", ls="--", lw=1.2, label=r"$\Lambda$CDM ($w=-1$)")
     axes[0, 0].plot(rel_uncoupled["z"][z_mask], rel_uncoupled["w_phi"][z_mask], lw=2, label="Relational (Uncoupled)")
-    axes[0, 0].plot(rel_coupled["z"][z_mask], rel_coupled["w_phi"][z_mask], lw=2, label=r"Relational ($\beta=0.08, \Delta N_{\rm eff}=0.15$)")
+    axes[0, 0].plot(rel_coupled["z"][z_mask], rel_coupled["w_phi"][z_mask], lw=2, label=r"Relational ($\beta_{\rm eff}=0.08, \Delta N_{\rm eff}=0.07$)")
     axes[0, 0].set(xlabel="Redshift $z$", ylabel=r"$w_\phi(z)$", title=r"Dark Energy Equation of State (NEC-Safe: $w \geq -1$)")
     axes[0, 0].legend(fontsize=8)
     axes[0, 0].grid(alpha=0.3)

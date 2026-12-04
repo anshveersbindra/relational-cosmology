@@ -10,7 +10,6 @@ from toy_model import OMEGA_B0, OMEGA_GAMMA0, omega_rad_total
 
 SIGMA8_REF = 0.811
 C_LIGHT = 299792.458
-PHI_INIT = 1.6
 LAM_TH = np.sqrt(2.0 / 3.0)
 
 # DESI 2024 VI (arXiv:2404.03002, Table 1) with D_M-D_H correlations r
@@ -19,7 +18,6 @@ DESI_ISO_DATA = [
 ]
 
 DESI_ANISO_DATA = [
-    # (z_eff, DM_rd, sig_M, DH_rd, sig_H, r_MH)
     (0.510, 13.62, 0.25, 20.98, 0.61, -0.445),  # LRG1
     (0.706, 16.85, 0.32, 20.08, 0.60, -0.420),  # LRG2
     (0.930, 21.71, 0.28, 17.88, 0.35, -0.389),  # LRG3+ELG1
@@ -53,7 +51,7 @@ def compute_rd(H0, omega_m0, delta_neff):
     return float(np.trapezoid(c_s / (H0 * E_early), z_grid))
 
 
-def solve_theory(lam, beta, delta_neff, omega_m0):
+def solve_theory(lam, phi_init, beta, delta_neff, omega_m0, N_start=-7.0):
     omega_dm0 = omega_m0 - OMEGA_B0
     omega_r0 = omega_rad_total(delta_neff)
 
@@ -76,11 +74,11 @@ def solve_theory(lam, beta, delta_neff, omega_m0):
             ddphi = -(3.0 + de_e) * dphi + (3.0 / E2) * (beta * rd - dV_dphi(phi, V0))
             return [dphi, ddphi]
 
-        return solve_ivp(ode, [N_eval[0], N_eval[-1]], [PHI_INIT, 0.0], t_eval=N_eval, rtol=1e-5, atol=1e-7)
+        return solve_ivp(ode, [N_eval[0], N_eval[-1]], [phi_init, 0.0], t_eval=N_eval, rtol=1e-4, atol=1e-6)
 
-    N_bg = np.linspace(-7.0, 0.0, 140)
-    phi_ref = PHI_INIT
-    V0_guess = (1.0 - omega_m0) / max((1.0 - np.exp(-lam * PHI_INIT)) ** 2, 1e-6)
+    N_bg = np.linspace(N_start, 0.0, 140)
+    phi_ref = phi_init
+    V0_guess = (1.0 - omega_m0) / max((1.0 - np.exp(-lam * phi_init)) ** 2, 1e-6)
     n_passes = 2 if abs(beta) > 1e-5 else 1
 
     for _ in range(n_passes):
@@ -120,7 +118,6 @@ def solve_theory(lam, beta, delta_neff, omega_m0):
         ddd2 = -(2.0 + de_e - beta * dph) * ddd + (1.5 / e2) * (ro_v * do + (1.0 + 2.0 * beta ** 2) * rd_v * dd)
         return [ddo, ddo2, ddd, ddd2]
 
-    # Consistent matter-era growing mode exponent with G_eff,dark = G(1 + 2*beta^2)
     f_dm = omega_dm0 / omega_m0
     p_plus = 0.25 * (-1.0 + np.sqrt(1.0 + 24.0 * (1.0 + 2.0 * beta ** 2 * f_dm)))
     a_init = np.exp(N_p[0])
@@ -180,23 +177,23 @@ def eval_chi2(z_bg, E_bg, z_p, fs8_p, H0, omega_m0, delta_neff):
     for z_eff, val, sig in RSD_FS8_DATA:
         chi2 += ((np.interp(z_eff, z_p, fs8_p) - val) / sig) ** 2
 
-    # Planck 2018 TT,TE,EE+lowE (without BAO, avoiding double-counting)
+    # Planck 2018 TT,TE,EE+lowE (without BAO)
     chi2 += ((delta_neff - (2.92 - 3.044)) / 0.19) ** 2
     chi2 += ((H0 - 67.27) / 0.60) ** 2
     return chi2
 
 
 def log_prior(theta):
-    beta, delta_neff, omega_m0, H0 = theta
-    if not (-0.15 <= beta <= 0.15 and 0.0 <= delta_neff <= 0.50 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
+    phi_init, beta, delta_neff, omega_m0, H0 = theta
+    if not (1.3 <= phi_init <= 3.0 and -0.08 <= beta <= 0.15 and 0.0 <= delta_neff <= 0.50 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
         return -np.inf
     return 0.0
 
 
 def log_likelihood(theta):
-    beta, delta_neff, omega_m0, H0 = theta
+    phi_init, beta, delta_neff, omega_m0, H0 = theta
     try:
-        z_bg, E_bg, z_p, fs8_p = solve_theory(LAM_TH, beta, delta_neff, omega_m0)
+        z_bg, E_bg, z_p, fs8_p = solve_theory(LAM_TH, phi_init, beta, delta_neff, omega_m0)
         return -0.5 * eval_chi2(z_bg, E_bg, z_p, fs8_p, H0, omega_m0, delta_neff)
     except Exception:
         return -np.inf
@@ -212,7 +209,6 @@ def log_prob(theta):
 if __name__ == "__main__":
     t0 = time.time()
 
-    # Refit 2-parameter LCDM (omega_m0, H0) fairly to the exact same 18-point likelihood
     def lcdm_chi2(p):
         om, h0 = p
         if not (0.20 <= om <= 0.45 and 60.0 <= h0 <= 75.0):
@@ -225,10 +221,17 @@ if __name__ == "__main__":
     om_lcdm, h0_lcdm = res_lcdm.x
     print(f"Refitted LCDM (k=2): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}")
 
-    # 4D MCMC at exact Weyl-derived slope lambda_th = sqrt(2/3)
-    ndim, nwalkers, nsteps, burn = 4, 24, 600, 200
+    # N_start sensitivity check
+    ll_7 = log_likelihood([1.6, 0.05, 0.05, om_lcdm, h0_lcdm])
+    z_bg8, E_bg8, z_p8, fs8_p8 = solve_theory(LAM_TH, 1.6, 0.05, 0.05, om_lcdm, N_start=-8.5)
+    ll_8 = -0.5 * eval_chi2(z_bg8, E_bg8, z_p8, fs8_p8, h0_lcdm, om_lcdm, 0.05)
+    print(f"N_start sensitivity (-7.0 vs -8.5): |Delta chi2| = {abs(-2*ll_7 - (-2*ll_8)):.4f}")
+
+    # 5D MCMC at exact Weyl slope lambda_th = sqrt(2/3), marginalizing over phi_init
+    ndim, nwalkers, nsteps, burn = 5, 24, 750, 250
     rng = np.random.default_rng(42)
     p0 = np.column_stack([
+        rng.uniform(1.4, 2.6, nwalkers),
         rng.normal(0.0, 0.03, nwalkers),
         rng.uniform(0.01, 0.15, nwalkers),
         rng.normal(om_lcdm, 0.01, nwalkers),
@@ -246,24 +249,24 @@ if __name__ == "__main__":
 
     n_data = 18
     aic_lcdm = chi2_lcdm + 2 * 2
-    aic_rel = chi2_min + 2 * 4
+    aic_rel = chi2_min + 2 * 5
     bic_lcdm = chi2_lcdm + 2 * np.log(n_data)
-    bic_rel = chi2_min + 4 * np.log(n_data)
+    bic_rel = chi2_min + 5 * np.log(n_data)
 
-    print(f"Weyl Theory (k=4, lambda_th=sqrt(2/3)) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    print(f"Weyl Theory (k=5, lambda_th=sqrt(2/3)) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {aic_rel - aic_lcdm:+.2f} | Delta BIC = {bic_rel - bic_lcdm:+.2f}")
     print(f"Autocorrelation times tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))}")
-    for i, name in enumerate(["beta_eff", "Delta N_eff", "Omega_m0", "H0"]):
+    for i, name in enumerate(["phi_init", "beta_eff", "Delta N_eff", "Omega_m0", "H0"]):
         q16, q50, q84 = np.percentile(samples[:, i], [16, 50, 84])
         q025, q975 = np.percentile(samples[:, i], [2.5, 97.5])
         print(f"  {name:12s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%] | [{q025:.4f}, {q975:.4f}] [95%]")
 
     fig = corner.corner(
         samples,
-        labels=[r"$\beta_{\rm eff}$", r"$\Delta N_{\rm eff}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
+        labels=[r"$\phi_{\rm init}/M_{\rm Pl}$", r"$\beta_{\rm eff}$", r"$\Delta N_{\rm eff}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
         quantiles=[0.16, 0.5, 0.84],
         show_titles=True,
         title_fmt=".3f",
-        truths=[0.0, 0.0, om_lcdm, h0_lcdm],
+        truths=[None, 0.0, 0.0, om_lcdm, h0_lcdm],
     )
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/mcmc_corner.png", dpi=180)

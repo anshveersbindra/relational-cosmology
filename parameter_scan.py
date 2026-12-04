@@ -43,30 +43,29 @@ if __name__ == "__main__":
     S8_lcdm = 0.811 * np.sqrt((OMEGA_B0 + OMEGA_DM0) / 0.3)
     print(f"LambdaCDM: S8={S8_lcdm:.4f}, w0=-1.000, wa=0.000\n")
 
-    lams = [0.6, 0.9, 1.2, 1.5]
-    phi_inits = [1.4, 1.8, 2.2]
+    lam_th = np.sqrt(2.0 / 3.0)
+    phi_inits = [1.3, 1.4, 1.6, 1.8, 2.0, 2.2, 2.6]
     betas = [-0.04, 0.0, 0.04, 0.08]
     results = []
 
     print(f"{'lam':>5} {'phi_i':>6} {'beta':>6} | {'w0':>7} {'wa':>7} | {'S8':>7} {'dS8(%)':>7} | {'max dD_M(%)':>11}")
     print("-" * 74)
-    for lam in lams:
-        for phi_i in phi_inits:
-            for beta in betas:
-                try:
-                    res = RelationalCosmology(lam=lam, phi_init=phi_i, beta=beta, delta_neff=0.05).solve()
-                    obs = compute_observables(res, lcdm)
-                    dS8_pct = (obs["S8"] / S8_lcdm - 1.0) * 100.0
-                    results.append((lam, phi_i, beta, obs, dS8_pct))
-                    if abs(obs["max_dm_dev_pct"]) < 3.0:
-                        print(
-                            f"{lam:5.2f} {phi_i:6.2f} {beta:6.2f} | "
-                            f"{obs['w0']:7.3f} {obs['wa_cpl']:7.3f} | "
-                            f"{obs['S8']:7.4f} {dS8_pct:+7.2f} | "
-                            f"{obs['max_dm_dev_pct']:10.3f}%"
-                        )
-                except Exception:
-                    pass
+    for phi_i in phi_inits:
+        for beta in betas:
+            try:
+                res = RelationalCosmology(lam=lam_th, phi_init=phi_i, beta=beta, delta_neff=0.05).solve()
+                obs = compute_observables(res, lcdm)
+                dS8_pct = (obs["S8"] / S8_lcdm - 1.0) * 100.0
+                results.append((lam_th, phi_i, beta, obs, dS8_pct))
+                if abs(obs["max_dm_dev_pct"]) < 3.0:
+                    print(
+                        f"{lam_th:5.2f} {phi_i:6.2f} {beta:6.2f} | "
+                        f"{obs['w0']:7.3f} {obs['wa_cpl']:7.3f} | "
+                        f"{obs['S8']:7.4f} {dS8_pct:+7.2f} | "
+                        f"{obs['max_dm_dev_pct']:10.3f}%"
+                    )
+            except Exception:
+                pass
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
     for beta_val, marker, color in [(-0.04, "v", "tab:green"), (0.0, "o", "tab:blue"), (0.04, "^", "tab:orange"), (0.08, "s", "tab:red")]:

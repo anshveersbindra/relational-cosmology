@@ -11,22 +11,22 @@ rd_l = mf.compute_rd(H0_LCDM, OM_LCDM, 0.0)
 dm_l = (mf.C_LIGHT / H0_LCDM) * cumulative_trapezoid(1.0 / E_l, z_l, initial=0.0)
 dh_l = (mf.C_LIGHT / H0_LCDM) / E_l
 
-z_th, E_th, z_th_p, fs8_th = mf.solve_theory(lam_th, 0.0, 0.05, 0.295)
-rd_th = mf.compute_rd(67.26, 0.295, 0.05)
-dm_th = (mf.C_LIGHT / 67.26) * cumulative_trapezoid(1.0 / E_th, z_th, initial=0.0)
-dh_th = (mf.C_LIGHT / 67.26) / E_th
+z_th, E_th, z_th_p, fs8_th = mf.solve_theory(lam_th, 1.6, 0.0, 0.05, 0.295)
+rd_th = mf.compute_rd(67.22, 0.295, 0.05)
+dm_th = (mf.C_LIGHT / 67.22) * cumulative_trapezoid(1.0 / E_th, z_th, initial=0.0)
+dh_th = (mf.C_LIGHT / 67.22) / E_th
 
-z_bf, E_bf, z_bf_p, fs8_bf = mf.solve_theory(lam_th, 0.081, 0.069, 0.2952)
-rd_bf = mf.compute_rd(67.26, 0.2952, 0.069)
-dm_bf = (mf.C_LIGHT / 67.26) * cumulative_trapezoid(1.0 / E_bf, z_bf, initial=0.0)
-dh_bf = (mf.C_LIGHT / 67.26) / E_bf
+z_bf, E_bf, z_bf_p, fs8_bf = mf.solve_theory(lam_th, 2.22, 0.064, 0.074, 0.2944)
+rd_bf = mf.compute_rd(67.22, 0.2944, 0.074)
+dm_bf = (mf.C_LIGHT / 67.22) * cumulative_trapezoid(1.0 / E_bf, z_bf, initial=0.0)
+dh_bf = (mf.C_LIGHT / 67.22) / E_bf
 
 fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3))
 z_grid = np.linspace(0.2, 2.5, 200)
 
 axes[0].plot(z_grid, np.interp(z_grid, z_l, dm_l) / (rd_l * z_grid), "k--", lw=1.5, label=r"$\Lambda$CDM (refit)")
 axes[0].plot(z_grid, np.interp(z_grid, z_th, dm_th) / (rd_th * z_grid), lw=2.0, label=r"Weyl Theory ($\beta_{\rm eff}=0$)")
-axes[0].plot(z_grid, np.interp(z_grid, z_bf, dm_bf) / (rd_bf * z_grid), lw=1.6, ls="-.", label=r"MCMC Posterior ($\beta_{\rm eff}=0.081$)")
+axes[0].plot(z_grid, np.interp(z_grid, z_bf, dm_bf) / (rd_bf * z_grid), lw=1.6, ls="-.", label=r"5D MCMC Median ($\beta_{\rm eff}=0.064$)")
 axes[0].errorbar([x[0] for x in mf.DESI_ANISO_DATA], [x[1] / x[0] for x in mf.DESI_ANISO_DATA],
                  yerr=[x[2] / x[0] for x in mf.DESI_ANISO_DATA], fmt="o", color="crimson", capsize=3, ms=5, label="DESI 2024 VI")
 axes[0].set(xlabel="Redshift $z$", ylabel=r"$D_M(z) / (z\,r_d)$", title="Transverse BAO Distance")
@@ -35,7 +35,7 @@ axes[0].grid(alpha=0.3)
 
 axes[1].plot(z_grid, np.interp(z_grid, z_l, dh_l) / rd_l, "k--", lw=1.5, label=r"$\Lambda$CDM (refit)")
 axes[1].plot(z_grid, np.interp(z_grid, z_th, dh_th) / rd_th, lw=2.0, label=r"Weyl Theory ($\beta_{\rm eff}=0$)")
-axes[1].plot(z_grid, np.interp(z_grid, z_bf, dh_bf) / rd_bf, lw=1.6, ls="-.", label=r"MCMC Posterior ($\beta_{\rm eff}=0.081$)")
+axes[1].plot(z_grid, np.interp(z_grid, z_bf, dh_bf) / rd_bf, lw=1.6, ls="-.", label=r"5D MCMC Median ($\beta_{\rm eff}=0.064$)")
 axes[1].errorbar([x[0] for x in mf.DESI_ANISO_DATA], [x[3] for x in mf.DESI_ANISO_DATA],
                  yerr=[x[4] for x in mf.DESI_ANISO_DATA], fmt="s", color="crimson", capsize=3, ms=5, label="DESI 2024 VI")
 axes[1].set(xlabel="Redshift $z$", ylabel=r"$D_H(z) / r_d$", title="Radial BAO Hubble Distance")
@@ -45,7 +45,7 @@ axes[1].grid(alpha=0.3)
 z_pgrid = np.linspace(0.05, 1.8, 150)
 axes[2].plot(z_pgrid, np.interp(z_pgrid, z_lp, fs8_lp), "k--", lw=1.5, label=r"$\Lambda$CDM (refit)")
 axes[2].plot(z_pgrid, np.interp(z_pgrid, z_th_p, fs8_th), lw=2.0, label=r"Weyl Theory ($\beta_{\rm eff}=0$)")
-axes[2].plot(z_pgrid, np.interp(z_pgrid, z_bf_p, fs8_bf), lw=1.6, ls="-.", label=r"MCMC Posterior ($\beta_{\rm eff}=0.081$)")
+axes[2].plot(z_pgrid, np.interp(z_pgrid, z_bf_p, fs8_bf), lw=1.6, ls="-.", label=r"5D MCMC Median ($\beta_{\rm eff}=0.064$)")
 axes[2].errorbar([x[0] for x in mf.RSD_FS8_DATA], [x[1] for x in mf.RSD_FS8_DATA], yerr=[x[2] for x in mf.RSD_FS8_DATA],
                  fmt="^", color="navy", capsize=3, ms=5.5, label="BOSS/eBOSS DR16 RSD")
 axes[2].set(xlabel="Redshift $z$", ylabel=r"$f\sigma_8(z)$", title="Linear Growth Rate")
