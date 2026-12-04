@@ -49,6 +49,9 @@ $$
 ### Exact CAMB Boltzmann CMB & Matter Power Spectra
 ![CAMB Boltzmann Spectra](camb_boltzmann_spectra.png)
 
+### Beyond-LambdaCDM Predictions (Cluster Suppression & Dwarf Cores)
+![Astrophysical Predictions](astrophysical_predictions.png)
+
 ### 4D MCMC Posterior Contours
 ![MCMC Corner Plot](mcmc_corner.png)
 
@@ -64,7 +67,9 @@ $$
 ├── references.bib                                   # BibTeX bibliography
 ├── toy_model.py                                     # FLRW background + linear growth solver
 ├── parameter_scan.py                                # (w0, wa) and (S8, dDM) parameter scan
-├── mcmc_fit.py                                      # emcee MCMC fit to DESI + eBOSS + Planck
+├── boltzmann_camb.py                                # Exact CAMB CMB + P(k) Boltzmann solver
+├── multi_sector_predictions.py                      # CAMB HMF cluster suppression & dwarf core solver
+├── astrophysical_predictions.png                    # Cluster-count suppression & dwarf cores
 ├── small_scale_power.py                             # Multi-sector P(k) & S8 contour solver
 ├── generate_residuals_plot.py                       # Generates data_comparison.png
 ├── data_comparison.png                              # DESI BAO & eBOSS f*sigma8 comparison
