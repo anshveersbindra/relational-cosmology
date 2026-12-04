@@ -231,6 +231,13 @@ def log_prob(theta):
     return lp + log_likelihood(theta)
 
 
+def log_prob_locked(theta):
+    phi_init, omega_m0, H0 = theta
+    if not (1.4 <= phi_init <= 4.0 and 0.25 <= omega_m0 <= 0.38 and 64.0 <= H0 <= 72.0):
+        return -np.inf
+    return log_likelihood([phi_init, 2.0 / 31.0, omega_m0, H0])
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -288,3 +295,18 @@ if __name__ == "__main__":
         truths=[None, 0.0, om_lcdm, h0_lcdm],
     )
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/mcmc_corner.png", dpi=180)
+
+    # 3D Locked-Cascade MCMC (k=3, f_light = 2/31 fixed by q=1/2 clockwork cascade)
+    p0_l = np.column_stack([rng.uniform(2.0, 3.8, nwalkers), rng.normal(0.32, 0.006, nwalkers), rng.normal(67.8, 0.3, nwalkers)])
+    with mp.Pool() as pool:
+        samp_l = emcee.EnsembleSampler(nwalkers, 3, log_prob_locked, pool=pool)
+        samp_l.run_mcmc(p0_l, nsteps, progress=False)
+    tau_l = samp_l.get_autocorr_time(quiet=True)
+    s_l = samp_l.get_chain(discard=burn, flat=True)
+    chi2_l = -2.0 * np.max(samp_l.get_log_prob(discard=burn, flat=True))
+    print(f"\nLocked Cascade 3D MCMC (k=3, f_light=2/31=0.0645): chi2_min={chi2_l:.2f}")
+    print(f"Delta chi2 = {chi2_l - chi2_lcdm:+.2f} | Delta AIC = {chi2_l - chi2_lcdm + 2:+.2f} | Delta BIC = {chi2_l - chi2_lcdm + np.log(n_data):+.2f}")
+    print(f"tau = {np.round(tau_l, 1)} | ESS ~ {int(s_l.shape[0] / np.max(tau_l))}")
+    for i, name in enumerate(["phi_init", "Omega_m0", "H0"]):
+        q16, q50, q84 = np.percentile(s_l[:, i], [16, 50, 84])
+        print(f"  {name:12s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%]")

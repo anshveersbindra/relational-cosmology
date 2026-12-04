@@ -37,11 +37,12 @@ $$
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
 | **Refitted LambdaCDM** ($k=2$, 20 pts incl. Planck $R,\ell_A$ + DES Y3) | $\chi^2 = 39.58$ | $`\Omega_{m,0} = 0.3135`$, $`H_0 = 68.08`$, $`S_8 = 0.8289`$ |
-| **CAMB-Calibrated Multi-Sector** ($k=4$, 20 pts) | **$`\chi^2_{\min} = 30.67`$** | **$`\Delta\chi^2 = -8.91`$**, **$`\Delta\text{AIC} = -4.91`$**, **$`\Delta\text{BIC} = -2.92`$** ($\text{ESS} \approx 454$) |
-| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $3.02^{+0.68}_{-0.80}$ | $[1.72, 3.96]$ (prior-dominated) |
-| $`f_{\text{light}}`$ ($m \approx 8.5\text{--}10\,\text{eV}$) | **$0.083^{+0.026}_{-0.026}$** | $[0.030, 0.130]$ ($>3\sigma$ non-zero) |
+| **Free-$`f_{\text{light}}`$ Multi-Sector** ($k=4$, 20 pts) | **$`\chi^2_{\min} = 30.66`$** | **$`\Delta\chi^2 = -8.93`$**, **$`\Delta\text{AIC} = -4.93`$**, **$`\Delta\text{BIC} = -2.93`$** ($\text{ESS} \approx 412$) |
+| **Locked-Cascade Multi-Sector** ($k=3$, $`f_{\text{light}} = 2/31`$) | **$`\chi^2_{\min} = 30.97`$** | **$`\Delta\chi^2 = -8.61`$**, **$`\Delta\text{AIC} = -6.61`$**, **$`\Delta\text{BIC} = -5.62`$** ($\text{ESS} \approx 419$) |
+| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.88^{+0.74}_{-0.76}$ | $[1.70, 3.94]$ (prior-dominated) |
+| $`f_{\text{light}}`$ ($m \approx 8.5\text{--}10\,\text{eV}$) | **$0.082^{+0.028}_{-0.029}$** | $[0.029, 0.131]$ (locked at $2/31 = 0.0645$ in $k=3$) |
 | $`\Omega_{m,0}`$ | $0.322^{+0.005}_{-0.005}$ | $[0.312, 0.333]$ |
-| $`H_0`$ [km/s/Mpc] | $67.68^{+0.32}_{-0.34}$ | $[66.91, 68.30]$ |
+| $`H_0`$ [km/s/Mpc] | $67.67^{+0.33}_{-0.36}$ | $[66.86, 68.31]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)
