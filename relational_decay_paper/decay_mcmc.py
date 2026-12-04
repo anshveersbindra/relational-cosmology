@@ -109,7 +109,7 @@ def eval_ddm_parts(zb, eb, zp, fp, s8v, h0, om_early, lnas, s8_obs=mf.S8_DES_Y3)
 
 def log_prob_ddm(theta):
     f_dec, gam_H0, om_e, H0, lnas = theta
-    if not (0.0 <= f_dec <= 0.50 and 0.05 <= gam_H0 <= 5.0 and 0.25 <= om_e <= 0.38 and 64.0 <= H0 <= 72.0 and 2.95 <= lnas <= 3.15):
+    if not (0.0 <= f_dec <= 0.85 and 0.05 <= gam_H0 <= 5.0 and 0.25 <= om_e <= 0.38 and 64.0 <= H0 <= 72.0 and 2.95 <= lnas <= 3.15):
         return -np.inf
     try:
         zb, eb, zp, fp, s8v, _, _, _, _ = solve_2body_jeans(f_dec, gam_H0, om_e, H0, lnas)
@@ -139,7 +139,7 @@ if __name__ == "__main__":
     parts_l = eval_ddm_parts(zb_l, eb_l, zp_l, fp_l, s8_l, h0_l, om_l, lnas_l, mf.S8_DES_Y3)
     print(f"Refitted LCDM (k=3, free As, 23 pts): chi2={chi2_lcdm:.2f} at Om={om_l:.4f}, H0={h0_l:.2f}, lnAs={lnas_l:.4f}, S8={s8_l:.4f}")
 
-    ndim, nwalkers, nsteps, burn = 5, 24, 3000, 600
+    ndim, nwalkers, nsteps, burn = 5, 24, 5000, 1000
     rng = np.random.default_rng(29)
     p0 = np.column_stack([
         rng.uniform(0.06, 0.22, nwalkers),

@@ -15,7 +15,7 @@
 \date{\today}
 
 \begin{abstract}
-We study a two-body decaying dark-matter scenario ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$ with mass splitting $\epsilon = (m_1^2 - m_2^2)/(2 m_1^2) = 0.02$) in a gauge-separated hidden sector. Unlike pure $\text{DM} \to \text{DR}$ ($\epsilon = 1$), which is excluded above $f_{\text{dec}} \approx 0.04$ by Planck low-$\ell$ ISW and lensing~\cite{Poulin2016}, a $2\%$ mass splitting leaves $\Omega_{m,0}^{\text{eff}} = 0.3266$ within $0.2\%$ of $\Omega_{m,\text{early}} = 0.3272$ while imparting a recoil velocity $v_{\text{kick}} = \epsilon c \approx 6{,}000\text{ km s}^{-1}$ to $\text{DM}_2$~\cite{Abellan2021}. Integrating the exact redshifted daughter velocity $v_{\text{rms}}(a)$ ($v_{\text{rms}}(0)/c = 0.0118$) into a scale-dependent two-fluid Jeans equation evaluated at $k = 0.2\,h\,\text{Mpc}^{-1}$ against a 23-point dataset (Planck 2018 $(R, \ell_A, \Omega_b h^2)$ distance priors, prior-constrained $\ln(10^{10}A_s) = 3.044 \pm 0.014$, 13 DESI DR2 BAO, 6dFGS + BOSS/eBOSS DR16 $f\sigma_8(z)$, and weak-lensing $S_8$), we find three headline results: (i) with DES Y3 $S_8 = 0.776 \pm 0.017$, the model achieves $\chi^2_{\min} = 42.21$ vs.\ $\Lambda$CDM's $62.22$ ($\Delta\chi^2 = -20.00$, $\Delta\text{AIC} = -16.00$, $\Delta\text{BIC} = -13.73$, $S_8 = 0.7882$) at a slight cost to $\chi^2_{\text{RSD}}$ ($6.15 \to 7.45$, $f\sigma_8(0) = 0.394$); (ii) under KiDS-Legacy ($S_8 = 0.815 \pm 0.018$), the improvement narrows to $\Delta\chi^2 = -6.07$ ($\Delta\text{AIC} = -2.07$), and without $S_8$ data it vanishes ($\Delta\chi^2 = -0.14$); and (iii) $H_0 = 67.22^{+0.24}_{-0.23}\text{ km s}^{-1}\text{ Mpc}^{-1}$ remains at the Planck value, so the model does not address the Hubble tension.
+We study a two-body decaying dark-matter scenario ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$ with mass splitting $\epsilon = (m_1^2 - m_2^2)/(2 m_1^2) = 0.02$) in a gauge-separated hidden sector. Unlike pure $\text{DM} \to \text{DR}$ ($\epsilon = 1$), which is excluded above $f_{\text{dec}} \approx 0.04$ by Planck low-$\ell$ ISW and lensing~\cite{Poulin2016}, a $2\%$ mass splitting leaves $\Omega_{m,0}^{\text{eff}} = 0.3263$ within $0.2\%$ of $\Omega_{m,\text{early}} = 0.3269$ while imparting a recoil velocity $v_{\text{kick}} = \epsilon c \approx 5{,}996\text{ km s}^{-1}$ to $\text{DM}_2$~\cite{Abellan2021}. Integrating the exact redshifted daughter velocity $v_{\text{rms}}(a)$ ($v_{\text{rms}}(0)/c = 0.0121$) into a scale-dependent two-fluid Jeans closure evaluated at $k = 0.2\,h\,\text{Mpc}^{-1}$ against a 23-point dataset (Planck 2018 $(R, \ell_A, \Omega_b h^2)$ distance priors, prior-constrained $\ln(10^{10}A_s) = 3.044 \pm 0.014$, 13 DESI DR2 BAO, 6dFGS + BOSS/eBOSS DR16 $f\sigma_8(z)$, and weak-lensing $S_8$), we note upfront that a pressure-based fluid-Jeans closure is an approximation for a hot, collisionless daughter population ($v_{\text{rms}}(0) \approx 3{,}600\text{ km s}^{-1}$) and requires full Boltzmann validation in \texttt{CLASS}. Within this approximation, we find three headline results: (i) the improvement over $\Lambda$CDM is driven by fitting the DES Y3 $S_8 = 0.776 \pm 0.017$ prior ($\chi^2_{\min} = 42.03$ vs.\ $62.22$, $\Delta\chi^2 = -20.19$, $\Delta\text{AIC} = -16.19$, $\Delta\text{BIC} = -13.92$, $S_8 = 0.7814$ at best fit), at a mild cost to $\chi^2_{\text{RSD}}$ ($6.15 \to 7.66$, $f\sigma_8(0) = 0.390$) and $\chi^2_{\text{CMB}+A_s}$ ($2.65 \to 2.94$); (ii) under KiDS-Legacy ($S_8 = 0.815 \pm 0.018$), the preference narrows to $\Delta\chi^2 = -6.07$ ($\Delta\text{BIC} = +0.20$, not favored by BIC), and without $S_8$ data it vanishes ($\Delta\chi^2 = -0.14$); and (iii) $H_0 = 67.22^{+0.26}_{-0.23}\text{ km s}^{-1}\text{ Mpc}^{-1}$ leaves the Hubble tension unaddressed.
 \end{abstract}
 
 \maketitle
@@ -23,7 +23,7 @@ We study a two-body decaying dark-matter scenario ($\text{DM}_1 \to \text{DM}_2 
 \section{Introduction}
 Two empirical tensions confront minimal $\Lambda$CDM: (i) the $S_8 \equiv \sigma_8\sqrt{\Omega_{m,0}/0.3}$ discrepancy between Planck 2018 CMB predictions ($S_8 \approx 0.845$ when combined with DESI DR2 BAO)~\cite{Planck2018} and weak-lensing surveys, where DES Y3 reports $S_8 = 0.776 \pm 0.017$ while the more recent KiDS-Legacy analysis finds $S_8 = 0.815 \pm 0.018$, and (ii) the DESI DR2 (2025) BAO distance shifts relative to Planck-pinned $\Lambda$CDM.
 
-Decaying dark matter offers a late-time mechanism to alter clustering without disturbing recombination ($z = 1100$), provided it evades early-universe and ISW bounds. Pure $\text{DM} \to \text{DR}$ decay ($\epsilon = 1$) at $\Gamma \sim H_0$ depletes $\Omega_m(z)$ rapidly, generating a large late-time ISW signal that Planck excludes above $f_{\text{dec}} \approx 0.04$~\cite{Poulin2016}. By contrast, two-body decay ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$)~\cite{Abellan2021} between two nearly degenerate dark-sector states with small mass splitting $\epsilon \equiv (m_1^2 - m_2^2)/(2m_1^2) = 0.02$ keeps $\Omega_m(z)$ within $0.2\%$ of $\Lambda$CDM while imparting a recoil kick $v_{\text{kick}} = \epsilon c \approx 6{,}000\text{ km s}^{-1}$ to $\text{DM}_2$, suppressing small-scale growth through a time- and scale-dependent Jeans pressure.
+Decaying dark matter offers a late-time mechanism to alter clustering without disturbing recombination ($z = 1100$), provided it evades early-universe and ISW bounds. Pure $\text{DM} \to \text{DR}$ decay ($\epsilon = 1$) at $\Gamma \sim H_0$ depletes $\Omega_m(z)$ rapidly, generating a large late-time ISW signal that Planck excludes above $f_{\text{dec}} \approx 0.04$~\cite{Poulin2016}. By contrast, two-body decay ($\text{DM}_1 \to \text{DM}_2 + \text{DR}$)~\cite{Abellan2021} between two nearly degenerate dark-sector states with small mass splitting $\epsilon \equiv (m_1^2 - m_2^2)/(2m_1^2) = 0.02$ keeps $\Omega_m(z)$ within $0.2\%$ of $\Lambda$CDM while imparting a recoil kick $v_{\text{kick}} = \epsilon c \approx 5{,}996\text{ km s}^{-1}$ to $\text{DM}_2$, suppressing small-scale growth through a time- and scale-dependent Jeans pressure.
 
 \section{Two-Body Decay, Redshifted Velocity, and Scale-Dependent Jeans Growth}
 \label{sec:formalism}
@@ -31,7 +31,7 @@ Suppose a fraction $f_{\text{dec}}$ of dark matter resides in a heavy state $\te
 \begin{equation}
 \Gamma_{\text{dec}} \simeq \frac{c_5^2}{16\pi} \frac{m_1^3}{M_{\text{Pl}}^2} \sim H_0 \left(\frac{c_5}{1}\right)^2 \left(\frac{m_1}{60\text{ MeV}}\right)^3,
 \end{equation}
-using $M_{\text{Pl}} = 2.4 \times 10^{18}\text{ GeV}$ and $H_0 \approx 1.4 \times 10^{-33}\text{ eV}$ (a mass-scale coincidence rather than a derived prediction). Such a $60\text{ MeV}$ dark sector with a $\Delta m \approx 1.2\text{ MeV}$ ($\epsilon = 0.02$) hyperfine/isospin splitting is not excluded by BBN or CMB bounds provided it is gauge-separated from the Standard Model and populated at a colder temperature $T_D \ll T_\gamma$ via asymmetric reheating, so its early-universe radiation contribution scales as $(T_D/T_\nu)^4 \ll 0.1$.
+using $M_{\text{Pl}} = 2.4 \times 10^{18}\text{ GeV}$ and $H_0 \approx 1.4 \times 10^{-33}\text{ eV}$. We treat both the $m_1 \sim 60\text{ MeV}$ mass-scale coincidence and the radiative stability of the $\Delta m \approx 1.2\text{ MeV}$ ($\epsilon = 0.02$) splitting as model-building assumptions. Similarly, avoiding BBN and CMB $\Delta N_{\text{eff}}$ bounds on such a $60\text{ MeV}$ sector relies on the assumption that it is gauge-separated from the Standard Model and populated at a colder temperature $T_D \ll T_\gamma$ via asymmetric reheating, so its early-universe radiation contribution scales as $(T_D/T_\nu)^4 \ll 0.1$.
 
 Covariant conservation yields the background continuity equations in $N = \ln a$ ($E \equiv H/H_0$, $\tilde{\rho}_i \equiv \rho_i / 3M_{\text{Pl}}^2 H_0^2$):
 \begin{align}
@@ -39,54 +39,56 @@ Covariant conservation yields the background continuity equations in $N = \ln a$
 \frac{d\tilde{\rho}_2}{dN} &= -3\tilde{\rho}_2 + (1 - \epsilon)\frac{\Gamma_{\text{dec}}}{H_0 E}\tilde{\rho}_1, \\
 \frac{d\tilde{\rho}_{\text{DR}}}{dN} &= -4\tilde{\rho}_{\text{DR}} + \epsilon\frac{\Gamma_{\text{dec}}}{H_0 E}\tilde{\rho}_1.
 \end{align}
-At the best fit below, the late-time dark-radiation density today is $\Omega_{\text{DR},0} = 2.94 \times 10^{-4}$ ($< 0.03\%$ of $\rho_{\text{crit},0}$, or $\sim 24\times$ one standard neutrino density $\Omega_{\nu,1} \approx 1.24 \times 10^{-5}$ at $h = 0.672$, noting that non-thermal late-time $\text{DR}$ has no early-universe $N_{\text{eff}}$ interpretation).
+At the best fit ($\epsilon = 0.02$, $f_{\text{dec}} = 0.739$, $\Gamma_{\text{dec}}/H_0 = 0.170$, $\Omega_{m,\text{early}} = 0.3269$), a complete decay would inject $\epsilon f_{\text{dec}}\Omega_{m,\text{early}} \approx 4.8 \times 10^{-3}$; because only a fraction $1 - e^{-\Gamma_{\text{dec}} t_0} \approx 0.15$ decays by today and redshifting dilutes the energy density by $\langle a_d \rangle \approx 0.5$, the present-day dark-radiation density is $\Omega_{\text{DR},0} = 3.29 \times 10^{-4}$ ($< 0.03\%$ of $\rho_{\text{crit},0}$, or $\sim 27\times$ one standard neutrino density $\Omega_{\nu,1} \approx 1.24 \times 10^{-5}$ at $h = 0.672$, noting that non-thermal late-time $\text{DR}$ has no early-universe $N_{\text{eff}}$ interpretation).
 
 Because $\text{DM}_2$ particles born at scale factor $a_d$ redshift their momentum as $p_2(a, a_d)/(m_2 c) = \epsilon (a_d/a)$, we compute the exact production-weighted RMS velocity at any $a$:
-\begin{equation}
-v_{\text{rms}}^2(a) = \frac{\int_{a_i}^a dN_d\,\dot{n}_2(a_d)\,\frac{\epsilon^2 (a_d/a)^2}{1 + \epsilon^2 (a_d/a)^2}}{\int_{a_i}^a dN_d\,\dot{n}_2(a_d)}, \quad \dot{n}_2 \equiv \frac{\Gamma_{\text{dec}}\tilde{\rho}_1 a_d^3}{H_0 E}.
-\end{equation}
-In the two-fluid Jeans approximation (combining cold $\tilde{\rho}_c \equiv \tilde{\rho}_b + \tilde{\rho}_{\text{stable}} + \tilde{\rho}_1$ with warm daughter $\tilde{\rho}_2$ having sound speed $c_{s,2}^2(a) = v_{\text{rms}}^2(a)/3$), the sub-horizon linear perturbations evolve at wavenumber $k$ (with $H_0/c = 3.336 \times 10^{-4}\,h\,\text{Mpc}^{-1} = 2.24 \times 10^{-4}\,\text{Mpc}^{-1}$) as:
+\begin{multline}
+v_{\text{rms}}^2(a) = \frac{\int_{a_i}^a dN_d\,\dot{n}_2(a_d)\,\frac{\epsilon^2 c^2 (a_d/a)^2}{1 + \epsilon^2 (a_d/a)^2}}{\int_{a_i}^a dN_d\,\dot{n}_2(a_d)}, \\
+\dot{n}_2(a_d) \equiv \frac{\Gamma_{\text{dec}}}{H_0 E(a_d)}\tilde{\rho}_1(a_d)\,a_d^3.
+\end{multline}
+At $z = 0$ for the best fit ($\Gamma_{\text{dec}}/H_0 = 0.170$), decays weighted toward $a_d \approx 0.60$ yield $v_{\text{rms}}(0)/c \approx \epsilon \langle a_d \rangle \approx 0.0121$ ($\approx 3{,}630\text{ km s}^{-1}$). In the two-fluid Jeans closure (combining cold $\tilde{\rho}_c \equiv \tilde{\rho}_b + \tilde{\rho}_{\text{stable}} + \tilde{\rho}_1$ with warm daughter $\tilde{\rho}_2$ having sound speed $c_{s,2}^2 = v_{\text{rms}}^2/3$), sub-horizon perturbations evolve at physical wavenumber $k$ (with $H_0/c = 3.336 \times 10^{-4}\,h\,\text{Mpc}^{-1} = 2.24 \times 10^{-4}\,\text{Mpc}^{-1}$) as:
 \begin{align}
 \delta_c'' + \left(2 + \frac{E'}{E}\right)\delta_c' &= \frac{3}{2E^2}(\tilde{\rho}_c\delta_c + \tilde{\rho}_2\delta_2), \\
-\delta_2'' + \left(2 + \frac{E'}{E}\right)\delta_2' + \frac{k^2 v_{\text{rms}}^2}{3 a^2 H^2}\delta_2 &= \frac{3}{2E^2}(\tilde{\rho}_c\delta_c + \tilde{\rho}_2\delta_2) + \frac{\Gamma_{\text{dec}}\tilde{\rho}_1}{H_0 E\,\tilde{\rho}_2}(\delta_c - \delta_2).
+\delta_2'' + \left(2 + \frac{E'}{E}\right)\delta_2' + \frac{k^2 c^2 (v_{\text{rms}}/c)^2}{3 a^2 H^2}\delta_2 &= \frac{3}{2E^2}(\tilde{\rho}_c\delta_c + \tilde{\rho}_2\delta_2) \nonumber \\
+&\quad + \frac{\Gamma_{\text{dec}}\tilde{\rho}_1}{H_0 E\,\tilde{\rho}_2}(\delta_c - \delta_2).
 \end{align}
-We evaluate $\sigma_{8,0}$ from \texttt{CAMB}~\cite{camb} at $(\Omega_{m,\text{early}} h^2, \ln A_s)$ modulated by $D_{\text{DDM}}(k = 0.2\,h\,\text{Mpc}^{-1}, 0)/D_{\Lambda\text{CDM}}(0)$, noting that this scale-dependent fluid-Jeans treatment parametrizes linear $\sigma_8$ suppression and awaits full Boltzmann validation in \texttt{CLASS}.
+We evaluate $\sigma_{8,0}$ from \texttt{CAMB}~\cite{camb} at $(\Omega_{m,\text{early}} h^2, \ln A_s)$ modulated by $D_{\text{DDM}}(k = 0.2\,h\,\text{Mpc}^{-1}, 0)/D_{\Lambda\text{CDM}}(0)$, noting that a pressure-based fluid closure does not capture collisionless free-streaming damping as accurately as a full Boltzmann hierarchy in \texttt{CLASS}.
 
 \section{23-Point DESI DR2 + 6dFGS MCMC Constraints}
 \label{sec:mcmc}
-We constrain $(f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s))$ at $\epsilon = 0.02$ against 23 points: Planck 2018 $(R, \ell_A, \Omega_b h^2)$~\cite{Chen2019} with prior-constrained $\ln(10^{10}A_s) = 3.044 \pm 0.014$~\cite{Planck2018}, 13 DESI DR2 (2025) BAO points, 6dFGS ($z=0.067$) + 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points~\cite{Alam2021}, and weak-lensing $S_8$ (both DES Y3 and KiDS-Legacy). Sampling with \texttt{emcee}~\cite{ForemanMackey2013} ($24$ walkers $\times$ $3{,}000$ steps, $600$ burn-in, priors $f_{\text{dec}} \in [0, 0.50]$, $\Gamma_{\text{dec}}/H_0 \in [0.05, 5.0]$, $\Omega_{m,\text{early}} \in [0.25, 0.38]$, $H_0 \in [64, 72]$, $\ln(10^{10}A_s) \in [2.95, 3.15]$) yields $\text{ESS} \approx 364$ and $\hat{R} \le 1.139$ (Figs.~\ref{fig:corner_ddm}, \ref{fig:dyn_ddm} and Table~\ref{tab:ddm_results}).
+We constrain $(f_{\text{dec}}, \Gamma_{\text{dec}}/H_0, \Omega_{m,\text{early}}, H_0, \ln(10^{10}A_s))$ at $\epsilon = 0.02$ against 23 points: Planck 2018 $(R, \ell_A, \Omega_b h^2)$~\cite{Chen2019} with prior-constrained $\ln(10^{10}A_s) = 3.044 \pm 0.014$~\cite{Planck2018}, 13 DESI DR2 (2025) BAO points, 6dFGS ($z=0.067$) + 5 BOSS/eBOSS DR16 $f\sigma_8(z)$ points~\cite{Alam2021}, and weak-lensing $S_8$ (both DES Y3 and KiDS-Legacy). Sampling with \texttt{emcee}~\cite{ForemanMackey2013} ($24$ walkers $\times$ $5{,}000$ steps, $1{,}000$ burn-in, widened priors $f_{\text{dec}} \in [0, 0.85]$, $\Gamma_{\text{dec}}/H_0 \in [0.05, 5.0]$, $\Omega_{m,\text{early}} \in [0.25, 0.38]$, $H_0 \in [64, 72]$, $\ln(10^{10}A_s) \in [2.95, 3.15]$) yields $\text{ESS} \approx 353$, with $\hat{R} \le 1.033$ on $(\Omega_{m,\text{early}}, H_0, \ln A_s)$ and $\hat{R} = [1.202, 1.123]$ along the hyperbolic degeneracy $f_{\text{dec}} \cdot (\Gamma_{\text{dec}}/H_0) \approx 0.13$ (Figs.~\ref{fig:corner_ddm}, \ref{fig:dyn_ddm} and Table~\ref{tab:ddm_results}).
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{mcmc_corner_ddm.png}
-    \caption{Joint 5D posterior ($68\%$ and $95\%$ CL) on the 23-point DESI DR2 + 6dFGS + BOSS/eBOSS + Planck + DES Y3 likelihood. Both $f_{\text{dec}} = 0.178^{+0.181}_{-0.086}$ and $\Gamma_{\text{dec}}/H_0 = 0.84^{+1.84}_{-0.48}$ are interior to the prior bounds.}
+    \caption{Joint 5D posterior ($68\%$ and $95\%$ CL) on the 23-point DESI DR2 + 6dFGS + BOSS/eBOSS + Planck + DES Y3 likelihood, showing the hyperbolic degeneracy ridge $f_{\text{dec}} \cdot (\Gamma_{\text{dec}}/H_0) \approx 0.13$.}
     \label{fig:corner_ddm}
 \end{figure}
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{ddm_dynamics_residuals.png}
-    \caption{Best-fit Two-Body Jeans DDM ($f_{\text{dec}}=0.327$, $\Gamma_{\text{dec}}/H_0=0.389$, $\Omega_{m,\text{early}}=0.3272$, $\Omega_{m,0}^{\text{eff}}=0.3266$, $S_8=0.7882$, $v_{\text{rms}}(0)/c=0.0118$, teal) vs.\ $\Lambda$CDM ($S_8=0.8451$, dashed). Left: Scale-dependent Jeans suppression $[D_{\text{DDM}}(k,0)/D_{\Lambda\text{CDM}}(0)]^2$ leaving large scales ($k < 0.02\,h\,\text{Mpc}^{-1}$) untouched. Center: DESI DR2 transverse BAO. Right: Linear growth $f\sigma_8(z)$ down to $z = 0$ ($f\sigma_8(0) = 0.394$).}
+    \caption{Maximum-likelihood Two-Body Jeans DDM ($f_{\text{dec}}=0.739$, $\Gamma_{\text{dec}}/H_0=0.170$, $\Omega_{m,\text{early}}=0.3269$, $\Omega_{m,0}^{\text{eff}}=0.3263$, $S_8=0.7814$, $v_{\text{rms}}(0)/c=0.0121$, teal) vs.\ $\Lambda$CDM ($S_8=0.8451$, dashed). Left: Scale-dependent Jeans suppression $[D_{\text{DDM}}(k,0)/D_{\Lambda\text{CDM}}(0)]^2$; the slight $+0.4\%$ enhancement at $k \lesssim 10^{-2}\,h\,\text{Mpc}^{-1}$ reflects the slightly lower late-time $E(z)$ from the $2\%$ radiation loss relative to $\Lambda$CDM at fixed $\Omega_{m,\text{early}}$. Center: DESI DR2 transverse BAO. Right: Linear growth $f\sigma_8(z)$ down to $z = 0$ ($f\sigma_8(0) = 0.390$).}
     \label{fig:dyn_ddm}
 \end{figure*}
 
 \begin{table}[h]
 \centering
-\caption{23-point DESI DR2 + 6dFGS MCMC constraints ($68\%$ and $95\%$ CL), per-dataset $\chi^2$ breakdown, and $S_8$ robustness scan.}
+\caption{23-point DESI DR2 + 6dFGS MCMC constraints ($68\%$ and $95\%$ CL posterior medians; maximum-likelihood best fit is $f_{\text{dec}}=0.739$, $\Gamma_{\text{dec}}/H_0=0.170$), per-dataset $\chi^2$ breakdown, and $S_8$ robustness scan.}
 \label{tab:ddm_results}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcc}
 \toprule
 Parameter & $68\%$ CL & $95\%$ CL \\
 \midrule
-$f_{\text{dec}}$ & $0.178^{+0.181}_{-0.086}$ & $[0.060,\, 0.471]$ \\
-$\Gamma_{\text{dec}}/H_0$ & $0.84^{+1.84}_{-0.48}$ & $[0.22,\, 4.61]$ \\
-$\Omega_{m,\text{early}}$ (median; best-fit $0.3272$) & $0.3269^{+0.0037}_{-0.0038}$ & $[0.3197,\, 0.3341]$ \\
-$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.22^{+0.24}_{-0.23}$ & $[66.77,\, 67.68]$ \\
-$\ln(10^{10} A_s)$ & $3.044^{+0.014}_{-0.015}$ & $[3.017,\, 3.071]$ \\
+$f_{\text{dec}}$ & $0.216^{+0.327}_{-0.119}$ & $[0.062,\, 0.778]$ \\
+$\Gamma_{\text{dec}}/H_0$ & $0.66^{+1.81}_{-0.44}$ & $[0.13,\, 4.46]$ \\
+$\Omega_{m,\text{early}}$ (median; best-fit $0.3269$) & $0.3269^{+0.0037}_{-0.0040}$ & $[0.3193,\, 0.3342]$ \\
+$H_0\,[\text{km s}^{-1}\text{Mpc}^{-1}]$ & $67.22^{+0.26}_{-0.23}$ & $[66.76,\, 67.71]$ \\
+$\ln(10^{10} A_s)$ & $3.045^{+0.015}_{-0.014}$ & $[3.017,\, 3.073]$ \\
 \midrule
-\multicolumn{3}{l}{2-Body Jeans ($k=5$, DES Y3): $\chi^2_{\min} = 42.21$ ($\Delta\chi^2 = -20.00$, $\Delta\text{AIC} = -16.00$, $\Delta\text{BIC} = -13.73$)} \\
-\multicolumn{3}{l}{Per-dataset: $\chi^2_{\text{CMB}+A_s}=3.05$, $\chi^2_{\text{BAO}}=31.20$, $\chi^2_{\text{RSD}}=7.45$, $\chi^2_{S_8}=0.51$ ($S_8=0.7882$)} \\
+\multicolumn{3}{l}{2-Body Jeans ($k=5$, DES Y3): $\chi^2_{\min} = 42.03$ ($\Delta\chi^2 = -20.19$, $\Delta\text{AIC} = -16.19$, $\Delta\text{BIC} = -13.92$)} \\
+\multicolumn{3}{l}{Per-dataset: $\chi^2_{\text{CMB}+A_s}=2.94$, $\chi^2_{\text{BAO}}=31.32$, $\chi^2_{\text{RSD}}=7.66$, $\chi^2_{S_8}=0.10$ ($S_8=0.7814$)} \\
 \multicolumn{3}{l}{$\Lambda$CDM ($k=3$, DES Y3): $\chi^2 = 62.22$ ($\chi^2_{\text{CMB}+A_s}=2.65, \chi^2_{\text{BAO}}=36.89, \chi^2_{\text{RSD}}=6.15, \chi^2_{S_8}=16.53, S_8=0.8451$)} \\
 \midrule
 \multicolumn{3}{l}{\textbf{$S_8$ Robustness Scan (2-Body Jeans $k=5$ vs.\ Prior-Constrained $A_s$ $\Lambda$CDM $k=3$)}} \\
@@ -98,7 +100,7 @@ $\ln(10^{10} A_s)$ & $3.044^{+0.014}_{-0.015}$ & $[3.017,\, 3.071]$ \\
 \end{table}
 
 \section{Conclusions}
-Replacing fixed-$k_{\text{fs}}$ cutoffs with the exact redshifted daughter velocity $v_{\text{rms}}(a)$ in a scale-dependent two-fluid Jeans equation shows that a $2\%$ mass-splitting decay ($\epsilon = 0.02$, $f_{\text{dec}} \approx 0.18$, $\Gamma_{\text{dec}}/H_0 \approx 0.84$) leaves large scales ($k < 0.02\,h\,\text{Mpc}^{-1}$) and $\Omega_{m,0}^{\text{eff}} = 0.3266$ untouched while suppressing $\sigma_8$ ($S_8 = 0.7882$, $f\sigma_8(0) = 0.394$). On DESI DR2 + 6dFGS + Planck + DES Y3, it achieves $\Delta\chi^2 = -20.00$ ($\Delta\text{BIC} = -13.73$) at a mild RSD cost ($6.15 \to 7.45$), narrowing to $\Delta\chi^2 = -6.07$ ($\Delta\text{BIC} = +0.20$) under KiDS-Legacy and vanishing without $S_8$ data ($\Delta\chi^2 = -0.14$), while leaving $H_0 = 67.22$ unchanged. Full Boltzmann validation in \texttt{CLASS} against Planck lensing and Euclid/Rubin tomographic shear remains the decisive next step.
+Replacing fixed-$k_{\text{fs}}$ cutoffs with the exact redshifted daughter velocity $v_{\text{rms}}(a)$ in a scale-dependent two-fluid Jeans closure shows that a $2\%$ mass-splitting decay ($\epsilon = 0.02$) leaves $\Omega_{m,0}^{\text{eff}} = 0.3263$ within $0.2\%$ of $\Omega_{m,\text{early}} = 0.3269$ while suppressing $\sigma_8$ on $k = 0.2\,h\,\text{Mpc}^{-1}$ scales. Along the degeneracy ridge $f_{\text{dec}}\cdot(\Gamma_{\text{dec}}/H_0) \approx 0.13$ (posterior medians $f_{\text{dec}} = 0.216, \Gamma_{\text{dec}}/H_0 = 0.66$; best fit $f_{\text{dec}} = 0.739, \Gamma_{\text{dec}}/H_0 = 0.170$), the model achieves $\Delta\chi^2 = -20.19$ ($\Delta\text{BIC} = -13.92$) when fitting DES Y3 $S_8$ at a mild cost to $\chi^2_{\text{RSD}}$ ($6.15 \to 7.66$) and $\chi^2_{\text{CMB}+A_s}$ ($2.65 \to 2.94$). However, under KiDS-Legacy the improvement is not favored by BIC ($\Delta\text{BIC} = +0.20$), without an $S_8$ prior it vanishes ($\Delta\chi^2 = -0.14$), and $H_0 = 67.22$ leaves the Hubble tension unaddressed. Full Boltzmann validation in \texttt{CLASS} is required to test whether collisionless damping reproduces this fluid-Jeans suppression.
 
 \bibliographystyle{apsrev4-2}
 \bibliography{references}
