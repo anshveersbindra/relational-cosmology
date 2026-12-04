@@ -11,6 +11,13 @@ import corner
 import mcmc_fit as mf
 
 LAM_TH = np.sqrt(2.0 / 3.0)
+RSD_WITH_6DF = [(0.067, 0.423, 0.055)] + list(mf.RSD_FS8_DATA)
+
+
+def eval_chi2_6df(zb, eb, zp, fp, s8v, h0, om, s8_obs=mf.S8_DES_Y3):
+    c_cmb, c_bao, _, c_s8, _ = mf.eval_chi2_parts(zb, eb, zp, fp, s8v, h0, om, 0.0, s8_obs, "dr2")
+    c_rsd = sum(((np.interp(z, zp, fp) - v) / s) ** 2 for z, v, s in RSD_WITH_6DF)
+    return c_cmb, c_bao, c_rsd, c_s8, c_cmb + c_bao + c_rsd + c_s8
 
 
 def solve_momentum_theory(lam, phi_init, xi_rel, omega_m0, H0):
@@ -103,12 +110,12 @@ def solve_momentum_theory(lam, phi_init, xi_rel, omega_m0, H0):
 
 
 def log_prob_mom(theta):
-    phi_init, xi_rel, omega_m0, H0 = theta
-    if not (0.8 <= phi_init <= 4.0 and 0.0 <= xi_rel <= 120.0 and 0.25 <= omega_m0 <= 0.38 and 64.0 <= H0 <= 72.0):
+    phi_init, gamma_rel, omega_m0, H0 = theta
+    if not (0.8 <= phi_init <= 4.0 and 0.0 <= gamma_rel <= 250.0 and 0.25 <= omega_m0 <= 0.38 and 64.0 <= H0 <= 72.0):
         return -np.inf
     try:
-        zb, eb, zp, fp, s8v, _, _, _, _ = solve_momentum_theory(LAM_TH, phi_init, xi_rel, omega_m0, H0)
-        return -0.5 * mf.eval_chi2(zb, eb, zp, fp, s8v, H0, omega_m0, 0.0, mf.S8_DES_Y3, "dr2")
+        zb, eb, zp, fp, s8v, _, _, _, _ = solve_momentum_theory(LAM_TH, phi_init, gamma_rel, omega_m0, H0)
+        return -0.5 * eval_chi2_6df(zb, eb, zp, fp, s8v, H0, omega_m0, mf.S8_DES_Y3)[4]
     except Exception:
         return -np.inf
 
@@ -121,22 +128,22 @@ if __name__ == "__main__":
         if not (0.25 <= om <= 0.38 and 64.0 <= h0 <= 72.0):
             return 1e9
         zb, eb, zp, fp, s8v = mf.solve_lcdm_params(om, h0)
-        return mf.eval_chi2(zb, eb, zp, fp, s8v, h0, om, 0.0, mf.S8_DES_Y3, "dr2")
+        return eval_chi2_6df(zb, eb, zp, fp, s8v, h0, om, mf.S8_DES_Y3)[4]
 
     res_l = minimize(lcdm_chi2, [0.319, 67.7], method="Nelder-Mead")
     chi2_lcdm = res_l.fun
     om_l, h0_l = res_l.x
     zb_l, eb_l, zp_l, fp_l, s8_l = mf.solve_lcdm_params(om_l, h0_l)
-    parts_l = mf.eval_chi2_parts(zb_l, eb_l, zp_l, fp_l, s8_l, h0_l, om_l, 0.0, mf.S8_DES_Y3, "dr2")
-    print(f"Refitted LCDM (k=2, 22 pts DESI DR2 + DES Y3): chi2={chi2_lcdm:.2f} at Om={om_l:.4f}, H0={h0_l:.2f}, S8={s8_l:.4f}")
+    parts_l = eval_chi2_6df(zb_l, eb_l, zp_l, fp_l, s8_l, h0_l, om_l, mf.S8_DES_Y3)
+    print(f"Refitted LCDM (k=2, 23 pts DESI DR2 + 6dFGS + DES Y3): chi2={chi2_lcdm:.2f} at Om={om_l:.4f}, H0={h0_l:.2f}, S8={s8_l:.4f}")
 
     ndim, nwalkers, nsteps, burn = 4, 24, 3000, 600
     rng = np.random.default_rng(7)
     p0 = np.column_stack([
-        rng.uniform(1.3, 2.8, nwalkers),
-        rng.uniform(20.0, 100.0, nwalkers),
-        rng.normal(0.328, 0.005, nwalkers),
-        rng.normal(66.9, 0.3, nwalkers),
+        rng.uniform(1.8, 3.0, nwalkers),
+        rng.uniform(40.0, 220.0, nwalkers),
+        rng.normal(0.325, 0.005, nwalkers),
+        rng.normal(67.2, 0.3, nwalkers),
     ])
 
     with mp.Pool() as pool:
@@ -148,19 +155,20 @@ if __name__ == "__main__":
     samples = sampler.get_chain(discard=burn, flat=True)
     lps = sampler.get_log_prob(discard=burn, flat=True)
     chi2_min = -2.0 * np.max(lps)
-    n_data = 22
-    print(f"Momentum-Exchange MCMC (k=4, 22 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    n_data = 23
+    print(f"Momentum-Exchange MCMC (k=4, 23 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {chi2_min - chi2_lcdm + 4:+.2f} | Delta BIC = {chi2_min - chi2_lcdm + 2*np.log(n_data):+.2f}")
     print(f"tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))} | R-hat = {np.round(rhat, 4)}")
-    for i, name in enumerate(["phi_init", "xi_rel", "Omega_m0", "H0"]):
+    for i, name in enumerate(["phi_init", "gamma_rel", "Omega_m0", "H0"]):
         q16, q50, q84 = np.percentile(samples[:, i], [16, 50, 84])
         q025, q975 = np.percentile(samples[:, i], [2.5, 97.5])
         print(f"  {name:12s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%] | [{q025:.4f}, {q975:.4f}] [95%]")
 
     best = samples[np.argmax(lps)]
     zb_b, eb_b, zp_b, fp_b, s8_b, w0_b, wa_b, w_grid_b, gam_grid_b = solve_momentum_theory(LAM_TH, *best)
-    parts_b = mf.eval_chi2_parts(zb_b, eb_b, zp_b, fp_b, s8_b, best[3], best[2], 0.0, mf.S8_DES_Y3, "dr2")
-    print(f"\nBest fit: phi_init={best[0]:.3f}, xi_rel={best[1]:.2f}, Om={best[2]:.4f}, H0={best[3]:.2f}, S8={s8_b:.4f}, w0={w0_b:.3f}, wa={wa_b:.3f}")
+    parts_b = eval_chi2_6df(zb_b, eb_b, zp_b, fp_b, s8_b, best[3], best[2], mf.S8_DES_Y3)
+    print(f"\nBest fit: phi_init={best[0]:.3f}, gamma_rel={best[1]:.2f}, Om={best[2]:.4f}, H0={best[3]:.2f}, S8={s8_b:.4f}, w0={w0_b:.3f}, wa={wa_b:.3f}, fs8(0)={fp_b[0]:.3f}")
+    print("Gamma_rel(z) at z=[0, 0.5, 1.5, 3, 10, 1000]:", [f"{np.interp(zv, zb_b, gam_grid_b):.2e}" for zv in [0, 0.5, 1.5, 3, 10, 1000]])
     print(f"Per-dataset breakdown:")
     print(f"  LCDM     : CMB={parts_l[0]:.2f}, BAO={parts_l[1]:.2f}, RSD={parts_l[2]:.2f}, S8={parts_l[3]:.2f}, Total={parts_l[4]:.2f}")
     print(f"  Momentum : CMB={parts_b[0]:.2f}, BAO={parts_b[1]:.2f}, RSD={parts_b[2]:.2f}, S8={parts_b[3]:.2f}, Total={parts_b[4]:.2f}")
@@ -168,7 +176,7 @@ if __name__ == "__main__":
     # Corner plot
     fig = corner.corner(
         samples,
-        labels=[r"$\phi_{\rm init}/M_{\rm Pl}$", r"$\xi_{\rm rel}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
+        labels=[r"$\phi_{\rm init}/M_{\rm Pl}$", r"$\gamma_{\rm rel}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
         color="tab:purple",
         quantiles=[0.16, 0.5, 0.84],
         show_titles=True,
@@ -177,7 +185,7 @@ if __name__ == "__main__":
     )
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/relational_momentum_paper/mcmc_corner_momentum.png", dpi=180)
 
-    # Dynamics & Residuals 3-panel plot: Gamma_rel(z) & w(z), DESI DR2 D_M/(z r_d), and f*sigma8(z)
+    # Dynamics & Residuals 3-panel plot
     omh2_l = om_l * (h0_l / 100.0) ** 2
     zd_l = 1291.0 * (omh2_l ** 0.251) / (1.0 + 0.659 * (omh2_l ** 0.828)) * (1.0 + 0.313 * (omh2_l ** -0.419) * (1.0 + 0.607 * (omh2_l ** 0.674)) * (mf.OMB_H2 ** (0.238 * (omh2_l ** 0.223))))
     rd_l = mf.rs_exact(zd_l, h0_l, om_l, 0.0)
@@ -189,12 +197,13 @@ if __name__ == "__main__":
     dm_b = (mf.C_LIGHT / best[3]) * cumulative_trapezoid(1.0 / eb_b, zb_b, initial=0.0)
 
     fig2, ax2 = plt.subplots(1, 3, figsize=(13.5, 4.3))
-    z_g = np.linspace(0.01, 3.0, 200)
-    ax2[0].plot(z_g, np.interp(z_g, zb_b, gam_grid_b), color="tab:purple", lw=2.0, label=r"Momentum Drag $\Gamma_{\rm rel}(z)$")
-    ax2[0].plot(z_g, (1.0 + np.interp(z_g, zb_b, w_grid_b)) * 10.0, "tab:orange", ls="--", lw=1.6, label=r"$10 \times [1 + w_\phi(z)]$")
-    ax2[0].set(xlabel="Redshift $z$", ylabel="Dimensionless Rate", title="Late-Time Activation ($z < 1.5$)")
+    z_g = np.geomspace(1e-2, 1000.0, 300)
+    ax2[0].loglog(z_g, np.maximum(np.interp(z_g, zb_b, gam_grid_b), 1e-8), color="tab:purple", lw=2.0, label=r"Momentum Drag $\Gamma_{\rm rel}(z)$")
+    ax2[0].axhline(1e-3, color="gray", ls=":", lw=1.0, label=r"$10^{-3}$ threshold")
+    ax2[0].set(xlabel="Redshift $z$", ylabel=r"$\Gamma_{\rm rel}(z)$", title=r"$\Gamma_{\rm rel}(z)$ over $z \in [0.01, 1000]$")
+    ax2[0].set_ylim(1e-7, 10.0)
     ax2[0].legend(fontsize=7.5)
-    ax2[0].grid(alpha=0.3)
+    ax2[0].grid(alpha=0.3, which="both")
 
     z_bao = np.linspace(0.2, 2.5, 200)
     ax2[1].plot(z_bao, np.interp(z_bao, zb_l, dm_l) / (rd_l * z_bao), "k--", lw=1.5, label=r"$\Lambda$CDM")
@@ -205,12 +214,12 @@ if __name__ == "__main__":
     ax2[1].legend(fontsize=7.5)
     ax2[1].grid(alpha=0.3)
 
-    z_rsd = np.linspace(0.05, 1.8, 150)
+    z_rsd = np.linspace(0.0, 1.8, 150)
     ax2[2].plot(z_rsd, np.interp(z_rsd, zp_l, fp_l), "k--", lw=1.5, label=rf"$\Lambda$CDM ($S_8={s8_l:.3f}$)")
     ax2[2].plot(z_rsd, np.interp(z_rsd, zp_b, fp_b), color="tab:purple", lw=2.0, label=rf"Momentum-Exchange ($S_8={s8_b:.3f}$)")
-    ax2[2].errorbar([x[0] for x in mf.RSD_FS8_DATA], [x[1] for x in mf.RSD_FS8_DATA], yerr=[x[2] for x in mf.RSD_FS8_DATA],
-                    fmt="^", color="navy", capsize=3, ms=5.5, label="BOSS/eBOSS DR16 RSD")
-    ax2[2].set(xlabel="Redshift $z$", ylabel=r"$f\sigma_8(z)$", title="Linear Growth Suppression")
+    ax2[2].errorbar([x[0] for x in RSD_WITH_6DF], [x[1] for x in RSD_WITH_6DF], yerr=[x[2] for x in RSD_WITH_6DF],
+                    fmt="^", color="navy", capsize=3, ms=5.5, label="6dFGS + BOSS/eBOSS RSD")
+    ax2[2].set(xlabel="Redshift $z$", ylabel=r"$f\sigma_8(z)$", title=r"Linear Growth Rate down to $z=0$")
     ax2[2].legend(fontsize=7.5)
     ax2[2].grid(alpha=0.3)
 
