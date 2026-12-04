@@ -184,17 +184,17 @@ def eval_chi2(z_bg, E_bg, z_p, fs8_p, H0, omega_m0, delta_neff):
 
 
 def log_prior(theta):
-    phi_init, beta, delta_neff, omega_m0, H0 = theta
-    if not (1.3 <= phi_init <= 3.0 and -0.08 <= beta <= 0.15 and 0.0 <= delta_neff <= 0.50 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
+    phi_init, omega_m0, H0 = theta
+    if not (1.3 <= phi_init <= 3.5 and 0.22 <= omega_m0 <= 0.40 and 63.0 <= H0 <= 72.0):
         return -np.inf
     return 0.0
 
 
 def log_likelihood(theta):
-    phi_init, beta, delta_neff, omega_m0, H0 = theta
+    phi_init, omega_m0, H0 = theta
     try:
-        z_bg, E_bg, z_p, fs8_p = solve_theory(LAM_TH, phi_init, beta, delta_neff, omega_m0)
-        return -0.5 * eval_chi2(z_bg, E_bg, z_p, fs8_p, H0, omega_m0, delta_neff)
+        z_bg, E_bg, z_p, fs8_p = solve_theory(LAM_TH, phi_init, 0.0, 0.0, omega_m0)
+        return -0.5 * eval_chi2(z_bg, E_bg, z_p, fs8_p, H0, omega_m0, 0.0)
     except Exception:
         return -np.inf
 
@@ -222,18 +222,16 @@ if __name__ == "__main__":
     print(f"Refitted LCDM (k=2): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}")
 
     # N_start sensitivity check
-    ll_7 = log_likelihood([1.6, 0.05, 0.05, om_lcdm, h0_lcdm])
-    z_bg8, E_bg8, z_p8, fs8_p8 = solve_theory(LAM_TH, 1.6, 0.05, 0.05, om_lcdm, N_start=-8.5)
-    ll_8 = -0.5 * eval_chi2(z_bg8, E_bg8, z_p8, fs8_p8, h0_lcdm, om_lcdm, 0.05)
+    ll_7 = log_likelihood([1.6, om_lcdm, h0_lcdm])
+    z_bg8, E_bg8, z_p8, fs8_p8 = solve_theory(LAM_TH, 1.6, 0.0, 0.0, om_lcdm, N_start=-8.5)
+    ll_8 = -0.5 * eval_chi2(z_bg8, E_bg8, z_p8, fs8_p8, h0_lcdm, om_lcdm, 0.0)
     print(f"N_start sensitivity (-7.0 vs -8.5): |Delta chi2| = {abs(-2*ll_7 - (-2*ll_8)):.4f}")
 
-    # 5D MCMC at exact Weyl slope lambda_th = sqrt(2/3), marginalizing over phi_init
-    ndim, nwalkers, nsteps, burn = 5, 24, 750, 250
+    # 3D MCMC at derived (lambda_th=sqrt(2/3), beta_eff=0), marginalizing over phi_init
+    ndim, nwalkers, nsteps, burn = 3, 24, 1500, 300
     rng = np.random.default_rng(42)
     p0 = np.column_stack([
-        rng.uniform(1.4, 2.6, nwalkers),
-        rng.normal(0.0, 0.03, nwalkers),
-        rng.uniform(0.01, 0.15, nwalkers),
+        rng.uniform(1.5, 3.0, nwalkers),
         rng.normal(om_lcdm, 0.01, nwalkers),
         rng.normal(h0_lcdm, 0.4, nwalkers),
     ])
@@ -249,24 +247,24 @@ if __name__ == "__main__":
 
     n_data = 18
     aic_lcdm = chi2_lcdm + 2 * 2
-    aic_rel = chi2_min + 2 * 5
+    aic_rel = chi2_min + 2 * 3
     bic_lcdm = chi2_lcdm + 2 * np.log(n_data)
-    bic_rel = chi2_min + 5 * np.log(n_data)
+    bic_rel = chi2_min + 3 * np.log(n_data)
 
-    print(f"Weyl Theory (k=5, lambda_th=sqrt(2/3)) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    print(f"Weyl Theory (k=3, lambda_th=sqrt(2/3), beta_eff=0) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {aic_rel - aic_lcdm:+.2f} | Delta BIC = {bic_rel - bic_lcdm:+.2f}")
     print(f"Autocorrelation times tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))}")
-    for i, name in enumerate(["phi_init", "beta_eff", "Delta N_eff", "Omega_m0", "H0"]):
+    for i, name in enumerate(["phi_init", "Omega_m0", "H0"]):
         q16, q50, q84 = np.percentile(samples[:, i], [16, 50, 84])
         q025, q975 = np.percentile(samples[:, i], [2.5, 97.5])
         print(f"  {name:12s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%] | [{q025:.4f}, {q975:.4f}] [95%]")
 
     fig = corner.corner(
         samples,
-        labels=[r"$\phi_{\rm init}/M_{\rm Pl}$", r"$\beta_{\rm eff}$", r"$\Delta N_{\rm eff}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
+        labels=[r"$\phi_{\rm init}/M_{\rm Pl}$", r"$\Omega_{m,0}$", r"$H_0$ [km/s/Mpc]"],
         quantiles=[0.16, 0.5, 0.84],
         show_titles=True,
         title_fmt=".3f",
-        truths=[None, 0.0, 0.0, om_lcdm, h0_lcdm],
+        truths=[None, om_lcdm, h0_lcdm],
     )
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/mcmc_corner.png", dpi=180)
