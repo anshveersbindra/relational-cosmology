@@ -21,23 +21,21 @@ def run_camb(omch2=0.1200, meffsterile=0.0, dneff=0.0, w0=-1.0, wa=0.0, H0=67.4)
     pars.set_matter_power(redshifts=[0.0, 0.51, 0.93], kmax=5.0)
 
     res = camb.get_results(pars)
-    cl_tt = res.get_cmb_power_spectra(pars, CMB_unit="muK")["total"][:, 0]
+    powers = res.get_cmb_power_spectra(pars, CMB_unit="muK")
+    cl_tt = powers["total"][:, 0]
+    cl_pp = powers["lens_potential"][:, 0]
     kh, z_out, pk = res.get_matter_power_spectrum(minkh=1e-4, maxkh=5.0, npoints=300)
     s8 = res.get_sigma8_0()
     fs8 = res.get_fsigma8()
     r_d = res.get_derived_params()["rdrag"]
     om_m = (0.02237 + omch2 + (0.06 + meffsterile) / 94.1) / ((H0 / 100.0) ** 2)
     S8 = s8 * np.sqrt(om_m / 0.3)
-    return {"ell": np.arange(len(cl_tt)), "cl_tt": cl_tt, "k": kh, "pk0": pk[0], "sigma8": s8, "S8": S8, "fs8": fs8, "r_d": r_d}
+    return {"ell": np.arange(len(cl_tt)), "cl_tt": cl_tt, "cl_pp": cl_pp, "k": kh, "pk0": pk[0], "sigma8": s8, "S8": S8, "fs8": fs8, "r_d": r_d}
 
 
 if __name__ == "__main__":
     lcdm = run_camb(omch2=0.1200, meffsterile=0.0, dneff=0.0, w0=-1.0, wa=0.0)
     print(f"CAMB LCDM      : sigma8={lcdm['sigma8']:.4f}, S8={lcdm['S8']:.4f}, r_d={lcdm['r_d']:.2f} Mpc")
-
-    weyl_0 = run_camb(omch2=0.1200, meffsterile=0.0, dneff=0.0, w0=-0.930, wa=-0.117)
-    dcl_0 = np.max(np.abs(weyl_0["cl_tt"][30:2000] / lcdm["cl_tt"][30:2000] - 1.0)) * 100.0
-    print(f"CAMB Weyl (f=0): sigma8={weyl_0['sigma8']:.4f}, S8={weyl_0['S8']:.4f}, r_d={weyl_0['r_d']:.2f} Mpc, max|dCl/Cl|={dcl_0:.2f}%")
 
     f_grid = np.linspace(0.0, 0.14, 15)
     omh2_grid = np.linspace(0.132, 0.156, 7)
@@ -51,57 +49,78 @@ if __name__ == "__main__":
             om_cdm = om_dm_h2 - om_light
             dneff = 0.5 * f_light
             meff = om_light * 94.1
-            m_ij = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-0.930, wa=-0.117)
+            m_ij = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-1.0, wa=0.0)
             s8_mat[i, j] = m_ij["sigma8"]
 
-    # Also evaluate exact spectrum plots at Planck omh2 = 0.1430 (omch2_tot = 0.1200)
+    # Evaluate exact posterior-point spectra (w0 ~ -1 at phi_init ~ 2.94) at Planck omh2 = 0.1430
     supp_grid = np.ones_like(f_grid)
     s8_grid = np.zeros_like(f_grid)
     models = {}
     for i, f_light in enumerate(f_grid):
         if f_light == 0.0:
-            s8_grid[i] = weyl_0["S8"]
+            s8_grid[i] = lcdm["S8"]
             continue
         dneff = 0.5 * f_light
         om_light = f_light * 0.1200
         om_cdm = 0.1200 - om_light
         meff = om_light * 94.1
         m_phys = meff / (dneff ** 0.75)
-        m = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-0.930, wa=-0.117)
-        supp_grid[i] = m["sigma8"] / weyl_0["sigma8"]
+        m = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-1.0, wa=0.0)
+        supp_grid[i] = m["sigma8"] / lcdm["sigma8"]
         s8_grid[i] = m["S8"]
-        if round(f_light, 2) in (0.04, 0.06, 0.08):
-            models[round(f_light, 2)] = (m, m_phys, dneff)
+        if round(f_light, 2) in (0.04, 0.06, 0.10):
+            models[round(f_light, 2)] = (m, m_phys, dneff, meff)
             dcl = np.max(np.abs(m["cl_tt"][30:2000] / lcdm["cl_tt"][30:2000] - 1.0)) * 100.0
-            print(f"CAMB Multi (f={f_light:.2f}, m={m_phys:.1f} eV, dNeff={dneff:.3f}): sigma8={m['sigma8']:.4f}, S8={m['S8']:.4f}, r_d={m['r_d']:.2f} Mpc, max|dCl/Cl|={dcl:.2f}%")
+            dpp = np.min((m["cl_pp"][30:1000] / lcdm["cl_pp"][30:1000] - 1.0)) * 100.0
+            print(f"CAMB Multi (f={f_light:.2f}, m={m_phys:.1f} eV, meff={meff:.2f} eV, dNeff={dneff:.3f}): sigma8={m['sigma8']:.4f}, S8={m['S8']:.4f}, r_d={m['r_d']:.2f} Mpc, max|dCl/Cl|={dcl:.2f}%, min(dCpp/Cpp)={dpp:.2f}%")
+
+    # Also compute exact discrete benchmark f_light = 2/31
+    f_bm = 2.0 / 31.0
+    dn_bm = 0.5 * f_bm
+    meff_bm = f_bm * 0.1200 * 94.1
+    m_bm = run_camb(omch2=0.1200 * (1.0 - f_bm), meffsterile=meff_bm, dneff=dn_bm, w0=-1.0, wa=0.0)
+    dcl_bm = np.max(np.abs(m_bm["cl_tt"][30:2000] / lcdm["cl_tt"][30:2000] - 1.0)) * 100.0
+    dpp_bm = np.min((m_bm["cl_pp"][30:1000] / lcdm["cl_pp"][30:1000] - 1.0)) * 100.0
+    print(f"CAMB Benchmark (f=2/31={f_bm:.4f}, m={meff_bm/(dn_bm**0.75):.1f} eV, meff={meff_bm:.2f} eV): S8={m_bm['S8']:.4f}, max|dCl/Cl|={dcl_bm:.2f}%, min(dCpp/Cpp)={dpp_bm:.2f}%")
 
     np.savez("/Users/anshveerbindra/Documents/Relational Cosmology/camb_suppression_table.npz",
              f_grid=f_grid, omh2_grid=omh2_grid, s8_mat=s8_mat, supp_grid=supp_grid, dneff_grid=dneff_grid, s8_grid=s8_grid)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6))
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.4))
     ell = lcdm["ell"][30:2000]
-    axes[0].plot(ell, (weyl_0["cl_tt"][30:2000] / lcdm["cl_tt"][30:2000] - 1.0) * 100.0, "k--", lw=1.4, label=r"Weyl DE ($f_{\rm light}=0$)")
-    for f_val, col in [(0.04, "tab:blue"), (0.06, "tab:orange"), (0.08, "tab:green")]:
-        m, m_phys, dneff = models[f_val]
+    ell_pp = lcdm["ell"][30:1000]
+    plot_items = [
+        ("0.04", models[0.04][0], models[0.04][1], models[0.04][2], "tab:blue"),
+        ("2/31", m_bm, meff_bm / (dn_bm ** 0.75), dn_bm, "tab:orange"),
+        ("0.10", models[0.10][0], models[0.10][1], models[0.10][2], "tab:green"),
+    ]
+    for lbl, m, m_phys, dneff, col in plot_items:
         axes[0].plot(ell, (m["cl_tt"][30:2000] / lcdm["cl_tt"][30:2000] - 1.0) * 100.0, color=col, lw=1.6,
-                     label=rf"$f_{{\rm light}}={f_val:.2f}$ ($m={m_phys:.1f}\,$eV, $\Delta N_{{\rm eff}}={dneff:.2f}$)")
+                     label=rf"$f_{{\rm light}}={lbl}$ ($m={m_phys:.1f}\,$eV, $\Delta N_{{\rm eff}}={dneff:.3f}$)")
+        axes[1].plot(ell_pp, (m["cl_pp"][30:1000] / lcdm["cl_pp"][30:1000] - 1.0) * 100.0, color=col, lw=1.6,
+                     label=rf"$f_{{\rm light}}={lbl}$ ($m_{{\rm eff}}={0.12*94.1*(2/31 if lbl=='2/31' else float(lbl)):.2f}\,$eV)")
     axes[0].axhline(0.0, color="gray", lw=0.8)
     axes[0].set(xlabel=r"Multipole $\ell$", ylabel=r"$\Delta C_\ell^{TT} / C_\ell^{TT,\Lambda{\rm CDM}}$ (%)",
-                title="Exact CAMB CMB Temperature Spectrum Residuals")
+                title=r"CMB Temperature Residuals ($\phi_{\rm init} \approx 2.9\,M_{\rm Pl}$)")
     axes[0].legend(fontsize=7.5)
     axes[0].grid(alpha=0.3)
 
-    k = lcdm["k"]
-    axes[1].loglog(k, lcdm["pk0"], "k--", lw=1.5, label=rf"$\Lambda$CDM ($S_8={lcdm['S8']:.3f}$)")
-    for f_val, col in [(0.04, "tab:blue"), (0.06, "tab:orange"), (0.08, "tab:green")]:
-        m, m_phys, _ = models[f_val]
-        axes[1].loglog(k, m["pk0"], color=col, lw=1.7, label=rf"$f_{{\rm light}}={f_val:.2f}$ ($S_8={m['S8']:.3f}$)")
-    axes[1].axvspan(0.02, 0.15, color="gray", alpha=0.15, label="BAO Scales")
-    axes[1].set(xlabel=r"Wavenumber $k$ [$h$/Mpc]", ylabel=r"$P(k)$ [$({\rm Mpc}/h)^3$]",
-                title="Exact CAMB Linear Matter Power Spectrum")
-    axes[1].set_xlim(1e-3, 5.0)
+    axes[1].axhline(0.0, color="gray", lw=0.8)
+    axes[1].set(xlabel=r"Multipole $\ell$", ylabel=r"$\Delta C_\ell^{\phi\phi} / C_\ell^{\phi\phi,\Lambda{\rm CDM}}$ (%)",
+                title=r"CMB Lensing Potential Residuals")
     axes[1].legend(fontsize=7.5)
-    axes[1].grid(alpha=0.3, which="both")
+    axes[1].grid(alpha=0.3)
+
+    k = lcdm["k"]
+    axes[2].loglog(k, lcdm["pk0"], "k--", lw=1.5, label=rf"$\Lambda$CDM ($S_8={lcdm['S8']:.3f}$)")
+    for lbl, m, m_phys, _, col in plot_items:
+        axes[2].loglog(k, m["pk0"], color=col, lw=1.7, label=rf"$f_{{\rm light}}={lbl}$ ($S_8={m['S8']:.3f}$)")
+    axes[2].axvspan(0.02, 0.15, color="gray", alpha=0.15, label="BAO Scales")
+    axes[2].set(xlabel=r"Wavenumber $k$ [$h$/Mpc]", ylabel=r"$P(k)$ [$({\rm Mpc}/h)^3$]",
+                title="Exact CAMB Linear Matter Power Spectrum")
+    axes[2].set_xlim(1e-3, 5.0)
+    axes[2].legend(fontsize=7.5)
+    axes[2].grid(alpha=0.3, which="both")
 
     plt.tight_layout()
     plt.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/camb_boltzmann_spectra.png", dpi=180)

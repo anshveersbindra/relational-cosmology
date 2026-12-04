@@ -10,13 +10,12 @@ import corner
 C_LIGHT = 299792.458
 LAM_TH = np.sqrt(2.0 / 3.0)
 OMB_H2 = 0.02236
-DE_S8_FACTOR = 0.8044 / 0.8114  # ratio of w0=-0.930,wa=-0.117 to LCDM at fixed As
 
-# Load exact CAMB Boltzmann 2D sigma8(omh2, f_light) table at fixed As = 2.1e-9
+# Load exact CAMB Boltzmann 2D sigma8(omh2, f_light) table at fixed As = 2.1e-9 (w0=-1)
 _CAMB_TAB = np.load("/Users/anshveerbindra/Documents/Relational Cosmology/camb_suppression_table.npz")
 _F_GRID = _CAMB_TAB["f_grid"]
 _OMH2_GRID = _CAMB_TAB["omh2_grid"]
-_S8_MAT = _CAMB_TAB["s8_mat"] / DE_S8_FACTOR
+_S8_MAT = _CAMB_TAB["s8_mat"]
 _DNEFF_GRID = _CAMB_TAB["dneff_grid"]
 _S8_INTERP = RegularGridInterpolator((_OMH2_GRID, _F_GRID), _S8_MAT, bounds_error=False, fill_value=None)
 
@@ -28,7 +27,18 @@ CMB_ICOV = np.array([
     [1664517.2916, 3671.6180, 79719182.5162],
 ])
 
-# DESI 2024 VI (arXiv:2404.03002, Table 1) with D_M-D_H correlations r
+# DESI DR2 (2025, arXiv:2503.14738) 13-point BAO (BGS, LRG1, LRG2, LRG3+ELG1, ELG2, QSO, Lya)
+DESI_DR2_ISO = [(0.295, 7.94167639, np.sqrt(5.78998687e-03))]
+DESI_DR2_ANISO = [
+    (0.510, 13.58758434, 2.83473742e-02, 21.86294686, 1.83928040e-01, -3.26062007e-02),
+    (0.706, 17.35069094, 3.23752442e-02, 19.45534918, 1.11469198e-01, -2.37445646e-02),
+    (0.934, 21.57563956, 2.61732816e-02, 17.64149464, 4.04183878e-02, -1.12938006e-02),
+    (1.321, 27.60085612, 1.05336516e-01, 14.17602155, 5.04233092e-02, -2.90308418e-02),
+    (1.484, 30.51190063, 5.83020277e-01, 12.81699964, 2.68336193e-01, -1.95215562e-01),
+    (2.330, 38.98897396, 2.82685779e-01, 8.63154567, 1.02136194e-02, -2.31395216e-02),
+]
+
+# DESI 2024 VI (DR1, arXiv:2404.03002, Table 1) kept for DR1 vs DR2 comparison
 DESI_ISO_DATA = [(0.295, 7.93, 0.15)]
 DESI_ANISO_DATA = [
     (0.510, 13.62, 0.25, 20.98, 0.61, -0.445),
@@ -161,10 +171,10 @@ def solve_theory(lam, phi_init, f_light, omega_m0, H0):
     return z_bg[::-1], E[::-1], (np.exp(-N_p) - 1.0)[::-1], fsigma8[::-1], S8_0
 
 
-def solve_lcdm_params(omega_m0, H0):
+def solve_lcdm_params(omega_m0, H0, f_light=0.0):
     omh2 = omega_m0 * (H0 / 100.0) ** 2
-    _, s8_camb = light_sector_effects(0.0, omh2)
-    _, omega_r0 = omega_rad(H0, 0.0)
+    delta_neff, s8_camb = light_sector_effects(f_light, omh2)
+    _, omega_r0 = omega_rad(H0, delta_neff)
     omega_L0 = 1.0 - omega_m0 - omega_r0
     N_bg = np.linspace(-7.05, 0.0, 160)
     E = np.sqrt(omega_m0 * np.exp(-3.0 * N_bg) + omega_r0 * np.exp(-4.0 * N_bg) + omega_L0)
@@ -188,7 +198,7 @@ def solve_lcdm_params(omega_m0, H0):
     return (np.exp(-N_bg) - 1.0)[::-1], E[::-1], (np.exp(-N_p) - 1.0)[::-1], fsigma8[::-1], S8_0
 
 
-def eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs=S8_DES_Y3):
+def eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs=S8_DES_Y3, bao_release="dr2"):
     h = H0 / 100.0
     omh2 = omega_m0 * (h ** 2)
     b1 = 0.313 * (omh2 ** -0.419) * (1.0 + 0.607 * (omh2 ** 0.674))
@@ -200,17 +210,28 @@ def eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_o
     dh_grid = (C_LIGHT / H0) / E_bg
 
     chi2_bao = 0.0
-    for z_eff, val, sig in DESI_ISO_DATA:
-        dm, dh = np.interp(z_eff, z_bg, dm_grid), np.interp(z_eff, z_bg, dh_grid)
-        dv = (z_eff * dm ** 2 * dh) ** (1.0 / 3.0)
-        chi2_bao += ((dv / r_d - val) / sig) ** 2
-
-    for z_eff, val_m, sig_m, val_h, sig_h, r in DESI_ANISO_DATA:
-        dm = np.interp(z_eff, z_bg, dm_grid) / r_d
-        dh = np.interp(z_eff, z_bg, dh_grid) / r_d
-        u_m = (dm - val_m) / sig_m
-        u_h = (dh - val_h) / sig_h
-        chi2_bao += (u_m ** 2 + u_h ** 2 - 2.0 * r * u_m * u_h) / (1.0 - r ** 2)
+    if bao_release == "dr2":
+        for z_eff, val, sig in DESI_DR2_ISO:
+            dm, dh = np.interp(z_eff, z_bg, dm_grid), np.interp(z_eff, z_bg, dh_grid)
+            dv = (z_eff * dm ** 2 * dh) ** (1.0 / 3.0)
+            chi2_bao += ((dv / r_d - val) / sig) ** 2
+        for z_eff, val_m, c_mm, val_h, c_hh, c_mh in DESI_DR2_ANISO:
+            dm = np.interp(z_eff, z_bg, dm_grid) / r_d
+            dh = np.interp(z_eff, z_bg, dh_grid) / r_d
+            det = c_mm * c_hh - c_mh ** 2
+            du_m, du_h = dm - val_m, dh - val_h
+            chi2_bao += (c_hh * du_m ** 2 + c_mm * du_h ** 2 - 2.0 * c_mh * du_m * du_h) / det
+    else:
+        for z_eff, val, sig in DESI_ISO_DATA:
+            dm, dh = np.interp(z_eff, z_bg, dm_grid), np.interp(z_eff, z_bg, dh_grid)
+            dv = (z_eff * dm ** 2 * dh) ** (1.0 / 3.0)
+            chi2_bao += ((dv / r_d - val) / sig) ** 2
+        for z_eff, val_m, sig_m, val_h, sig_h, r in DESI_ANISO_DATA:
+            dm = np.interp(z_eff, z_bg, dm_grid) / r_d
+            dh = np.interp(z_eff, z_bg, dh_grid) / r_d
+            u_m = (dm - val_m) / sig_m
+            u_h = (dh - val_h) / sig_h
+            chi2_bao += (u_m ** 2 + u_h ** 2 - 2.0 * r * u_m * u_h) / (1.0 - r ** 2)
 
     chi2_rsd = 0.0
     for z_eff, val, sig in RSD_FS8_DATA:
@@ -231,8 +252,19 @@ def eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_o
     return chi2_cmb, chi2_bao, chi2_rsd, chi2_s8, total
 
 
-def eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs=S8_DES_Y3):
-    return eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs)[4]
+def eval_chi2(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs=S8_DES_Y3, bao_release="dr2"):
+    return eval_chi2_parts(z_bg, E_bg, z_p, fs8_p, S8_0, H0, omega_m0, delta_neff, s8_obs, bao_release)[4]
+
+
+def gelman_rubin(chain_3d):
+    """Compute Gelman-Rubin R-hat across walkers (nsteps, nwalkers, ndim)."""
+    n, m, ndim = chain_3d.shape
+    half = n // 2
+    split = np.concatenate([chain_3d[:half], chain_3d[half:2 * half]], axis=1)  # (half, 2m, ndim)
+    W = np.mean(np.var(split, axis=0, ddof=1), axis=0)
+    B = half * np.var(np.mean(split, axis=0), axis=0, ddof=1)
+    var_hat = ((half - 1.0) / half) * W + (1.0 / half) * B
+    return np.sqrt(var_hat / W)
 
 
 def log_prior(theta):
@@ -281,9 +313,21 @@ if __name__ == "__main__":
     chi2_lcdm = res_lcdm.fun
     om_lcdm, h0_lcdm = res_lcdm.x
     _, _, _, _, s8_lcdm = solve_lcdm_params(om_lcdm, h0_lcdm)
-    print(f"Refitted LCDM (k=2, Planck R,lA + DESI + RSD + DES Y3): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}, S8={s8_lcdm:.4f}")
+    print(f"Refitted LCDM (k=2, Planck R,lA + DESI DR2 + RSD + DES Y3, 22 pts): chi2={chi2_lcdm:.2f} at Omega_m0={om_lcdm:.4f}, H0={h0_lcdm:.2f}, S8={s8_lcdm:.4f}")
 
-    ndim, nwalkers, nsteps, burn = 4, 24, 1500, 300
+    # Also fit LCDM + f_light (k=3) to isolate phi_init's contribution
+    def lcdm_fl_chi2(p):
+        fl, om, h0 = p
+        if not (0.0 <= fl <= 0.14 and 0.25 <= om <= 0.38 and 64.0 <= h0 <= 72.0):
+            return 1e9
+        dn, _ = light_sector_effects(fl, om * (h0 / 100.0) ** 2)
+        zb, eb, zp, fp, s8v = solve_lcdm_params(om, h0, fl)
+        return eval_chi2(zb, eb, zp, fp, s8v, h0, om, dn)
+
+    res_lfl = minimize(lcdm_fl_chi2, [0.09, 0.32, 67.8], method="Nelder-Mead")
+    print(f"LCDM + f_light (k=3, no phi_init): chi2={res_lfl.fun:.2f} at f_light={res_lfl.x[0]:.4f}, Omega_m0={res_lfl.x[1]:.4f}, H0={res_lfl.x[2]:.2f}")
+
+    ndim, nwalkers, nsteps, burn = 4, 24, 4000, 800
     rng = np.random.default_rng(42)
     p0 = np.column_stack([
         rng.uniform(2.0, 3.8, nwalkers),
@@ -297,19 +341,20 @@ if __name__ == "__main__":
         sampler.run_mcmc(p0, nsteps, progress=False)
 
     tau = sampler.get_autocorr_time(quiet=True)
+    rhat_free = gelman_rubin(sampler.get_chain(discard=burn))
     samples = sampler.get_chain(discard=burn, flat=True)
     log_probs = sampler.get_log_prob(discard=burn, flat=True)
     chi2_min = -2.0 * np.max(log_probs)
 
-    n_data = 20
+    n_data = 22
     aic_lcdm = chi2_lcdm + 2 * 2
     aic_rel = chi2_min + 2 * 4
     bic_lcdm = chi2_lcdm + 2 * np.log(n_data)
     bic_rel = chi2_min + 4 * np.log(n_data)
 
-    print(f"Planck+DESI+RSD+S8 Joint MCMC (k=4, 20 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
+    print(f"Planck+DESI-DR2+RSD+S8 Joint MCMC (k=4, 22 pts) in {time.time() - t0:.1f}s | chi2_min={chi2_min:.2f}")
     print(f"Delta chi2 = {chi2_min - chi2_lcdm:+.2f} | Delta AIC = {aic_rel - aic_lcdm:+.2f} | Delta BIC = {bic_rel - bic_lcdm:+.2f}")
-    print(f"Autocorrelation times tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))}")
+    print(f"tau = {np.round(tau, 1)} | ESS ~ {int(samples.shape[0] / np.max(tau))} | R-hat = {np.round(rhat_free, 4)}")
     for i, name in enumerate(["phi_init", "f_light", "Omega_m0", "H0"]):
         q16, q50, q84 = np.percentile(samples[:, i], [16, 50, 84])
         q025, q975 = np.percentile(samples[:, i], [2.5, 97.5])
@@ -329,6 +374,7 @@ if __name__ == "__main__":
         samp_l = emcee.EnsembleSampler(nwalkers, 3, log_prob_locked, pool=pool)
         samp_l.run_mcmc(p0_l, nsteps, progress=False)
     tau_l = samp_l.get_autocorr_time(quiet=True)
+    rhat_locked = gelman_rubin(samp_l.get_chain(discard=burn))
     s_l = samp_l.get_chain(discard=burn, flat=True)
     lp_l = samp_l.get_log_prob(discard=burn, flat=True)
     chi2_l = -2.0 * np.max(lp_l)
@@ -339,13 +385,13 @@ if __name__ == "__main__":
 
     print(f"\nLocked Cascade 3D MCMC (k=3, f_light=2/31=0.0645): chi2_min={chi2_l:.2f}")
     print(f"Delta chi2 = {chi2_l - chi2_lcdm:+.2f} | Delta AIC = {chi2_l - chi2_lcdm + 2:+.2f} | Delta BIC = {chi2_l - chi2_lcdm + np.log(n_data):+.2f}")
-    print(f"tau = {np.round(tau_l, 1)} | ESS ~ {int(s_l.shape[0] / np.max(tau_l))}")
+    print(f"tau = {np.round(tau_l, 1)} | ESS ~ {int(s_l.shape[0] / np.max(tau_l))} | R-hat = {np.round(rhat_locked, 4)}")
     for i, name in enumerate(["phi_init", "Omega_m0", "H0"]):
         q16, q50, q84 = np.percentile(s_l[:, i], [16, 50, 84])
         q025, q975 = np.percentile(s_l[:, i], [2.5, 97.5])
         print(f"  {name:12s}: {q50:7.4f} (+{q84-q50:.4f}/-{q50-q16:.4f}) [68%] | [{q025:.4f}, {q975:.4f}] [95%]")
 
-    print("\n--- Per-Dataset chi2 Breakdown ---")
+    print("\n--- Per-Dataset chi2 Breakdown (22-pt DESI DR2 Baseline) ---")
     print(f"  LCDM   (S8={s8_l0:.4f}): CMB={parts_l0[0]:.2f}, BAO={parts_l0[1]:.2f}, RSD={parts_l0[2]:.2f}, S8={parts_l0[3]:.2f}, Total={parts_l0[4]:.2f}")
     print(f"  Free   (S8={s8_f:.4f}): CMB={parts_f[0]:.2f}, BAO={parts_f[1]:.2f}, RSD={parts_f[2]:.2f}, S8={parts_f[3]:.2f}, Total={parts_f[4]:.2f}")
     print(f"  Locked (S8={s8_k:.4f}): CMB={parts_k[0]:.2f}, BAO={parts_k[1]:.2f}, RSD={parts_k[2]:.2f}, S8={parts_k[3]:.2f}, Total={parts_k[4]:.2f}")
@@ -360,7 +406,6 @@ if __name__ == "__main__":
         title_fmt=".3f",
         truths=[None, 2.0 / 31.0, om_lcdm, h0_lcdm],
     )
-    # Overlay 3D locked-cascade samples on (phi_init, Omega_m0, H0) axes
     s_l_4d = np.column_stack([s_l[:, 0], np.full(len(s_l), 2.0 / 31.0) + rng.normal(0, 1e-4, len(s_l)), s_l[:, 1], s_l[:, 2]])
     axes = np.array(fig.axes).reshape((4, 4))
     for row in [2, 3]:
@@ -371,31 +416,49 @@ if __name__ == "__main__":
         axes[ax_idx, ax_idx].hist(s_l[:, idx_3d], bins=25, density=True, histtype="step", color="tab:orange", lw=1.6)
     fig.savefig("/Users/anshveerbindra/Documents/Relational Cosmology/mcmc_corner.png", dpi=180)
 
-    # S8 Robustness Scan (profile likelihood over LCDM k=2 vs Locked k=3)
-    print("\n--- S8 Dataset Robustness Scan (Locked k=3 vs LCDM k=2) ---")
-    s8_cases = [
-        ("DES Y3 (0.776 +- 0.017)", (0.776, 0.017), 20),
-        ("DES Y3 + KiDS-1000 (0.790 +- 0.016)", (0.790, 0.016), 20),
-        ("KiDS-Legacy (0.815 +- 0.018)", (0.815, 0.018), 20),
-        ("No S8 prior (19 pts)", None, 19),
+    # Discrete (q, j) scan across q in [0.25..0.80] and j=1..5
+    fl_q16, fl_q84 = np.percentile(samples[:, 1], [16, 84])
+    fl_q025, fl_q975 = np.percentile(samples[:, 1], [2.5, 97.5])
+    q_vals = np.round(np.arange(0.25, 0.81, 0.05), 2)
+    n_tot_qj, n_68, n_95 = 0, 0, 0
+    for qv in q_vals:
+        fj = np.array([qv ** m for m in range(5)])
+        fj /= fj.sum()
+        for fval in fj:
+            n_tot_qj += 1
+            if fl_q16 <= fval <= fl_q84:
+                n_68 += 1
+            if fl_q025 <= fval <= fl_q975:
+                n_95 += 1
+    print(f"\n--- Discrete (q, j) Scan (q=0.25..0.80, j=1..5; {n_tot_qj} pairs) ---")
+    print(f"  In 68% CL [{fl_q16:.3f}, {fl_q84:.3f}]: {n_68}/{n_tot_qj} ({100*n_68/n_tot_qj:.1f}%)")
+    print(f"  In 95% CL [{fl_q025:.3f}, {fl_q975:.3f}]: {n_95}/{n_tot_qj} ({100*n_95/n_tot_qj:.1f}%)")
+
+    # S8 & BAO Robustness Scan (profile likelihood over LCDM k=2 vs Locked k=3)
+    print("\n--- S8 & BAO Robustness Scan (Locked k=3 vs LCDM k=2) ---")
+    cases = [
+        ("DESI DR2 + DES Y3 (22 pts)", (0.776, 0.017), "dr2", 22),
+        ("DESI DR2 + KiDS-Legacy (22 pts)", (0.815, 0.018), "dr2", 22),
+        ("DESI DR2 + No S8 (21 pts)", None, "dr2", 21),
+        ("DESI DR1 + DES Y3 (20 pts)", (0.776, 0.017), "dr1", 20),
     ]
-    for label, s8_obs, n_pts in s8_cases:
+    for label, s8_obs, brel, n_pts in cases:
         def l_fn(p):
             om, h0 = p
             if not (0.25 <= om <= 0.38 and 64.0 <= h0 <= 72.0):
                 return 1e9
             zb, eb, zp, fp, s8v = solve_lcdm_params(om, h0)
-            return eval_chi2(zb, eb, zp, fp, s8v, h0, om, 0.0, s8_obs)
+            return eval_chi2(zb, eb, zp, fp, s8v, h0, om, 0.0, s8_obs, brel)
         def k_fn(p):
             ph, om, h0 = p
             if not (1.4 <= ph <= 4.0 and 0.25 <= om <= 0.38 and 64.0 <= h0 <= 72.0):
                 return 1e9
             dn, _ = light_sector_effects(2.0 / 31.0, om * (h0 / 100.0) ** 2)
             zb, eb, zp, fp, s8v = solve_theory(LAM_TH, ph, 2.0 / 31.0, om, h0)
-            return eval_chi2(zb, eb, zp, fp, s8v, h0, om, dn, s8_obs)
+            return eval_chi2(zb, eb, zp, fp, s8v, h0, om, dn, s8_obs, brel)
         r_l = minimize(l_fn, [0.313, 68.0], method="Nelder-Mead")
         r_k = minimize(k_fn, [3.0, 0.320, 67.7], method="Nelder-Mead")
         dc2 = r_k.fun - r_l.fun
         daic = dc2 + 2.0
         dbic = dc2 + np.log(n_pts)
-        print(f"  {label:36s}: LCDM={r_l.fun:.2f}, Locked={r_k.fun:.2f}, dchi2={dc2:+.2f}, dAIC={daic:+.2f}, dBIC={dbic:+.2f}")
+        print(f"  {label:34s}: LCDM={r_l.fun:.2f}, Locked={r_k.fun:.2f}, dchi2={dc2:+.2f}, dAIC={daic:+.2f}, dBIC={dbic:+.2f}")
