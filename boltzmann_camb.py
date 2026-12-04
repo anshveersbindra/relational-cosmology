@@ -40,10 +40,23 @@ if __name__ == "__main__":
     print(f"CAMB Weyl (f=0): sigma8={weyl_0['sigma8']:.4f}, S8={weyl_0['S8']:.4f}, r_d={weyl_0['r_d']:.2f} Mpc, max|dCl/Cl|={dcl_0:.2f}%")
 
     f_grid = np.linspace(0.0, 0.14, 15)
-    supp_grid = np.ones_like(f_grid)
-    dneff_grid = np.zeros_like(f_grid)
-    s8_grid = np.zeros_like(f_grid)
+    omh2_grid = np.linspace(0.132, 0.156, 7)
+    s8_mat = np.zeros((len(omh2_grid), len(f_grid)))
+    dneff_grid = 0.5 * f_grid
 
+    for i, omh2 in enumerate(omh2_grid):
+        om_dm_h2 = omh2 - 0.02236 - 0.06 / 94.1
+        for j, f_light in enumerate(f_grid):
+            om_light = f_light * om_dm_h2
+            om_cdm = om_dm_h2 - om_light
+            dneff = 0.5 * f_light
+            meff = om_light * 94.1
+            m_ij = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-0.930, wa=-0.117)
+            s8_mat[i, j] = m_ij["sigma8"]
+
+    # Also evaluate exact spectrum plots at Planck omh2 = 0.1430 (omch2_tot = 0.1200)
+    supp_grid = np.ones_like(f_grid)
+    s8_grid = np.zeros_like(f_grid)
     models = {}
     for i, f_light in enumerate(f_grid):
         if f_light == 0.0:
@@ -56,7 +69,6 @@ if __name__ == "__main__":
         m_phys = meff / (dneff ** 0.75)
         m = run_camb(omch2=om_cdm, meffsterile=meff, dneff=dneff, w0=-0.930, wa=-0.117)
         supp_grid[i] = m["sigma8"] / weyl_0["sigma8"]
-        dneff_grid[i] = dneff
         s8_grid[i] = m["S8"]
         if round(f_light, 2) in (0.04, 0.06, 0.08):
             models[round(f_light, 2)] = (m, m_phys, dneff)
@@ -64,7 +76,7 @@ if __name__ == "__main__":
             print(f"CAMB Multi (f={f_light:.2f}, m={m_phys:.1f} eV, dNeff={dneff:.3f}): sigma8={m['sigma8']:.4f}, S8={m['S8']:.4f}, r_d={m['r_d']:.2f} Mpc, max|dCl/Cl|={dcl:.2f}%")
 
     np.savez("/Users/anshveerbindra/Documents/Relational Cosmology/camb_suppression_table.npz",
-             f_grid=f_grid, supp_grid=supp_grid, dneff_grid=dneff_grid, s8_grid=s8_grid)
+             f_grid=f_grid, omh2_grid=omh2_grid, s8_mat=s8_mat, supp_grid=supp_grid, dneff_grid=dneff_grid, s8_grid=s8_grid)
 
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6))
     ell = lcdm["ell"][30:2000]

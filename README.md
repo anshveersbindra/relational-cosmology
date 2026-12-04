@@ -12,7 +12,7 @@
 
 ## Summary
 
-**Relational Multi-Sector Cosmology** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($`G_{\text{total}} = \bigotimes_{i=1}^N G_i`$) coexist on a single four-dimensional Lorentzian manifold, replacing $`\mathbb{Z}_2`$ Mirror Matter with indexical symmetry. Starting from a Jordan-frame split modulus $\chi$ with softly broken scale symmetry ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation yields the Starobinsky/$\alpha$-attractor plateau ($`\lambda_{\text{th}} = \sqrt{2/3}`$). Using the exact `CAMB` Boltzmann solver for a subdominant light dark fermion ($m \approx 8.5\text{--}10.1\,\text{eV}$, $`\Delta N_{\text{eff}} = 0.02\text{--}0.04`$), we verify CMB acoustic-peak consistency ($`\max|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 2.65\%`$) alongside $P(k)$ suppression. In a `CAMB`-calibrated 20-point MCMC ($`\text{ESS} \approx 454`$) combining **Planck 2018 $(R, \ell_A, \Omega_b h^2)$ distance priors**, DESI 2024 VI BAO, BOSS/eBOSS DR16 $`f\sigma_8(z)`$, and DES Y3 $S_8$, Planck pins $\Lambda\text{CDM}$ to $S_8 = 0.8289$ ($`\chi^2 = 39.58`$), whereas the multi-sector model achieves **$`\chi^2_{\min} = 30.67`$** ($`\Delta\chi^2 = -8.91`$, $`\Delta\text{AIC} = -4.91`$, $`\Delta\text{BIC} = -2.92`$) with a $>3\sigma$ preference for $`f_{\text{light}} = 0.083 \pm 0.026`$.
+**Relational Multi-Sector Cosmology** is a single-metric effective field theory in which $N$ distinct, non-identical gauge sectors ($`G_{\text{total}} = \bigotimes_{i=1}^N G_i`$) coexist on a single four-dimensional Lorentzian manifold, replacing $`\mathbb{Z}_2`$ Mirror Matter with indexical symmetry. Starting from a Jordan-frame split modulus $\chi$ with softly broken scale symmetry ($v \neq 0$) and conformal vacuum-energy sequestering, a Weyl transformation yields the Starobinsky/$\alpha$-attractor plateau ($`\lambda_{\text{th}} = \sqrt{2/3}`$). Using the exact `CAMB` Boltzmann solver for a subdominant light dark fermion ($m \approx 8.5\text{--}10.1\,\text{eV}$, $`\Delta N_{\text{eff}} = 0.02\text{--}0.04`$), we show CMB acoustic-peak consistency ($`\max|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 2.65\%`$ over $`\ell \in [30, 2000]`$) alongside small-scale $P(k)$ suppression. In a self-consistent $A_s$-normalized, `CAMB`-calibrated 20-point MCMC combining **Planck 2018 $(R, \ell_A, \Omega_b h^2)$ distance priors**, DESI 2024 VI BAO, BOSS/eBOSS DR16 $`f\sigma_8(z)`$, and DES Y3 $S_8$, Planck pins $\Lambda\text{CDM}$ to $S_8 = 0.8354$ ($`\chi^2 = 43.43`$), whereas the free-$`f_{\text{light}}`$ model achieves **$`\chi^2_{\min} = 30.68`$** ($`\Delta\chi^2 = -12.75`$, $`\Delta\text{AIC} = -8.75`$, $`\Delta\text{BIC} = -6.76`$, $`f_{\text{light}} = 0.099 \pm 0.025`$) and the discrete $q=1/2$ benchmark ($`f_{\text{light}} = 2/31`$) achieves **$`\chi^2_{\min} = 32.57`$** ($`\Delta\text{AIC} = -8.86`$, $`\Delta\text{BIC} = -7.86`$). This preference is driven by DES Y3 $S_8$ and vanishes under KiDS-Legacy ($`\Delta\text{BIC} = +0.10`$).
 
 ### Key Derived Equations
 
@@ -22,27 +22,27 @@ $$
 V_{\text{rel}}(\phi) = V_0 \left(1 - e^{-\lambda_{\text{th}} \phi / M_{\text{Pl}}}\right)^2, \qquad \lambda_{\text{th}} = \sqrt{\frac{2}{3}}
 $$
 
-**Quantized Dark-Sector Coupling Spectrum** ($`\beta_k = 0`$ for conformal $\chi$-locked sectors, clearing Solar System PPN tests; $`\beta_j = 1/\sqrt{6} \approx 0.408`$ for confined sectors):
+**Universal Conformal Mass Alignment** ($`\beta_i = 0`$ across all $\chi$-locked sectors, clearing Solar System PPN bounds):
 
 $$
-\beta_j \equiv -M_{\text{Pl}} \frac{d \ln m_j^{\text{E}}}{d\phi} \in \left\lbrace 0, \frac{1}{\sqrt{6}}\right\rbrace, \qquad \beta_{\text{eff}} = \frac{f_{\text{conf}}}{\sqrt{6}}
+m_i^{\text{E}}(\phi) = \frac{y_i \chi}{\Omega(\chi)} \xrightarrow{\xi \gg 1} \frac{y_i M_{\text{Pl}}}{\sqrt{\xi}} = \text{const} \implies \beta_i = 0 \quad \forall i
 $$
 
 ---
 
 ## Empirical Results & Figures
 
-### MCMC Posterior Summary (18 Correlated DESI 2024 VI BAO + BOSS/eBOSS DR16 $`f\sigma_8`$ + Planck CMB-Only Priors)
+### MCMC Posterior Summary (20-Point Joint Fit: Planck $(R,\ell_A,\Omega_b h^2)$ + 11 DESI 2024 VI BAO + 5 BOSS/eBOSS $f\sigma_8$ + DES Y3 $S_8$)
 
 | Model / Parameter | Result (68% CL) | 95% CL / Notes |
 | :--- | :---: | :---: |
-| **Refitted LambdaCDM** ($k=2$, 20 pts incl. Planck $R,\ell_A$ + DES Y3) | $\chi^2 = 39.58$ | $`\Omega_{m,0} = 0.3135`$, $`H_0 = 68.08`$, $`S_8 = 0.8289`$ |
-| **Free-$`f_{\text{light}}`$ Multi-Sector** ($k=4$, 20 pts) | **$`\chi^2_{\min} = 30.66`$** | **$`\Delta\chi^2 = -8.93`$**, **$`\Delta\text{AIC} = -4.93`$**, **$`\Delta\text{BIC} = -2.93`$** ($\text{ESS} \approx 412$) |
-| **Locked-Cascade Multi-Sector** ($k=3$, $`f_{\text{light}} = 2/31`$) | **$`\chi^2_{\min} = 30.97`$** | **$`\Delta\chi^2 = -8.61`$**, **$`\Delta\text{AIC} = -6.61`$**, **$`\Delta\text{BIC} = -5.62`$** ($\text{ESS} \approx 419$) |
-| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.88^{+0.74}_{-0.76}$ | $[1.70, 3.94]$ (prior-dominated) |
-| $`f_{\text{light}}`$ ($m \approx 8.5\text{--}10\,\text{eV}$) | **$0.082^{+0.028}_{-0.029}$** | $[0.029, 0.131]$ (locked at $2/31 = 0.0645$ in $k=3$) |
-| $`\Omega_{m,0}`$ | $0.322^{+0.005}_{-0.005}$ | $[0.312, 0.333]$ |
-| $`H_0`$ [km/s/Mpc] | $67.67^{+0.33}_{-0.36}$ | $[66.86, 68.31]$ |
+| **Refitted LambdaCDM** ($k=2$, 20 pts) | $\chi^2 = 43.43$ | $`\Omega_{m,0} = 0.3116`$, $`H_0 = 68.20`$, $`S_8 = 0.8354`$ |
+| **Free-$`f_{\text{light}}`$ Multi-Sector** ($k=4$, 20 pts) | **$`\chi^2_{\min} = 30.68`$** | **$`\Delta\chi^2 = -12.75`$**, **$`\Delta\text{AIC} = -8.75`$**, **$`\Delta\text{BIC} = -6.76`$** ($\text{ESS} \approx 379$) |
+| **Discrete $q=1/2$ Benchmark** ($k=3$, $`f_{\text{light}} = 2/31`$) | **$`\chi^2_{\min} = 32.57`$** | **$`\Delta\chi^2 = -10.86`$**, **$`\Delta\text{AIC} = -8.86`$**, **$`\Delta\text{BIC} = -7.86`$** ($\text{ESS} \approx 463$) |
+| $`\phi_{\text{init}}/M_{\text{Pl}}`$ | $2.94^{+0.73}_{-0.84}$ | $[1.61, 3.95]$ (prior-dominated) |
+| $`f_{\text{light}}`$ ($m \approx 8.5\text{--}10\,\text{eV}$) | **$0.099^{+0.025}_{-0.026}$** | $[0.048, 0.137]$ (fixed at $2/31 = 0.0645$ in $k=3$) |
+| $`\Omega_{m,0}`$ | $0.3215^{+0.0050}_{-0.0051}$ | $[0.3117, 0.3326]$ |
+| $`H_0`$ [km/s/Mpc] | $67.75^{+0.33}_{-0.38}$ | $[66.83, 68.37]$ |
 
 ### DESI DR1 BAO & BOSS/eBOSS DR16 $f\sigma_8(z)$ Comparison
 ![DESI and eBOSS Data Comparison](data_comparison.png)
@@ -50,7 +50,7 @@ $$
 ### Exact CAMB Boltzmann CMB & Matter Power Spectra
 ![CAMB Boltzmann Spectra](camb_boltzmann_spectra.png)
 
-### Beyond-LambdaCDM Predictions (Cluster Suppression & Dwarf Cores)
+### Cluster-Scale Halo Mass Function & Linear Power Suppression (Exact CAMB)
 ![Astrophysical Predictions](astrophysical_predictions.png)
 
 ### 4D MCMC Posterior Contours
