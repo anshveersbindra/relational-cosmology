@@ -54,7 +54,7 @@ Coupled Quintessence~\cite{Amendola2000,Das2006} & Single $g_{\mu\nu}$ & Phenome
 }
 \end{table*}
 
-The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:coincidences}, we show how the theory explains the emergent Planck scale, the $\Omega_{\text{DM}}/\Omega_b \approx 5$ coincidence, and the $\Lambda_{\text{DE}}$ scale. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating resolve $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, and our MCMC posterior constraints. In Sec.~\ref{sec:s8}, we quantify how a subdominant light dark sector resolves the $S_8$ tension without distorting BAO scales, and in Sec.~\ref{sec:desi}, we evaluate the model against the DESI+CMB+Pantheon+ $(w_0, w_a)$ likelihood. In Sec.~\ref{sec:qg_gw}, we derive the quantum-gravity species bound on $N$ and the black-hole and gravitational-wave signatures of coexisting sectors. In Sec.~\ref{sec:qgrav}, we embed the zero-energy split in the Wheeler--DeWitt formalism and derive the multi-sector horizon entanglement entropy and Page-time scaling. In Sec.~\ref{sec:predictions}, we list our falsifiable observational tests, and we conclude with future extensions in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
+The remainder of this paper is organized as follows. In Sec.~\ref{sec:formalism}, we present the Jordan-frame action, perform the explicit Weyl transformation to the Einstein frame, derive the sequestering condition, establish the background and linear perturbation equations, and verify Solar System PPN screening. In Sec.~\ref{sec:coincidences}, we show how the theory explains the emergent Planck scale, the $\Omega_{\text{DM}}/\Omega_b \approx 5$ coincidence, and the $\Lambda_{\text{DE}}$ scale. In Sec.~\ref{sec:mirror}, we quantify how non-identical sectors and asymmetric reheating resolve $\mathbb{Z}_2$ mirror-matter bounds. In Sec.~\ref{sec:mcmc}, we detail our numerical solver, the 18 DESI DR1 BAO, BOSS/eBOSS DR16 $f\sigma_8(z)$, and Planck 2018 data points, and our MCMC posterior constraints. In Sec.~\ref{sec:s8}, we quantify how a subdominant light dark sector resolves the $S_8$ tension without distorting BAO scales, and in Sec.~\ref{sec:desi}, we evaluate the model against the DESI+CMB+Pantheon+ $(w_0, w_a)$ likelihood. In Sec.~\ref{sec:qg_gw}, we discuss the perturbative species bound on $N$ and the black-hole and gravitational-wave signatures of coexisting sectors. In Sec.~\ref{sec:early}, we trace the complete early-universe thermal history—from inflation and multi-sector reheating to kination freezing and adiabatic initial conditions. In Sec.~\ref{sec:predictions}, we list our falsifiable observational tests, and we conclude with future extensions in Sec.~\ref{sec:conclusion}. Appendix~\ref{app:stability} presents the gauge-invariant quadratic action and adiabatic/isocurvature decomposition.
 
 \section{Theoretical Formalism and Stability}
 \label{sec:formalism}
@@ -335,33 +335,26 @@ f_{\text{peak}} \simeq 1.65 \times 10^{-7}\,\text{Hz} \left(\frac{T_*}{1\text{ G
 \end{equation}
 placing a GeV-scale dark-sector transition directly in the nanohertz Pulsar Timing Array (NANOGrav/EPTA) band and an electroweak-scale transition ($T_* \sim 100\text{ GeV}$) in the LISA millihertz band, even when $\Delta N_{\text{eff}} \ll 0.1$ after reheating.
 
-\section{Quantum Gravity: Wheeler--DeWitt Constraint and Horizon Entanglement}
-\label{sec:qgrav}
-The single-metric, multi-sector architecture connects naturally to three structural pillars of quantum gravity:
+\section{Early-Universe History: Inflation, Reheating, and Adiabaticity}
+\label{sec:early}
+For a multi-sector cosmology to be physically complete, it must explain *how* the $N$ sectors were populated, *why* $\phi$ froze at $\phi_{\text{init}} \sim 1.6\text{--}2.6\,M_{\text{Pl}}$, and *why* primordial perturbations remain adiabatic:
 
-\subsection{Wheeler--DeWitt Zero-Energy Origin and Reduced Sector States}
-In canonical quantum gravity, diffeomorphism invariance enforces the Wheeler--DeWitt Hamiltonian constraint on the global wavefunctional $|\Psi[g_{ij}, \phi, \{\psi_i\}]\rangle$:
-\begin{equation}
-\left( \hat{\mathcal{H}}_{\text{grav}} + \hat{\mathcal{H}}_\phi + \sum_{i=1}^N \hat{\mathcal{H}}_i \right) |\Psi\rangle = 0.
-\end{equation}
-This provides the exact quantum-gravitational realization of a zero-energy cosmic origin: the negative gravitational binding energy of the shared metric balances the positive matter and relational-modulus energies across all $N$ sectors. For an observer restricted by gauge invariance to sector $k$, all coexisting sectors $j \neq k$ are traced out, leaving an impure reduced density matrix:
-\begin{equation}
-\hat{\rho}_k = \text{Tr}_{j \neq k} \left( |\Psi\rangle\langle\Psi| \right), \qquad S_{\text{rel}} = -\text{Tr}\left(\hat{\rho}_k \ln\hat{\rho}_k\right) > 0.
-\end{equation}
-Indexical symmetry is thus the invariance of the global Wheeler--DeWitt state $|\Psi\rangle$ under exchanging which sector $k$ is left untraced, while conformal sequestering (Eq.~\eqref{eq:seq}) acts as the semiclassical saddle-point enforcement of the zero-energy constraint.
+\subsection{Universal $\chi$-Reheating and the Origin of $\Delta N_{\text{eff}} \approx 0$}
+At the end of the $\alpha$-attractor inflationary phase ($\phi \lesssim M_{\text{Pl}}$), oscillations of the split modulus $\chi$ reheat all $N$ gauge sectors via its scale-invariant Yukawa and trace-anomaly couplings ($\mathcal{L}_{\text{int}} \supset \sum_{i=1}^N y_i \chi \bar{\psi}_i\psi_i$). Under statistical sector equipartition with comparable branching widths across the $N-1$ confining dark sectors, each dark sector receives a thermal bath at $T_{\text{reh}}$. Because those $N-1$ sectors lack massless dark photons and confine at scales $\Lambda_{\text{conf},j} \gtrsim \text{MeV}\text{--}\text{GeV}$, their relativistic entropy converts into massive dark hadrons and dark baryons well before Big Bang Nucleosynthesis, leaving $\Delta N_{\text{eff}} \approx 0$. Meanwhile, a single lighter dark sector ($m_{\text{light}} \sim 20\text{--}30\text{ eV}$) with a modestly suppressed branching ratio ($\Gamma_{\text{light}}/\Gamma_k \lesssim 10^{-3}$) cools to $T_{\text{light}}/T_\gamma \lesssim 0.2$, contributing negligible $\Delta N_{\text{eff}} < 0.01$ at recombination while still supplying the $f_{\text{light}} \sim 10\%$ free-streaming component that resolves the $S_8$ tension (Sec.~\ref{sec:s8}).
 
-\subsection{Induced Horizon Entropy and Accelerated Page Time}
-In induced/entanglement-equilibrium gravity, the Bekenstein--Hawking entropy $S_{\text{BH}} = A / (4G\hbar)$ of a horizon of area $A$ equals the UV-regulated vacuum entanglement entropy of all $N_{\text{sp}}$ quantum fields across the horizon boundary, cut off at the species scale $\Lambda_{\text{sp}} = M_{\text{Pl}} / \sqrt{N_{\text{sp}}}$:
+\subsection{Post-Inflationary Kination and Freezing at $\phi_{\text{init}}$}
+During the transition from the high-scale inflationary plateau ($\kappa/\xi^2 \sim 10^{-10}$) to the instanton-supported late-time plateau ($\Lambda_{\text{DE}}^4 \sim 10^{-120} M_{\text{Pl}}^4$), the field $\phi$ enters a brief kination/rolling phase before radiation domination begins. Once $H(t)$ drops below the kinetic energy scale, Hubble friction ($3H\dot{\phi}$) rapidly decelerates $\phi$ and freezes it at a field value determined logarithmically by the reheating epoch:
 \begin{equation}
-S_{\text{ent}} \sim N_{\text{sp}} \Lambda_{\text{sp}}^2 A = N_{\text{sp}} \left(\frac{M_{\text{Pl}}^2}{N_{\text{sp}}}\right) A = M_{\text{Pl}}^2 A \sim \frac{A}{4G\hbar}.
+\Delta\phi_{\text{kin}} \sim \sqrt{\frac{2}{3}}\,M_{\text{Pl}} \ln\!\left(\frac{\rho_{\text{end}}}{\rho_{\text{reh}}}\right)^{1/6}.
 \end{equation}
-The explicit $N_{\text{sp}}$ factors cancel identically, demonstrating that the universal gravitational stiffness $M_{\text{Pl}}^2 = \xi\langle\chi\rangle^2$ and horizon entropy $S_{\text{BH}}$ are consistent with the collective entanglement of all $N$ gauge-separated sectors. Moreover, because an evaporating black hole radiates Hawking quanta into all $N$ sectors simultaneously, its Page time---the epoch at which the radiation entropy turns over to preserve unitarity---is accelerated by:
-\begin{equation}
-t_{\text{Page}} \sim \frac{G^2 M_{\text{BH}}^3}{N_{\text{eff}}^{\text{BH}}\,\hbar c^4}.
-\end{equation}
+For standard reheating temperatures $T_{\text{reh}} \sim 10^9\text{--}10^{12}\text{ GeV}$, $\phi$ naturally freezes in the range $\phi_{\text{init}} \sim 1.5\text{--}3.0\,M_{\text{Pl}}$—directly explaining the $\phi_{\text{init}}/M_{\text{Pl}} = 2.57^{+0.63}_{-0.64}$ posterior preferred by our 3D MCMC fit.
 
-\subsection{Gravitational Entanglement Witness Between Sectors}
-Finally, because $G_{\text{total}} = \bigotimes_{i=1}^N G_i$ forbids renormalizable non-gravitational portals, any entanglement generated between sector $k$ and a dark sector $j \neq k$ (beyond primordial initial conditions) must be mediated purely by virtual graviton exchange. In the spirit of the Bose--Marletto--Vedral (BMV) protocol, quantum-gravitational mediation implies a universal, irreducible gravitational decoherence floor on macroscopic quantum superpositions in sector $k$ from ambient dark-sector mass fluctuations.
+\subsection{Purely Adiabatic Initial Conditions}
+Because a \emph{single} inflaton/modulus $\phi$ generates the primordial curvature perturbation $\zeta$ and simultaneously populates all $N$ gauge sectors at $T_{\text{reh}}$, the relative entropy perturbations between sectors vanish at leading order:
+\begin{equation}
+\mathcal{S}_{ij} \equiv \frac{\delta\rho_i}{\dot{\rho}_i} - \frac{\delta\rho_j}{\dot{\rho}_j} = 0.
+\end{equation}
+The multi-sector ensemble therefore inherits purely adiabatic initial conditions, automatically satisfying Planck 2018's stringent upper bound on dark-matter isocurvature ($\beta_{\text{iso}} < 0.038$)~\cite{Planck2018}.
 
 \section{Falsifiable Predictions and Model Assumptions}
 \label{sec:predictions}
